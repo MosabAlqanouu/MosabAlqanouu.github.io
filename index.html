@@ -33,8 +33,13 @@
     a { color: inherit; text-decoration: none; }
 
     /* language switching */
-    html[lang="ar"] .en { display: none !important; }
-    html[lang="en"] .ar { display: none !important; }
+    html[lang="ar"] .en, html[lang="ar"] .tr,
+    html[lang="en"] .ar, html[lang="en"] .tr,
+    html[lang="tr"] .ar, html[lang="tr"] .en { display: none !important; }
+    .lang-switch { display: flex; gap: 2px; border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+    .lang-switch button { background: transparent; color: var(--muted); border: 0; border-radius: 999px; padding: 5px 12px; cursor: pointer; font-family: "JetBrains Mono", "IBM Plex Sans Arabic", monospace; font-size: .8rem; transition: background .2s, color .2s; }
+    .lang-switch button:hover { color: var(--text); }
+    .lang-switch button.on { background: var(--accent); color: #0d0f12; font-weight: 700; }
 
     .container { width: min(1100px, 92%); margin-inline: auto; }
 
@@ -184,6 +189,7 @@
     .btn.soon { opacity: .55; pointer-events: none; }
     .btn.soon::after { content: "· soon"; font-size: .72rem; margin-inline-start: 4px; }
     html[lang="ar"] .btn.soon::after { content: "· قريباً"; }
+    html[lang="tr"] .btn.soon::after { content: "· yakında"; }
 
     .case-features h4, .case-section h4 { font-size: 1rem; margin-bottom: 14px; color: var(--text); }
     .feat-list { list-style: none; display: grid; gap: 10px; }
@@ -464,13 +470,13 @@
     <div class="container nav">
       <a href="#home" class="logo">&lt;Mosab<span>/</span>&gt;</a>
       <ul>
-        <li><a href="#about"><span class="ar">عني</span><span class="en">About</span></a></li>
-        <li><a href="#skills"><span class="ar">المهارات</span><span class="en">Skills</span></a></li>
-        <li><a href="#video"><span class="ar">الفيديو</span><span class="en">Video</span></a></li>
-        <li><a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span></a></li>
-        <li><a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span></a></li>
+        <li><a href="#about"><span class="ar">عني</span><span class="en">About</span><span class="tr">Hakkımda</span></a></li>
+        <li><a href="#skills"><span class="ar">المهارات</span><span class="en">Skills</span><span class="tr">Yetkinlikler</span></a></li>
+        <li><a href="#video"><span class="ar">الفيديو</span><span class="en">Video</span><span class="tr">Video</span></a></li>
+        <li><a href="#projects"><span class="ar">المشاريع</span><span class="en">Projects</span><span class="tr">Projeler</span></a></li>
+        <li><a href="#contact"><span class="ar">تواصل</span><span class="en">Contact</span><span class="tr">İletişim</span></a></li>
       </ul>
-      <button class="lang-btn" id="langBtn" aria-label="Switch language">EN</button>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language"><button data-l="ar">ع</button><button data-l="en">EN</button><button data-l="tr">TR</button></div>
     </div>
   </header>
 
@@ -480,27 +486,28 @@
       <div class="container hero-grid">
        <div>
         <div class="tag reveal"><span class="dot"></span>
-          <span class="ar">متاح للعمل والمشاريع</span><span class="en">Available for work</span>
+          <span class="ar">متاح للعمل والمشاريع</span><span class="en">Available for work</span><span class="tr">Çalışmaya hazırım</span>
         </div>
         <h1 class="reveal">
           <span class="ar">مرحباً، أنا <span class="hl">مصعب مهند القانوع</span></span>
           <span class="en">Hi, I'm <span class="hl">Mosab Muhannad Alqanou</span></span>
+          <span class="tr">Merhaba, ben <span class="hl">Mosab Muhannad Alqanou</span></span>
         </h1>
         <p class="role reveal">
           <b>Full Stack Developer</b><i>|</i><b>Video Production Specialist</b><i>|</i>HTML, CSS &amp; JavaScript<i>|</i>Java Programming<i>|</i>Object-Oriented Programming (OOP)<i>|</i>Database Management<i>|</i><b>Meta Ads Specialist</b>
         </p>
         <div class="hero-actions reveal">
           <a href="#projects" class="btn btn-primary">
-            <span class="ar">شاهد أعمالي</span><span class="en">View my work</span>
+            <span class="ar">شاهد أعمالي</span><span class="en">View my work</span><span class="tr">Çalışmalarımı görün</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
           </a>
           <a href="https://wa.me/970598822796" target="_blank" rel="noopener" class="btn btn-outline">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
-            <span class="ar">راسلني على واتساب</span><span class="en">WhatsApp me</span>
+            <span class="ar">راسلني على واتساب</span><span class="en">WhatsApp me</span><span class="tr">WhatsApp'tan yazın</span>
           </a>
           <a href="mailto:mosabalqanou@icloud.com" class="btn btn-outline">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
-            <span class="ar">البريد الإلكتروني</span><span class="en">Email me</span>
+            <span class="ar">البريد الإلكتروني</span><span class="en">Email me</span><span class="tr">E-posta gönderin</span>
           </a>
         </div>
        </div>
@@ -516,7 +523,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="num">01.</div>
-          <h2><span class="ar">نبذة عني</span><span class="en">About me</span></h2>
+          <h2><span class="ar">نبذة عني</span><span class="en">About me</span><span class="tr">Hakkımda</span></h2>
         </div>
         <div class="about-grid">
           <div class="about-text reveal">
@@ -524,15 +531,18 @@
             <p class="ar">أتولى العمل من البداية للنهاية: <strong>التصوير الميداني</strong> في ظروف صعبة، ثم <strong>المونتاج</strong> والتلوين والصوت على <strong>Adobe Premiere Pro</strong>، و<strong>الموشن جرافيك</strong> على <strong>After Effects</strong>، والتصاميم على <strong>Photoshop</strong> و<strong>Illustrator</strong>، مع نصوص على الشاشة بالعربي والتركي. وأستخدم أدوات الذكاء الاصطناعي لتسريع الإنجاز وبناء هوية بصرية متسقة.</p>
             <p class="ar">إلى جانب ذلك أنا <strong>مطوّر Full Stack</strong> (HTML وCSS وJavaScript وJava وMySQL)، ولدي خبرة في <strong>إعلانات Meta</strong>، فأعرف ما الذي يوقف المشاهد عن التمرير وكيف يصل المحتوى للجمهور الصحيح.</p>
             <p class="en">I'm <strong>Mosab Muhannad Alqanou</strong>, a <strong>Video Production Specialist</strong> from Gaza with <strong>3+ years of field experience</strong>. Since October 2023 I've been filming and documenting humanitarian work on the ground for <strong>international organizations</strong>: water convoys, community kitchens cooking thousands of meals, and appeals from families in the camps.</p>
+            <p class="tr">Ben <strong>Mosab Muhannad Alqanou</strong>, Gazze'den <strong>3 yılı aşkın saha deneyimine</strong> sahip bir <strong>Video Prodüksiyon Uzmanıyım</strong>. Ekim 2023'ten bu yana <strong>uluslararası kuruluşlar</strong> için sahadaki insani yardım çalışmalarını çekiyor ve belgeliyorum: su konvoyları, binlerce öğün pişiren aşevleri ve kamplardaki ailelerin yardım çağrıları.</p>
             <p class="en">I handle the work end to end: <strong>field filming</strong> in tough conditions, then <strong>editing</strong>, color and sound in <strong>Adobe Premiere Pro</strong>, <strong>motion graphics</strong> in <strong>After Effects</strong>, and design in <strong>Photoshop</strong> and <strong>Illustrator</strong>, with on-screen text in Arabic and Turkish. I use AI tools to deliver faster with a consistent visual identity.</p>
+            <p class="tr">İşi baştan sona üstleniyorum: zor koşullarda <strong>saha çekimi</strong>, ardından <strong>Adobe Premiere Pro</strong>'da <strong>kurgu</strong>, renk ve ses, <strong>After Effects</strong>'te <strong>motion grafik</strong>, <strong>Photoshop</strong> ve <strong>Illustrator</strong>'da tasarım; ekran yazıları Arapça ve Türkçe. AI araçlarıyla daha hızlı ve tutarlı bir görsel kimlikle teslim ediyorum.</p>
             <p class="en">I'm also a <strong>Full Stack Developer</strong> (HTML, CSS, JavaScript, Java, MySQL) with <strong>Meta Ads</strong> experience, so I know what stops a viewer from scrolling and how content reaches the right audience.</p>
+            <p class="tr">Aynı zamanda <strong>Full Stack Geliştiriciyim</strong> (HTML, CSS, JavaScript, Java, MySQL) ve <strong>Meta reklamları</strong> deneyimim var; izleyiciyi neyin durdurduğunu ve içeriğin doğru kitleye nasıl ulaştığını biliyorum.</p>
           </div>
           
 <div class="stats reveal">
-            <div class="stat"><div class="big">3+</div><div class="lbl"><span class="ar">سنوات خبرة ميدانية</span><span class="en">Years in the field</span></div></div>
-            <div class="stat"><div class="big">Pr · Ae</div><div class="lbl"><span class="ar">مونتاج وموشن جرافيك</span><span class="en">Editing &amp; motion</span></div></div>
-            <div class="stat"><div class="big">AR · TR</div><div class="lbl"><span class="ar">محتوى بلغة الجمهور</span><span class="en">Content in the audience's language</span></div></div>
-            <div class="stat"><div class="big">&lt;/&gt;</div><div class="lbl"><span class="ar">مطوّر Full Stack</span><span class="en">Full Stack Developer</span></div></div>
+            <div class="stat"><div class="big">3+</div><div class="lbl"><span class="ar">سنوات خبرة ميدانية</span><span class="en">Years in the field</span><span class="tr">Yıllık saha deneyimi</span></div></div>
+            <div class="stat"><div class="big">Pr · Ae</div><div class="lbl"><span class="ar">مونتاج وموشن جرافيك</span><span class="en">Editing &amp; motion</span><span class="tr">Kurgu ve motion</span></div></div>
+            <div class="stat"><div class="big" style="font-size:1.45rem;white-space:nowrap">AR · EN · TR</div><div class="lbl"><span class="ar">عربي · إنجليزي · تركي</span><span class="en">Arabic · English · Turkish</span><span class="tr">Arapça · İngilizce · Türkçe</span></div></div>
+            <div class="stat"><div class="big">&lt;/&gt;</div><div class="lbl"><span class="ar">مطوّر Full Stack</span><span class="en">Full Stack Developer</span><span class="tr">Full Stack Geliştirici</span></div></div>
           
 </div>
         </div>
@@ -544,38 +554,38 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="num">02.</div>
-          <h2><span class="ar">المهارات</span><span class="en">Skills</span></h2>
+          <h2><span class="ar">المهارات</span><span class="en">Skills</span><span class="tr">Yetkinlikler</span></h2>
         </div>
         <div class="skills">
           <div class="skill reveal" style="border-color:rgba(255,181,71,.45)">
             <div class="icon" style="background:rgba(255,181,71,.1);color:#ffb547"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></div>
-            <h3><span class="ar">إنتاج الفيديو والتصوير الميداني</span><span class="en">Video Production &amp; Field Filming</span></h3>
-            <p><span class="ar">+3 سنوات تصوير ومونتاج لمؤسسات دولية: قصص وثائقية، وريلز مترجمة، وموشن جرافيك. <a href="#video" style="color:#ffb547">التفاصيل ←</a></span><span class="en">3+ years filming and editing for international organizations: documentary stories, subtitled reels and motion graphics. <a href="#video" style="color:#ffb547">Details →</a></span></p>
+            <h3><span class="ar">إنتاج الفيديو والتصوير الميداني</span><span class="en">Video Production &amp; Field Filming</span><span class="tr">Video Prodüksiyon ve Saha Çekimi</span></h3>
+            <p><span class="ar">+3 سنوات تصوير ومونتاج لمؤسسات دولية: قصص وثائقية، وريلز مترجمة، وموشن جرافيك. <a href="#video" style="color:#ffb547">التفاصيل ←</a></span><span class="en">3+ years filming and editing for international organizations: documentary stories, subtitled reels and motion graphics. <a href="#video" style="color:#ffb547">Details →</a></span><span class="tr">Uluslararası kuruluşlar için 3+ yıllık çekim ve kurgu: belgesel hikâyeler, altyazılı Reels ve motion grafik. <a href="#video" style="color:#ffb547">Detaylar →</a></span></p>
             <div class="chips"><span class="chip">Premiere Pro</span><span class="chip">After Effects</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">CapCut</span><span class="chip">Color Grading</span><span class="chip">AI Tools</span></div>
           </div>
           
 <div class="skill reveal">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-            <h3><span class="ar">تطوير الويب</span><span class="en">Web Development</span></h3>
-            <p><span class="ar">بناء صفحات متجاوبة ومنظمة بكود نظيف وسهل الصيانة.</span><span class="en">Building responsive, well-structured pages with clean, maintainable code.</span></p>
+            <h3><span class="ar">تطوير الويب</span><span class="en">Web Development</span><span class="tr">Web Geliştirme</span></h3>
+            <p><span class="ar">بناء صفحات متجاوبة ومنظمة بكود نظيف وسهل الصيانة.</span><span class="en">Building responsive, well-structured pages with clean, maintainable code.</span><span class="tr">Temiz ve sürdürülebilir kodla duyarlı, düzenli sayfalar.</span></p>
             <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span><span class="chip">Responsive</span><span class="chip">Git &amp; GitHub</span></div>
           </div>
           <div class="skill reveal">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10"/><rect x="2" y="3" width="20" height="18" rx="3"/></svg></div>
-            <h3><span class="ar">برمجة Java و OOP</span><span class="en">Java &amp; OOP</span></h3>
-            <p><span class="ar">كتابة برامج منظمة باستخدام مبادئ البرمجة كائنية التوجه.</span><span class="en">Writing organized programs using object-oriented principles.</span></p>
+            <h3><span class="ar">برمجة Java و OOP</span><span class="en">Java &amp; OOP</span><span class="tr">Java ve OOP</span></h3>
+            <p><span class="ar">كتابة برامج منظمة باستخدام مبادئ البرمجة كائنية التوجه.</span><span class="en">Writing organized programs using object-oriented principles.</span><span class="tr">Nesne yönelimli prensiplerle düzenli programlar yazma.</span></p>
             <div class="chips"><span class="chip">Java</span><span class="chip">Classes &amp; Objects</span><span class="chip">Inheritance</span><span class="chip">Polymorphism</span></div>
           </div>
           <div class="skill reveal">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
-            <h3><span class="ar">إدارة قواعد البيانات</span><span class="en">Database Management</span></h3>
-            <p><span class="ar">تصميم الجداول والعلاقات وكتابة الاستعلامات.</span><span class="en">Designing tables and relationships, and writing queries.</span></p>
+            <h3><span class="ar">إدارة قواعد البيانات</span><span class="en">Database Management</span><span class="tr">Veritabanı Yönetimi</span></h3>
+            <p><span class="ar">تصميم الجداول والعلاقات وكتابة الاستعلامات.</span><span class="en">Designing tables and relationships, and writing queries.</span><span class="tr">Tablo ve ilişki tasarımı, sorgu yazımı.</span></p>
             <div class="chips"><span class="chip">MySQL</span><span class="chip">SQL Queries</span><span class="chip">ERD</span><span class="chip">Normalization</span></div>
           </div>
           <div class="skill reveal">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
-            <h3><span class="ar">إعلانات Meta</span><span class="en">Meta Ads Specialist</span></h3>
-            <p><span class="ar">إنشاء وإدارة حملات ممولة على فيسبوك وإنستغرام واستهداف الجمهور المناسب.</span><span class="en">Creating and managing paid campaigns on Facebook &amp; Instagram, targeting the right audience.</span></p>
+            <h3><span class="ar">إعلانات Meta</span><span class="en">Meta Ads Specialist</span><span class="tr">Meta Reklam Uzmanı</span></h3>
+            <p><span class="ar">إنشاء وإدارة حملات ممولة على فيسبوك وإنستغرام واستهداف الجمهور المناسب.</span><span class="en">Creating and managing paid campaigns on Facebook &amp; Instagram, targeting the right audience.</span><span class="tr">Facebook ve Instagram'da sponsorlu kampanyalar oluşturma ve doğru kitleyi hedefleme.</span></p>
             <div class="chips"><span class="chip">Ads Manager</span><span class="chip">Targeting</span><span class="chip">Facebook</span><span class="chip">Instagram</span></div>
           </div>
           
@@ -589,20 +599,22 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="num">03.</div>
-          <h2><span class="ar">إنتاج الفيديو</span><span class="en">Video Production</span></h2>
+          <h2><span class="ar">إنتاج الفيديو</span><span class="en">Video Production</span><span class="tr">Video Prodüksiyon</span></h2>
         </div>
 
         <div class="vp-intro reveal">
           <div>
             <p class="vp-lead ar">منذ أكتوبر 2023 أوثّق <em>العمل الإنساني الميداني في غزة</em> لصالح مؤسسات دولية، من قوافل المياه إلى التكايا التي تطبخ آلاف الوجبات، وأحوّل اللقطات الخام إلى <em>قصص تحرّك الجمهور والمتبرعين</em>.</p>
             <p class="vp-lead en">Since October 2023 I've been documenting <em>humanitarian fieldwork in Gaza</em> for international organizations, from water convoys to community kitchens cooking thousands of meals, turning raw footage into <em>stories that move audiences and donors</em>.</p>
+            <p class="vp-lead tr">Ekim 2023'ten bu yana uluslararası kuruluşlar için <em>Gazze'deki insani saha çalışmalarını</em> belgeliyorum; su konvoylarından binlerce öğün pişiren aşevlerine kadar ham görüntüleri <em>izleyiciyi ve bağışçıları etkileyen hikâyelere</em> dönüştürüyorum.</p>
             <p class="vp-sub ar">أصوّر وأمنتج وأصمّم بنفسي، وأجمع الحس الفني مع تفكير تحليلي من خبرتي في الإعلانات الممولة: أعرف ما الذي يوقف المشاهد عن التمرير.</p>
             <p class="vp-sub en">I shoot, edit and design end to end, pairing an artistic eye with analytical thinking from paid advertising: I know what stops a viewer from scrolling.</p>
+            <p class="vp-sub tr">Çekim, kurgu ve tasarımı baştan sona kendim yapıyorum; sanatsal bakışı reklam deneyiminden gelen analitik düşünceyle birleştiriyorum: izleyiciyi neyin durdurduğunu biliyorum.</p>
           </div>
           <div class="vp-stats">
-            <div class="vp-stat"><div class="big">3+</div><div class="lbl"><span class="ar">سنوات خبرة ميدانية</span><span class="en">Years in the field</span></div></div>
-            <div class="vp-stat"><div class="big">AR · TR</div><div class="lbl"><span class="ar">نصوص بلغة الجمهور</span><span class="en">On-screen languages</span></div></div>
-            <div class="vp-stat"><div class="big" style="font-size:1.35rem;line-height:1.5">16:9<br>9:16</div><div class="lbl"><span class="ar">أفقي وعمودي</span><span class="en">Landscape &amp; vertical</span></div></div>
+            <div class="vp-stat"><div class="big">3+</div><div class="lbl"><span class="ar">سنوات خبرة ميدانية</span><span class="en">Years in the field</span><span class="tr">Yıllık saha deneyimi</span></div></div>
+            <div class="vp-stat"><div class="big" style="font-size:1.05rem;line-height:1.9;white-space:nowrap">AR · EN · TR</div><div class="lbl"><span class="ar">عربي · إنجليزي · تركي</span><span class="en">Arabic · English · Turkish</span><span class="tr">Arapça · İngilizce · Türkçe</span></div></div>
+            <div class="vp-stat"><div class="big" style="font-size:1.35rem;line-height:1.5">16:9<br>9:16</div><div class="lbl"><span class="ar">أفقي وعمودي</span><span class="en">Landscape &amp; vertical</span><span class="tr">Yatay ve dikey</span></div></div>
           </div>
         </div>
 
@@ -615,7 +627,7 @@
               <span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>
               <div class="reel-title">Showreel 2026</div>
               <div class="reel-note" id="reelNote">
-                <span class="ar">دقيقة من أقوى لقطاتي الميدانية في غزة. اضغط للتشغيل.</span><span class="en">One minute of my strongest field footage from Gaza. Press play.</span>
+                <span class="ar">دقيقة من أقوى لقطاتي الميدانية في غزة. اضغط للتشغيل.</span><span class="en">One minute of my strongest field footage from Gaza. Press play.</span><span class="tr">Gazze'deki saha çalışmalarımdan en güçlü bir dakika. Oynatmak için tıklayın.</span>
               </div>
             </div>
           </div>
@@ -624,68 +636,68 @@
         <div class="caps">
           <div class="cap reveal"><span class="n">01</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
-            <h4><span class="ar">سرد القصص</span><span class="en">Storytelling</span></h4>
-            <p><span class="ar">فيديو يحكي قصة إنسان واحد، لا مجرد توثيق للحدث.</span><span class="en">Films built around one person's story, not just event coverage.</span></p>
+            <h4><span class="ar">سرد القصص</span><span class="en">Storytelling</span><span class="tr">Hikâye anlatımı</span></h4>
+            <p><span class="ar">فيديو يحكي قصة إنسان واحد، لا مجرد توثيق للحدث.</span><span class="en">Films built around one person's story, not just event coverage.</span><span class="tr">Sadece olayı değil, tek bir insanın hikâyesini anlatan filmler.</span></p>
             <div class="cap-tool">Premiere Pro</div>
           </div>
           <div class="cap reveal"><span class="n">02</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 17h4"/></svg></div>
-            <h4><span class="ar">ريلز عمودية مترجمة</span><span class="en">Subtitled vertical reels</span></h4>
-            <p><span class="ar">مقاطع 9:16 بترجمة بلغة الجمهور: عربي وتركي وإنجليزي.</span><span class="en">9:16 cuts subtitled in the audience's language: Arabic, Turkish, English.</span></p>
+            <h4><span class="ar">ريلز عمودية مترجمة</span><span class="en">Subtitled vertical reels</span><span class="tr">Altyazılı dikey Reels</span></h4>
+            <p><span class="ar">مقاطع 9:16 بترجمة بلغة الجمهور: عربي وتركي وإنجليزي.</span><span class="en">9:16 cuts subtitled in the audience's language: Arabic, Turkish, English.</span><span class="tr">Hedef kitlenin dilinde altyazılı 9:16 kurgular: Arapça, Türkçe, İngilizce.</span></p>
             <div class="cap-tool">Premiere Pro · CapCut</div>
           </div>
           <div class="cap reveal"><span class="n">03</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div>
-            <h4><span class="ar">عناوين وأرقام متحركة</span><span class="en">Motion titles &amp; numbers</span></h4>
-            <p><span class="ar">موشن جرافيك بسيط يبرز الأرقام والإنجازات بوضوح.</span><span class="en">Clean motion graphics that make numbers and impact land.</span></p>
+            <h4><span class="ar">عناوين وأرقام متحركة</span><span class="en">Motion titles &amp; numbers</span><span class="tr">Hareketli başlıklar ve sayılar</span></h4>
+            <p><span class="ar">موشن جرافيك بسيط يبرز الأرقام والإنجازات بوضوح.</span><span class="en">Clean motion graphics that make numbers and impact land.</span><span class="tr">Sayıları ve etkiyi net gösteren sade motion grafikler.</span></p>
             <div class="cap-tool">After Effects</div>
           </div>
           <div class="cap reveal"><span class="n">04</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" opacity=".35"/></svg></div>
-            <h4><span class="ar">تلوين وصوت نظيف</span><span class="en">Color &amp; clean audio</span></h4>
-            <p><span class="ar">تصحيح وتدريج ألوان سينمائي، وتنظيف الصوت من الضجيج.</span><span class="en">Cinematic color grading and noise-free, balanced sound.</span></p>
+            <h4><span class="ar">تلوين وصوت نظيف</span><span class="en">Color &amp; clean audio</span><span class="tr">Renk ve temiz ses</span></h4>
+            <p><span class="ar">تصحيح وتدريج ألوان سينمائي، وتنظيف الصوت من الضجيج.</span><span class="en">Cinematic color grading and noise-free, balanced sound.</span><span class="tr">Sinematik renk düzenleme ve gürültüsüz, dengeli ses.</span></p>
             <div class="cap-tool">Premiere Pro (Lumetri)</div>
           </div>
           <div class="cap reveal"><span class="n">05</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
-            <h4><span class="ar">تصوير ميداني</span><span class="en">Field filming</span></h4>
-            <p><span class="ar">تصوير في ظروف صعبة بـ iPhone 16 Pro Max، بلقطات وثائقية سينمائية.</span><span class="en">Shooting in tough conditions on iPhone 16 Pro Max, documentary-cinematic style.</span></p>
+            <h4><span class="ar">تصوير ميداني</span><span class="en">Field filming</span><span class="tr">Saha çekimi</span></h4>
+            <p><span class="ar">تصوير في ظروف صعبة بـ iPhone 16 Pro Max، بلقطات وثائقية سينمائية.</span><span class="en">Shooting in tough conditions on iPhone 16 Pro Max, documentary-cinematic style.</span><span class="tr">Zor koşullarda iPhone 16 Pro Max ile belgesel-sinematik çekim.</span></p>
             <div class="cap-tool">iPhone 16 Pro Max</div>
           </div>
           <div class="cap reveal"><span class="n">06</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
-            <h4><span class="ar">سير عمل بالذكاء الاصطناعي</span><span class="en">AI-powered workflow</span></h4>
-            <p><span class="ar">أدوات AI لإنجاز أسرع، وهوية بصرية متسقة، وتعليق صوتي احترافي.</span><span class="en">AI tools for faster delivery, a consistent visual identity and pro voiceovers.</span></p>
+            <h4><span class="ar">سير عمل بالذكاء الاصطناعي</span><span class="en">AI-powered workflow</span><span class="tr">Yapay zekâ destekli iş akışı</span></h4>
+            <p><span class="ar">أدوات AI لإنجاز أسرع، وهوية بصرية متسقة، وتعليق صوتي احترافي.</span><span class="en">AI tools for faster delivery, a consistent visual identity and pro voiceovers.</span><span class="tr">Daha hızlı teslim, tutarlı görsel kimlik ve profesyonel seslendirme için AI araçları.</span></p>
             <div class="cap-tool">AI Tools</div>
           </div>
         </div>
 
         <div class="flow reveal">
-          <div class="step"><div class="k">01</div><h5><span class="ar">الفكرة</span><span class="en">Brief</span></h5><p><span class="ar">نحدد الهدف والجمهور والرسالة قبل التصوير.</span><span class="en">Goal, audience and message, before a single shot.</span></p></div>
-          <div class="step"><div class="k">02</div><h5><span class="ar">التصوير</span><span class="en">Shoot</span></h5><p><span class="ar">لقطات ميدانية تخدم القصة، أفقي أو عمودي.</span><span class="en">Field footage that serves the story, landscape or vertical.</span></p></div>
-          <div class="step"><div class="k">03</div><h5><span class="ar">المونتاج</span><span class="en">Edit</span></h5><p><span class="ar">بناء القصة، تلوين، صوت، عناوين وترجمة.</span><span class="en">Story cut, color, sound, titles and subtitles.</span></p></div>
-          <div class="step"><div class="k">04</div><h5><span class="ar">التسليم</span><span class="en">Deliver</span></h5><p><span class="ar">نسخ جاهزة لكل منصة وبكل لغة مطلوبة.</span><span class="en">Platform-ready versions in every language needed.</span></p></div>
+          <div class="step"><div class="k">01</div><h5><span class="ar">الفكرة</span><span class="en">Brief</span><span class="tr">Fikir</span></h5><p><span class="ar">نحدد الهدف والجمهور والرسالة قبل التصوير.</span><span class="en">Goal, audience and message, before a single shot.</span><span class="tr">Tek bir çekimden önce hedef, kitle ve mesaj.</span></p></div>
+          <div class="step"><div class="k">02</div><h5><span class="ar">التصوير</span><span class="en">Shoot</span><span class="tr">Çekim</span></h5><p><span class="ar">لقطات ميدانية تخدم القصة، أفقي أو عمودي.</span><span class="en">Field footage that serves the story, landscape or vertical.</span><span class="tr">Hikâyeye hizmet eden yatay veya dikey saha görüntüleri.</span></p></div>
+          <div class="step"><div class="k">03</div><h5><span class="ar">المونتاج</span><span class="en">Edit</span><span class="tr">Kurgu</span></h5><p><span class="ar">بناء القصة، تلوين، صوت، عناوين وترجمة.</span><span class="en">Story cut, color, sound, titles and subtitles.</span><span class="tr">Hikâye kurgusu, renk, ses, başlıklar ve altyazılar.</span></p></div>
+          <div class="step"><div class="k">04</div><h5><span class="ar">التسليم</span><span class="en">Deliver</span><span class="tr">Teslim</span></h5><p><span class="ar">نسخ جاهزة لكل منصة وبكل لغة مطلوبة.</span><span class="en">Platform-ready versions in every language needed.</span><span class="tr">Her platform ve her dil için yayına hazır versiyonlar.</span></p></div>
         </div>
 
         <div class="vp-bottom">
           <div class="vp-box reveal">
-            <h4><span class="ar">الأدوات</span><span class="en">Toolkit</span></h4>
+            <h4><span class="ar">الأدوات</span><span class="en">Toolkit</span><span class="tr">Araçlar</span></h4>
             <div class="tools">
               <div class="tool t-pr"><div class="logo">Pr</div><div class="nm">Premiere Pro</div></div>
               <div class="tool t-ps"><div class="logo">Ps</div><div class="nm">Photoshop</div></div>
               <div class="tool t-ai"><div class="logo">Ai</div><div class="nm">Illustrator</div></div>
               <div class="tool t-ae"><div class="logo">Ae</div><div class="nm">After Effects</div></div>
               <div class="tool t-cc"><div class="logo">✂</div><div class="nm">CapCut</div></div>
-              <div class="tool t-x"><div class="logo">AI</div><div class="nm"><span class="ar">أدوات AI</span><span class="en">AI tools</span></div></div>
+              <div class="tool t-x"><div class="logo">AI</div><div class="nm"><span class="ar">أدوات AI</span><span class="en">AI tools</span><span class="tr">AI araçları</span></div></div>
             </div>
           </div>
           <div class="vp-box edge reveal">
             <div>
-              <h4><span class="ar">عندك قصة تستحق أن تُروى؟</span><span class="en">Have a story worth telling?</span></h4>
-              <p><span class="ar">توثيق مشروع، حملة تبرعات، أو محتوى لمنصاتك. <b>أرسل لي الفكرة وأعود إليك بخطة تصوير ومونتاج.</b></span><span class="en">A field project, a fundraising campaign or content for your channels. <b>Send me the idea and I'll come back with a shoot &amp; edit plan.</b></span></p>
+              <h4><span class="ar">عندك قصة تستحق أن تُروى؟</span><span class="en">Have a story worth telling?</span><span class="tr">Anlatılmaya değer bir hikâyeniz mi var?</span></h4>
+              <p><span class="ar">توثيق مشروع، حملة تبرعات، أو محتوى لمنصاتك. <b>أرسل لي الفكرة وأعود إليك بخطة تصوير ومونتاج.</b></span><span class="en">A field project, a fundraising campaign or content for your channels. <b>Send me the idea and I'll come back with a shoot &amp; edit plan.</b></span><span class="tr">Bir saha projesi, bağış kampanyası ya da kanallarınız için içerik. <b>Fikrinizi gönderin, size çekim ve kurgu planıyla döneyim.</b></span></p>
             </div>
             <div class="btns">
-              <a class="btn btn-amber" href="mailto:mosabalqanou@icloud.com?subject=Video%20Production"><span class="ar">راسلني</span><span class="en">Email me</span></a>
+              <a class="btn btn-amber" href="mailto:mosabalqanou@icloud.com?subject=Video%20Production"><span class="ar">راسلني</span><span class="en">Email me</span><span class="tr">E-posta gönderin</span></a>
               <a class="btn btn-outline" href="https://wa.me/970598822796" target="_blank" rel="noopener">WhatsApp</a>
             </div>
           </div>
@@ -697,7 +709,7 @@
       <div class="container">
         <div class="section-head reveal">
           <div class="num">04.</div>
-          <h2><span class="ar">المشاريع</span><span class="en">Projects</span></h2>
+          <h2><span class="ar">المشاريع</span><span class="en">Projects</span><span class="tr">Projeler</span></h2>
         </div>
         <!-- ===== Case study: Al-Muhannad Pharmacy ===== -->
         <!-- حط روابط المشروع هون لما ترفعه | Put the project links here -->
@@ -718,36 +730,37 @@
 
             <div class="case-body">
               <div>
-                <div class="case-kicker"><span class="ar">مشروع رئيسي · دراسة حالة</span><span class="en">Main project · Case study</span></div>
-                <h3><span class="ar">صيدلية المهند</span><span class="en">Al-Muhannad Pharmacy</span></h3>
-                <div class="en-name"><span class="ar">AL-MUHANNAD PHARMACY</span><span class="en">صيدلية المهند</span></div>
+                <div class="case-kicker"><span class="ar">مشروع رئيسي · دراسة حالة</span><span class="en">Main project · Case study</span><span class="tr">Ana proje · Vaka çalışması</span></div>
+                <h3><span class="ar">صيدلية المهند</span><span class="en">Al-Muhannad Pharmacy</span><span class="tr">Al-Muhannad Eczanesi</span></h3>
+                <div class="en-name"><span class="ar">AL-MUHANNAD PHARMACY</span><span class="en">صيدلية المهند</span><span class="tr">صيدلية المهند</span></div>
                 <p class="case-desc ar">متجر إلكتروني لصيدلية حقيقية بشمال غزة مفتوحة 24 ساعة. المريض بيقدر يبحث عن الدواء بالاسم التجاري أو بالمادة الفعالة، ويقارن البدائل المسجّلة، ويرفع وصفته الطبية، ويطلب توصيل لكل قطاع غزة بـ 3 شيكل أو استلام من الصيدلية، ويدفع كاش أو بالمحافظ الإلكترونية المحلية.</p>
                 <p class="case-desc en">A premium online storefront for a real 24/7 community pharmacy in North Gaza. Patients can search medicines by brand name or active ingredient, compare registered alternatives, upload prescriptions, and order delivery across the Gaza Strip (3 ILS) or in-store pickup, paying cash or via local e-wallets.</p>
+            <p class="case-desc tr">Kuzey Gazze'de 7/24 açık gerçek bir eczane için online mağaza. Hastalar ilaçları marka adı veya etken maddeye göre arayabilir, kayıtlı alternatifleri karşılaştırabilir, reçete yükleyebilir; Gazze Şeridi'nin her yerine 3 ₪ teslimat ya da eczaneden teslim alma seçip nakit veya yerel cüzdanlarla ödeyebilir.</p>
                 <div class="case-meta">
-                  <div><small><span class="ar">دوري</span><span class="en">My role</span></small><b><span class="ar">تصميم UI/UX + برمجة الواجهة</span><span class="en">UI/UX design + Front-end</span></b></div>
-                  <div><small><span class="ar">النوع</span><span class="en">Type</span></small><b><span class="ar">متجر إلكتروني · رعاية صحية</span><span class="en">E-commerce · Healthcare</span></b></div>
-                  <div><small><span class="ar">الحالة</span><span class="en">Status</span></small><b><span class="ar">نموذج واجهة مكتمل وشغال</span><span class="en">Working front-end prototype</span></b></div>
-                  <div><small><span class="ar">المكان</span><span class="en">Location</span></small><b><span class="ar">شمال غزة · شارع أحمد ياسين</span><span class="en">North Gaza · Ahmed Yassin St.</span></b></div>
+                  <div><small><span class="ar">دوري</span><span class="en">My role</span><span class="tr">Rolüm</span></small><b><span class="ar">تصميم UI/UX + برمجة الواجهة</span><span class="en">UI/UX design + Front-end</span><span class="tr">UI/UX tasarımı + Ön yüz</span></b></div>
+                  <div><small><span class="ar">النوع</span><span class="en">Type</span><span class="tr">Tür</span></small><b><span class="ar">متجر إلكتروني · رعاية صحية</span><span class="en">E-commerce · Healthcare</span><span class="tr">E-ticaret · Sağlık</span></b></div>
+                  <div><small><span class="ar">الحالة</span><span class="en">Status</span><span class="tr">Durum</span></small><b><span class="ar">نموذج واجهة مكتمل وشغال</span><span class="en">Working front-end prototype</span><span class="tr">Çalışan ön yüz prototipi</span></b></div>
+                  <div><small><span class="ar">المكان</span><span class="en">Location</span><span class="tr">Konum</span></small><b><span class="ar">شمال غزة · شارع أحمد ياسين</span><span class="en">North Gaza · Ahmed Yassin St.</span><span class="tr">Kuzey Gazze · Ahmed Yasin Cad.</span></b></div>
                 </div>
                 <div class="case-links">
                   <a class="btn btn-gold" data-link="live" target="_blank" rel="noopener" data-soon="">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
-                    <span class="ar">شاهد الموقع</span><span class="en">Live demo</span>
+                    <span class="ar">شاهد الموقع</span><span class="en">Live demo</span><span class="tr">Siteyi görüntüle</span>
                   </a>
                   
                 </div>
               </div>
 
               <div class="case-features">
-                <h4><span class="ar">أبرز الميزات</span><span class="en">Key features</span></h4>
+                <h4><span class="ar">أبرز الميزات</span><span class="en">Key features</span><span class="tr">Öne çıkan özellikler</span></h4>
                 <ul class="feat-list">
-                  <li><span class="dot">01</span><span><b><span class="ar">بحث ذكي:</span><span class="en">Smart search:</span></b> <span class="ar">بالاسم التجاري أو المادة الفعالة أو الشكل الصيدلاني، والنتائج بتتحدث مع الكتابة.</span><span class="en">by brand, active ingredient or dosage form, with live results.</span></span></li>
-                  <li><span class="dot">02</span><span><b><span class="ar">بدائل ذكية:</span><span class="en">Smart alternatives:</span></b> <span class="ar">أدوية بنفس المادة الفعالة، مع قديش بيوفّر كل بديل.</span><span class="en">same-ingredient medicines and how much each one saves.</span></span></li>
-                  <li><span class="dot">03</span><span><b><span class="ar">كتالوج 60 دواء:</span><span class="en">60-medicine catalog:</span></b> <span class="ar">6 تصنيفات، وشارات «بوصفة» و«صناعة فلسطينية» و«غير متوفر».</span><span class="en">6 categories with Rx, Made-in-Palestine and out-of-stock badges.</span></span></li>
-                  <li><span class="dot">04</span><span><b><span class="ar">رفع الوصفة الطبية:</span><span class="en">Prescription upload:</span></b> <span class="ar">الطلب ما بيكمل إذا في دواء بوصفة بدون صورة الوصفة.</span><span class="en">checkout is blocked for Rx items until a prescription is uploaded.</span></span></li>
-                  <li><span class="dot">05</span><span><b><span class="ar">سلة متكاملة:</span><span class="en">Full cart:</span></b> <span class="ar">منع تجاوز المخزون، توصيل 3 ₪ أو استلام مجاني، ومجموع بيتحدّث لحاله.</span><span class="en">stock limits, 3 ILS delivery or free pickup, live totals.</span></span></li>
-                  <li><span class="dot">06</span><span><b><span class="ar">دفع محلي:</span><span class="en">Local payments:</span></b> <span class="ar">كاش، بنك فلسطين، PalPay، Jawwal Pay، مع رقم تحويل وزر نسخ.</span><span class="en">cash, Bank of Palestine, PalPay, Jawwal Pay, with copyable transfer number.</span></span></li>
-                  <li><span class="dot">07</span><span><b><span class="ar">وضع ليلي وتصميم متجاوب</span><span class="en">Dark mode &amp; fully responsive</span></b> <span class="ar">من اليمين لليسار (RTL).</span><span class="en">right-to-left (RTL) layout.</span></span></li>
+                  <li><span class="dot">01</span><span><b><span class="ar">بحث ذكي:</span><span class="en">Smart search:</span><span class="tr">Akıllı arama:</span></b> <span class="ar">بالاسم التجاري أو المادة الفعالة أو الشكل الصيدلاني، والنتائج بتتحدث مع الكتابة.</span><span class="en">by brand, active ingredient or dosage form, with live results.</span><span class="tr">marka adı, etken madde veya ilaç formuna göre, anlık sonuçlarla.</span></span></li>
+                  <li><span class="dot">02</span><span><b><span class="ar">بدائل ذكية:</span><span class="en">Smart alternatives:</span><span class="tr">Akıllı alternatifler:</span></b> <span class="ar">أدوية بنفس المادة الفعالة، مع قديش بيوفّر كل بديل.</span><span class="en">same-ingredient medicines and how much each one saves.</span><span class="tr">aynı etken maddeli ilaçlar ve her birinin sağladığı tasarruf.</span></span></li>
+                  <li><span class="dot">03</span><span><b><span class="ar">كتالوج 60 دواء:</span><span class="en">60-medicine catalog:</span><span class="tr">60 ilaçlık katalog:</span></b> <span class="ar">6 تصنيفات، وشارات «بوصفة» و«صناعة فلسطينية» و«غير متوفر».</span><span class="en">6 categories with Rx, Made-in-Palestine and out-of-stock badges.</span><span class="tr">Reçeteli, Filistin malı ve stokta yok rozetleriyle 6 kategori.</span></span></li>
+                  <li><span class="dot">04</span><span><b><span class="ar">رفع الوصفة الطبية:</span><span class="en">Prescription upload:</span><span class="tr">Reçete yükleme:</span></b> <span class="ar">الطلب ما بيكمل إذا في دواء بوصفة بدون صورة الوصفة.</span><span class="en">checkout is blocked for Rx items until a prescription is uploaded.</span><span class="tr">reçeteli ürünlerde reçete yüklenene kadar sipariş tamamlanamaz.</span></span></li>
+                  <li><span class="dot">05</span><span><b><span class="ar">سلة متكاملة:</span><span class="en">Full cart:</span><span class="tr">Eksiksiz sepet:</span></b> <span class="ar">منع تجاوز المخزون، توصيل 3 ₪ أو استلام مجاني، ومجموع بيتحدّث لحاله.</span><span class="en">stock limits, 3 ILS delivery or free pickup, live totals.</span><span class="tr">stok sınırı, 3 ₪ teslimat veya ücretsiz teslim alma, anlık toplam.</span></span></li>
+                  <li><span class="dot">06</span><span><b><span class="ar">دفع محلي:</span><span class="en">Local payments:</span><span class="tr">Yerel ödeme:</span></b> <span class="ar">كاش، بنك فلسطين، PalPay، Jawwal Pay، مع رقم تحويل وزر نسخ.</span><span class="en">cash, Bank of Palestine, PalPay, Jawwal Pay, with copyable transfer number.</span><span class="tr">nakit, Bank of Palestine, PalPay, Jawwal Pay; kopyalanabilir havale numarasıyla.</span></span></li>
+                  <li><span class="dot">07</span><span><b><span class="ar">وضع ليلي وتصميم متجاوب</span><span class="en">Dark mode &amp; fully responsive</span><span class="tr">Karanlık mod ve tam duyarlı tasarım</span></b> <span class="ar">من اليمين لليسار (RTL).</span><span class="en">right-to-left (RTL) layout.</span><span class="tr">sağdan sola (RTL) düzen.</span></span></li>
                 </ul>
                 <div class="chips">
                   <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Vanilla JS</span><span class="chip">SVG</span><span class="chip">IntersectionObserver</span><span class="chip">localStorage</span><span class="chip">RTL</span>
@@ -756,41 +769,41 @@
             </div>
 
             <div class="case-section">
-              <h4><span class="ar">تحديات وحلول</span><span class="en">Challenges &amp; solutions</span></h4>
+              <h4><span class="ar">تحديات وحلول</span><span class="en">Challenges &amp; solutions</span><span class="tr">Sorunlar ve çözümler</span></h4>
               <div class="challenges">
                 <div class="challenge">
-                  <div class="q"><span class="ar">التحدي</span><span class="en">Challenge</span></div>
-                  <div class="qt"><span class="ar">الصور الخارجية ما كانت تفتح بسبب ضعف النت بغزة.</span><span class="en">External images wouldn't load on Gaza's weak internet.</span></div>
-                  <div class="a"><span class="ar">الحل</span><span class="en">Solution</span></div>
-                  <div class="at"><span class="ar">رسمت كل الصور بالكود (SVG) وبتتولد من البيانات، فالموقع بيظهر كامل بدون أي رابط خارجي.</span><span class="en">Drew every image in code (SVG), generated from data, so the site renders fully with zero external links.</span></div>
+                  <div class="q"><span class="ar">التحدي</span><span class="en">Challenge</span><span class="tr">Sorun</span></div>
+                  <div class="qt"><span class="ar">الصور الخارجية ما كانت تفتح بسبب ضعف النت بغزة.</span><span class="en">External images wouldn't load on Gaza's weak internet.</span><span class="tr">Gazze'nin zayıf internetinde dış görseller yüklenmiyordu.</span></div>
+                  <div class="a"><span class="ar">الحل</span><span class="en">Solution</span><span class="tr">Çözüm</span></div>
+                  <div class="at"><span class="ar">رسمت كل الصور بالكود (SVG) وبتتولد من البيانات، فالموقع بيظهر كامل بدون أي رابط خارجي.</span><span class="en">Drew every image in code (SVG), generated from data, so the site renders fully with zero external links.</span><span class="tr">Tüm görselleri kodla (SVG) verilerden ürettim; site hiçbir dış bağlantı olmadan eksiksiz açılıyor.</span></div>
                 </div>
                 <div class="challenge">
-                  <div class="q"><span class="ar">التحدي</span><span class="en">Challenge</span></div>
-                  <div class="qt"><span class="ar">قوانين بيع الأدوية بفلسطين.</span><span class="en">Palestinian medicine-sales regulations.</span></div>
-                  <div class="a"><span class="ar">الحل</span><span class="en">Solution</span></div>
-                  <div class="at"><span class="ar">سعر موحّد من وزارة الصحة بدون عروض أو خصومات، وإلزام رفع الوصفة للأدوية اللي بدها وصفة.</span><span class="en">Unified Ministry of Health pricing with no discounts, and mandatory prescriptions for Rx medicines.</span></div>
+                  <div class="q"><span class="ar">التحدي</span><span class="en">Challenge</span><span class="tr">Sorun</span></div>
+                  <div class="qt"><span class="ar">قوانين بيع الأدوية بفلسطين.</span><span class="en">Palestinian medicine-sales regulations.</span><span class="tr">Filistin'de ilaç satış mevzuatı.</span></div>
+                  <div class="a"><span class="ar">الحل</span><span class="en">Solution</span><span class="tr">Çözüm</span></div>
+                  <div class="at"><span class="ar">سعر موحّد من وزارة الصحة بدون عروض أو خصومات، وإلزام رفع الوصفة للأدوية اللي بدها وصفة.</span><span class="en">Unified Ministry of Health pricing with no discounts, and mandatory prescriptions for Rx medicines.</span><span class="tr">İndirimsiz, Sağlık Bakanlığı'nın tek tip fiyatları ve reçeteli ilaçlar için zorunlu reçete.</span></div>
                 </div>
                 <div class="challenge">
-                  <div class="q"><span class="ar">التحدي</span><span class="en">Challenge</span></div>
-                  <div class="qt"><span class="ar">طرق الدفع المتاحة فعلياً بغزة.</span><span class="en">Payment methods that actually work in Gaza.</span></div>
-                  <div class="a"><span class="ar">الحل</span><span class="en">Solution</span></div>
-                  <div class="at"><span class="ar">دعم المحافظ المحلية (PalPay، Jawwal Pay، بنك فلسطين) والكاش، مع قبول العملة المهترئة إذا جودتها مقبولة.</span><span class="en">Local wallets (PalPay, Jawwal Pay, Bank of Palestine) plus cash — even worn banknotes in acceptable condition.</span></div>
+                  <div class="q"><span class="ar">التحدي</span><span class="en">Challenge</span><span class="tr">Sorun</span></div>
+                  <div class="qt"><span class="ar">طرق الدفع المتاحة فعلياً بغزة.</span><span class="en">Payment methods that actually work in Gaza.</span><span class="tr">Gazze'de gerçekten işleyen ödeme yöntemleri.</span></div>
+                  <div class="a"><span class="ar">الحل</span><span class="en">Solution</span><span class="tr">Çözüm</span></div>
+                  <div class="at"><span class="ar">دعم المحافظ المحلية (PalPay، Jawwal Pay، بنك فلسطين) والكاش، مع قبول العملة المهترئة إذا جودتها مقبولة.</span><span class="en">Local wallets (PalPay, Jawwal Pay, Bank of Palestine) plus cash — even worn banknotes in acceptable condition.</span><span class="tr">Yerel cüzdanlar (PalPay, Jawwal Pay, Bank of Palestine) ve nakit; kabul edilebilir durumdaki yıpranmış banknotlar bile.</span></div>
                 </div>
               </div>
               <div class="case-foot">
                 <div class="next-steps">
-                  <h4><span class="ar">الخطوات الجاية</span><span class="en">What's next</span></h4>
+                  <h4><span class="ar">الخطوات الجاية</span><span class="en">What's next</span><span class="tr">Sırada ne var</span></h4>
                   <ul>
                     <li>Backend: Java Spring Boot + MySQL</li>
-                    <li><span class="ar">لوحة تحكم للصيدلي</span><span class="en">Pharmacist dashboard</span></li>
-                    <li><span class="ar">مخزون بالدفعات وتواريخ الانتهاء</span><span class="en">Batch stock &amp; expiry dates</span></li>
-                    <li><span class="ar">مراجعة الوصفات ونقطة بيع</span><span class="en">Rx review &amp; POS</span></li>
-                    <li><span class="ar">ربط تسعيرة وزارة الصحة</span><span class="en">MoH official pricing</span></li>
+                    <li><span class="ar">لوحة تحكم للصيدلي</span><span class="en">Pharmacist dashboard</span><span class="tr">Eczacı paneli</span></li>
+                    <li><span class="ar">مخزون بالدفعات وتواريخ الانتهاء</span><span class="en">Batch stock &amp; expiry dates</span><span class="tr">Parti bazlı stok ve son kullanma tarihleri</span></li>
+                    <li><span class="ar">مراجعة الوصفات ونقطة بيع</span><span class="en">Rx review &amp; POS</span><span class="tr">Reçete inceleme ve satış noktası (POS)</span></li>
+                    <li><span class="ar">ربط تسعيرة وزارة الصحة</span><span class="en">MoH official pricing</span><span class="tr">Sağlık Bakanlığı resmî fiyatları</span></li>
                   </ul>
                 </div>
                 <div class="honest">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                  <span><span class="ar">أسماء الأدوية حقيقية، بس الأسعار والكميات تجريبية للعرض. الأسعار الرسمية رح تنسحب لاحقاً من تسعيرة وزارة الصحة.</span><span class="en">Medicine names are real; prices and quantities are demo values. Official prices will later come from the Ministry of Health list.</span></span>
+                  <span><span class="ar">أسماء الأدوية حقيقية، بس الأسعار والكميات تجريبية للعرض. الأسعار الرسمية رح تنسحب لاحقاً من تسعيرة وزارة الصحة.</span><span class="en">Medicine names are real; prices and quantities are demo values. Official prices will later come from the Ministry of Health list.</span><span class="tr">İlaç isimleri gerçektir; fiyat ve miktarlar örnek değerlerdir. Resmî fiyatlar ileride Sağlık Bakanlığı listesinden alınacaktır.</span></span>
                 </div>
               </div>
             </div>
@@ -804,10 +817,11 @@
             <img class="second" src="images/equipment-2.jpg" alt="Equipment Checkout System — inventory">
           </div>
           <div class="featured-info">
-            <div class="kicker"><span class="ar">مشروع آخر</span><span class="en">Another project</span></div>
+            <div class="kicker"><span class="ar">مشروع آخر</span><span class="en">Another project</span><span class="tr">Diğer proje</span></div>
             <h3>Equipment Checkout System</h3>
             <p class="ar">نظام لإدارة استعارة المعدات (لابتوبات، كاميرات، بروجكترات...) — إضافة المعدات، إعارتها، واستلامها مع تتبّع حالة كل قطعة.</p>
             <p class="en">A system for managing equipment loans (laptops, cameras, projectors...) — add items, check them out and receive them back while tracking each one's status.</p>
+            <p class="tr">Ekipman ödünç verme yönetim sistemi (dizüstü bilgisayar, kamera, projektör...): ekipman ekleme, ödünç verme ve geri alma, her parçanın durumunu takip etme.</p>
             <ul class="ar">
               <li>إضافة معدات مع تصنيف وصورة</li>
               <li>إعارة وإرجاع مع حد أقصى للمعدات المُعارة</li>
@@ -820,12 +834,18 @@
               <li>Search and filter by status</li>
               <li>Live stats dashboard</li>
             </ul>
+            <ul class="tr">
+              <li>Kategori ve görselle ekipman ekleme</li>
+              <li>Ödünç sınırıyla teslim ve iade</li>
+              <li>Duruma göre arama ve filtreleme</li>
+              <li>Canlı istatistik paneli</li>
+            </ul>
             <div class="chips" style="margin-bottom:20px"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
             
           </div>
         </div>
 
-        <h3 class="sub-head reveal"><span class="ar">مشاريع أخرى</span><span class="en">Other projects</span></h3>
+        <h3 class="sub-head reveal"><span class="ar">مشاريع أخرى</span><span class="en">Other projects</span><span class="tr">Diğer projeler</span></h3>
         <div class="names reveal">
           <span class="name-pill">Code Café</span>
           <span class="name-pill">Personal Portfolio Website</span>
@@ -838,8 +858,8 @@
       <div class="container">
         <div class="contact-box reveal">
           <div class="num" style="font-family:'JetBrains Mono',monospace;color:var(--accent)">05.</div>
-          <h2><span class="ar">لنعمل معاً</span><span class="en">Let's work together</span></h2>
-          <p><span class="ar">عندك مشروع موقع، حملة إعلانية، أو فيديو؟ تواصل معي عبر أي منصة.</span><span class="en">Have a website, an ad campaign or a video in mind? Reach me on any platform.</span></p>
+          <h2><span class="ar">لنعمل معاً</span><span class="en">Let's work together</span><span class="tr">Birlikte çalışalım</span></h2>
+          <p><span class="ar">عندك مشروع موقع، حملة إعلانية، أو فيديو؟ تواصل معي عبر أي منصة.</span><span class="en">Have a website, an ad campaign or a video in mind? Reach me on any platform.</span><span class="tr">Aklınızda bir web sitesi, reklam kampanyası ya da video mu var? Bana dilediğiniz platformdan ulaşın.</span></p>
           <div class="socials">
             <a class="social mail" href="mailto:mosabalqanou@icloud.com">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
@@ -866,24 +886,26 @@
 
   <footer>
     <div class="container">
-      © <span id="year"></span> <span class="ar">مصعب مهند القانوع — جميع الحقوق محفوظة</span><span class="en">Mosab Muhannad Alqanou — All rights reserved</span>
+      © <span id="year"></span> <span class="ar">مصعب مهند القانوع — جميع الحقوق محفوظة</span><span class="en">Mosab Muhannad Alqanou — All rights reserved</span><span class="tr">Mosab Muhannad Alqanou — Tüm hakları saklıdır</span>
     </div>
   </footer>
 
   <script>
     // ===== Language toggle =====
     const root = document.documentElement;
-    const langBtn = document.getElementById('langBtn');
+    const langBtns = document.querySelectorAll('#langSwitch button');
     function setLang(lang) {
+      if (!['ar','en','tr'].includes(lang)) lang = 'ar';
       root.lang = lang;
       root.dir = lang === 'ar' ? 'rtl' : 'ltr';
-      langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+      langBtns.forEach(b => b.classList.toggle('on', b.dataset.l === lang));
       try { localStorage.setItem('lang', lang); } catch (e) {}
     }
     let saved = 'ar';
     try { saved = localStorage.getItem('lang') || 'ar'; } catch (e) {}
-    setLang(saved);
-    langBtn.addEventListener('click', () => setLang(root.lang === 'ar' ? 'en' : 'ar'));
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    setLang(urlLang || saved);
+    langBtns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -908,8 +930,8 @@
       const slides = [...slider.querySelectorAll('.slide')];
       const nav = slider.querySelector('.slider-nav');
       const bar = slider.querySelector('.slider-progress');
-      const labels = [['الواجهة', 'Home'], ['الكتالوج', 'Catalog'], ['البدائل', 'Alternatives'], ['السلة والدفع', 'Checkout']];
-      nav.innerHTML = labels.map(([ar, en], i) => `<button type="button" class="${i ? '' : 'active'}"><span class="ar">${ar}</span><span class="en">${en}</span></button>`).join('');
+      const labels = [['الواجهة', 'Home', 'Ana sayfa'], ['الكتالوج', 'Catalog', 'Katalog'], ['البدائل', 'Alternatives', 'Alternatifler'], ['السلة والدفع', 'Checkout', 'Sepet ve ödeme']];
+      nav.innerHTML = labels.map(([ar, en, tr], i) => `<button type="button" class="${i ? '' : 'active'}"><span class="ar">${ar}</span><span class="en">${en}</span><span class="tr">${tr}</span></button>`).join('');
       const dots = [...nav.children];
       let cur = 0, timer;
       function go(i) {
@@ -954,7 +976,7 @@
       const src = reel.dataset.src.trim();
       if (!src) {
         document.getElementById('reelNote').innerHTML =
-          '<span class="ar">الشوريل قيد التجهيز. اطلب نماذج من أعمالي عبر الإيميل.</span><span class="en">Showreel in production. Email me for work samples.</span>';
+          '<span class="ar">الشوريل قيد التجهيز. اطلب نماذج من أعمالي عبر الإيميل.</span><span class="en">Showreel in production. Email me for work samples.</span><span class="tr">Showreel hazırlanıyor. İş örnekleri için e-posta gönderin.</span>';
       }
       function play() {
         if (!src) { location.href = 'mailto:mosabalqanou@icloud.com?subject=Showreel%20request'; return; }
