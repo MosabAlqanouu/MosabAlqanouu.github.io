@@ -282,7 +282,7 @@
     .reel-poster:hover .play svg { color: #111; }
     .reel-title { text-shadow: 0 2px 18px rgba(0,0,0,.7); font-size: clamp(1.4rem, 3.6vw, 2.4rem); font-weight: 700; letter-spacing: -.01em; }
     .reel-note { color: #d9dde2; text-shadow: 0 1px 8px rgba(0,0,0,.8); font-size: .92rem; max-width: 440px; }
-    .reel iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4; }
+    .reel iframe, .reel video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 4; background: #000; object-fit: contain; }
 
     /* capabilities */
     .caps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 34px; }
@@ -607,7 +607,7 @@
         </div>
 
         <!-- ضع رابط الشوريل هنا (YouTube أو Google Drive أو Vimeo) | Put your showreel link in data-src -->
-        <div class="reel reveal" id="reel" data-src="https://drive.google.com/file/d/185hVPnBPPi1ygCOUsa1sLO92NpHTXTz9/view">
+        <div class="reel reveal" id="reel" data-src="media/showreel.mp4">
           <div class="reel-poster" id="reelPoster" role="button" tabindex="0" aria-label="Play showreel">
             <div class="reel-corners"></div>
             <div class="reel-hud"><span class="rec">REC</span><span id="reelTc">00:00:00:00</span></div>
@@ -959,7 +959,9 @@
       function play() {
         if (!src) { location.href = 'mailto:mosabalqanou@icloud.com?subject=Showreel%20request'; return; }
         reel.classList.add('playing');
-        reel.innerHTML = `<iframe src="${embedUrl(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Showreel"></iframe>`;
+        reel.innerHTML = /\.mp4($|\?)/.test(src)
+          ? `<video src="${src}" controls autoplay playsinline preload="auto" poster="images/reel-poster.jpg"></video>`
+          : `<iframe src="${embedUrl(src)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Showreel"></iframe>`;
       }
       poster.addEventListener('click', play);
       poster.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
