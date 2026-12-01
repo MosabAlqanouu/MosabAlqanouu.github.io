@@ -228,8 +228,11 @@
     .featured-info ul { list-style: none; margin-bottom: 20px; }
     .featured-info li { color: var(--muted); font-size: .95rem; padding: 3px 0; }
     .featured-info li::before { content: "▹ "; color: var(--accent); }
+    .names { display: flex; flex-wrap: wrap; gap: 12px; }
+    .name-pill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 20px; font-weight: 500; direction: ltr; }
     .sub-head { font-size: 1.2rem; margin-bottom: 18px; color: var(--muted); }
     .social.mail svg { color: var(--accent); }
+    .social.mail .s-handle { word-break: normal; overflow-wrap: anywhere; font-size: .72rem; }
 
     /* ===== Video production ===== */
     #video { --amber: #ffb547; --rec: #ff4d4d; }
@@ -288,6 +291,7 @@
     .cap .ic svg { width: 22px; height: 22px; }
     .cap h4 { font-size: 1.05rem; margin-bottom: 6px; }
     .cap p { color: var(--muted); font-size: .9rem; }
+    .cap-tool { margin-top: 14px; display: inline-block; font-family: "JetBrains Mono", monospace; font-size: .72rem; color: var(--amber); border: 1px solid rgba(255,181,71,.35); border-radius: 6px; padding: 3px 8px; direction: ltr; }
 
     /* workflow */
     .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 34px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
@@ -481,7 +485,7 @@
           <span class="en">Hi, I'm <span class="hl">Mosab Muhannad Alqanou</span></span>
         </h1>
         <p class="role reveal">
-          <b>Full Stack Developer</b><i>|</i>HTML, CSS &amp; JavaScript<i>|</i>Java Programming<i>|</i>Object-Oriented Programming (OOP)<i>|</i>Database Management<i>|</i><b>Meta Ads Specialist</b><i>|</i><b>Video Production Specialist</b>
+          <b>Full Stack Developer</b><i>|</i><b>Video Production Specialist</b><i>|</i>HTML, CSS &amp; JavaScript<i>|</i>Java Programming<i>|</i>Object-Oriented Programming (OOP)<i>|</i>Database Management<i>|</i><b>Meta Ads Specialist</b>
         </p>
         <div class="hero-actions reveal">
           <a href="#projects" class="btn btn-primary">
@@ -514,17 +518,21 @@
         </div>
         <div class="about-grid">
           <div class="about-text reveal">
-            <p class="ar">أنا <strong>مصعب</strong>، طالب جامعي و<strong>مطوّر Full Stack</strong> أحب تحويل الأفكار إلى مواقع واضحة وسريعة. أبني واجهات باستخدام <strong>HTML وCSS وJavaScript</strong>، وأكتب برامج بلغة <strong>Java</strong> بأسلوب <strong>البرمجة كائنية التوجه (OOP)</strong>، وأتعامل مع <strong>قواعد البيانات MySQL</strong>.</p>
-            <p class="ar">إلى جانب البرمجة، أعمل في <strong>إدارة الإعلانات الممولة على Meta</strong> (فيسبوك وإنستغرام) و<strong>إنتاج الفيديو</strong> بخبرة ميدانية تزيد عن 3 سنوات، وهذا يعطيني نظرة تجمع بين الجانب التقني والتسويقي لأي مشروع.</p>
-            <p class="en">I'm <strong>Mosab</strong>, a university student and <strong>Full Stack Developer</strong> who enjoys turning ideas into clean, fast websites. I build interfaces with <strong>HTML, CSS and JavaScript</strong>, write <strong>Java</strong> using <strong>Object-Oriented Programming</strong>, and work with <strong>MySQL databases</strong>.</p>
-            <p class="en">Alongside development, I run <strong>paid ad campaigns on Meta</strong> (Facebook &amp; Instagram) and <strong>produce videos</strong> with 3+ years of field experience, giving me a view of projects that blends the technical and the marketing side.</p>
+            <p class="ar">أنا <strong>مصعب مهند القانوع</strong>، <strong>مختص إنتاج فيديو</strong> من غزة بخبرة ميدانية <strong>تزيد عن 3 سنوات</strong>. منذ أكتوبر 2023 أصوّر وأوثّق العمل الإنساني على الأرض لصالح <strong>مؤسسات دولية</strong>: قوافل المياه، والتكايا التي تطبخ آلاف الوجبات، ومناشدات العائلات في المخيمات.</p>
+            <p class="ar">أتولى العمل من البداية للنهاية: <strong>التصوير الميداني</strong> في ظروف صعبة، ثم <strong>المونتاج</strong> والتلوين والصوت على <strong>Adobe Premiere Pro</strong>، و<strong>الموشن جرافيك</strong> على <strong>After Effects</strong>، والتصاميم على <strong>Photoshop</strong> و<strong>Illustrator</strong>، مع نصوص على الشاشة بالعربي والتركي. وأستخدم أدوات الذكاء الاصطناعي لتسريع الإنجاز وبناء هوية بصرية متسقة.</p>
+            <p class="ar">إلى جانب ذلك أنا <strong>مطوّر Full Stack</strong> (HTML وCSS وJavaScript وJava وMySQL)، ولدي خبرة في <strong>إعلانات Meta</strong>، فأعرف ما الذي يوقف المشاهد عن التمرير وكيف يصل المحتوى للجمهور الصحيح.</p>
+            <p class="en">I'm <strong>Mosab Muhannad Alqanou</strong>, a <strong>Video Production Specialist</strong> from Gaza with <strong>3+ years of field experience</strong>. Since October 2023 I've been filming and documenting humanitarian work on the ground for <strong>international organizations</strong>: water convoys, community kitchens cooking thousands of meals, and appeals from families in the camps.</p>
+            <p class="en">I handle the work end to end: <strong>field filming</strong> in tough conditions, then <strong>editing</strong>, color and sound in <strong>Adobe Premiere Pro</strong>, <strong>motion graphics</strong> in <strong>After Effects</strong>, and design in <strong>Photoshop</strong> and <strong>Illustrator</strong>, with on-screen text in Arabic and Turkish. I use AI tools to deliver faster with a consistent visual identity.</p>
+            <p class="en">I'm also a <strong>Full Stack Developer</strong> (HTML, CSS, JavaScript, Java, MySQL) with <strong>Meta Ads</strong> experience, so I know what stops a viewer from scrolling and how content reaches the right audience.</p>
           </div>
-          <div class="stats reveal">
-            <div class="stat"><div class="big">&lt;/&gt;</div><div class="lbl"><span class="ar">تطوير الويب</span><span class="en">Web Development</span></div></div>
-            <div class="stat"><div class="big">OOP</div><div class="lbl"><span class="ar">برمجة Java</span><span class="en">Java Programming</span></div></div>
-            <div class="stat"><div class="big">SQL</div><div class="lbl"><span class="ar">قواعد البيانات</span><span class="en">Databases</span></div></div>
-            <div class="stat"><div class="big">Ads</div><div class="lbl"><span class="ar">إعلانات Meta</span><span class="en">Meta Ads</span></div></div>
-          </div>
+          
+<div class="stats reveal">
+            <div class="stat"><div class="big">3+</div><div class="lbl"><span class="ar">سنوات خبرة ميدانية</span><span class="en">Years in the field</span></div></div>
+            <div class="stat"><div class="big">Pr · Ae</div><div class="lbl"><span class="ar">مونتاج وموشن جرافيك</span><span class="en">Editing &amp; motion</span></div></div>
+            <div class="stat"><div class="big">AR · TR</div><div class="lbl"><span class="ar">محتوى بلغة الجمهور</span><span class="en">Content in the audience's language</span></div></div>
+            <div class="stat"><div class="big">&lt;/&gt;</div><div class="lbl"><span class="ar">مطوّر Full Stack</span><span class="en">Full Stack Developer</span></div></div>
+          
+</div>
         </div>
       </div>
     </section>
@@ -537,7 +545,14 @@
           <h2><span class="ar">المهارات</span><span class="en">Skills</span></h2>
         </div>
         <div class="skills">
-          <div class="skill reveal">
+          <div class="skill reveal" style="border-color:rgba(255,181,71,.45)">
+            <div class="icon" style="background:rgba(255,181,71,.1);color:#ffb547"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></div>
+            <h3><span class="ar">إنتاج الفيديو والتصوير الميداني</span><span class="en">Video Production &amp; Field Filming</span></h3>
+            <p><span class="ar">+3 سنوات تصوير ومونتاج لمؤسسات دولية: قصص وثائقية، وريلز مترجمة، وموشن جرافيك. <a href="#video" style="color:#ffb547">التفاصيل ←</a></span><span class="en">3+ years filming and editing for international organizations: documentary stories, subtitled reels and motion graphics. <a href="#video" style="color:#ffb547">Details →</a></span></p>
+            <div class="chips"><span class="chip">Premiere Pro</span><span class="chip">After Effects</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">CapCut</span><span class="chip">Color Grading</span><span class="chip">AI Tools</span></div>
+          </div>
+          
+<div class="skill reveal">
             <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
             <h3><span class="ar">تطوير الويب</span><span class="en">Web Development</span></h3>
             <p><span class="ar">بناء صفحات متجاوبة ومنظمة بكود نظيف وسهل الصيانة.</span><span class="en">Building responsive, well-structured pages with clean, maintainable code.</span></p>
@@ -561,17 +576,12 @@
             <p><span class="ar">إنشاء وإدارة حملات ممولة على فيسبوك وإنستغرام واستهداف الجمهور المناسب.</span><span class="en">Creating and managing paid campaigns on Facebook &amp; Instagram, targeting the right audience.</span></p>
             <div class="chips"><span class="chip">Ads Manager</span><span class="chip">Targeting</span><span class="chip">Facebook</span><span class="chip">Instagram</span></div>
           </div>
-          <div class="skill reveal">
-            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></div>
-            <h3><span class="ar">إنتاج الفيديو</span><span class="en">Video Production</span></h3>
-            <p><span class="ar">تصوير ومونتاج قصص وثائقية وريلز مترجمة. <a href="#video" style="color:var(--accent)">التفاصيل ←</a></span><span class="en">Shooting and editing documentary stories and subtitled reels. <a href="#video" style="color:var(--accent)">Details →</a></span></p>
-            <div class="chips"><span class="chip">Premiere Pro</span><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">After Effects</span><span class="chip">CapCut</span><span class="chip">AI</span></div>
-          </div>
+          
         </div>
       </div>
     </section>
 
-    <!-- ===== Projects (loaded from GitHub) ===== -->
+    <!-- ===== Projects ===== -->
     <!-- ===== Video production ===== -->
     <section id="video">
       <div class="container">
@@ -614,31 +624,37 @@
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
             <h4><span class="ar">سرد القصص</span><span class="en">Storytelling</span></h4>
             <p><span class="ar">فيديو يحكي قصة إنسان واحد، لا مجرد توثيق للحدث.</span><span class="en">Films built around one person's story, not just event coverage.</span></p>
+            <div class="cap-tool">Premiere Pro</div>
           </div>
           <div class="cap reveal"><span class="n">02</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M10 17h4"/></svg></div>
             <h4><span class="ar">ريلز عمودية مترجمة</span><span class="en">Subtitled vertical reels</span></h4>
             <p><span class="ar">مقاطع 9:16 بترجمة بلغة الجمهور: عربي وتركي وإنجليزي.</span><span class="en">9:16 cuts subtitled in the audience's language: Arabic, Turkish, English.</span></p>
+            <div class="cap-tool">Premiere Pro · CapCut</div>
           </div>
           <div class="cap reveal"><span class="n">03</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div>
             <h4><span class="ar">عناوين وأرقام متحركة</span><span class="en">Motion titles &amp; numbers</span></h4>
             <p><span class="ar">موشن جرافيك بسيط يبرز الأرقام والإنجازات بوضوح.</span><span class="en">Clean motion graphics that make numbers and impact land.</span></p>
+            <div class="cap-tool">After Effects</div>
           </div>
           <div class="cap reveal"><span class="n">04</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" opacity=".35"/></svg></div>
             <h4><span class="ar">تلوين وصوت نظيف</span><span class="en">Color &amp; clean audio</span></h4>
             <p><span class="ar">تصحيح وتدريج ألوان سينمائي، وتنظيف الصوت من الضجيج.</span><span class="en">Cinematic color grading and noise-free, balanced sound.</span></p>
+            <div class="cap-tool">Premiere Pro (Lumetri)</div>
           </div>
           <div class="cap reveal"><span class="n">05</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
             <h4><span class="ar">تصوير ميداني</span><span class="en">Field filming</span></h4>
             <p><span class="ar">تصوير في ظروف صعبة بـ iPhone 16 Pro Max، بلقطات وثائقية سينمائية.</span><span class="en">Shooting in tough conditions on iPhone 16 Pro Max, documentary-cinematic style.</span></p>
+            <div class="cap-tool">iPhone 16 Pro Max</div>
           </div>
           <div class="cap reveal"><span class="n">06</span>
             <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
             <h4><span class="ar">سير عمل بالذكاء الاصطناعي</span><span class="en">AI-powered workflow</span></h4>
             <p><span class="ar">أدوات AI لإنجاز أسرع، وهوية بصرية متسقة، وتعليق صوتي احترافي.</span><span class="en">AI tools for faster delivery, a consistent visual identity and pro voiceovers.</span></p>
+            <div class="cap-tool">AI Tools</div>
           </div>
         </div>
 
@@ -716,10 +732,7 @@
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>
                     <span class="ar">شاهد الموقع</span><span class="en">Live demo</span>
                   </a>
-                  <a class="btn btn-outline" data-link="repo" target="_blank" rel="noopener" data-soon="">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
-                    <span class="ar">الكود على GitHub</span><span class="en">Code on GitHub</span>
-                  </a>
+                  
                 </div>
               </div>
 
@@ -806,20 +819,14 @@
               <li>Live stats dashboard</li>
             </ul>
             <div class="chips" style="margin-bottom:20px"><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
-            <a href="https://github.com/MosabAlqanouu" target="_blank" rel="noopener" class="btn btn-primary">
-              <span class="ar">عرض الكود</span><span class="en">View code</span>
-            </a>
+            
           </div>
         </div>
 
-        <h3 class="sub-head reveal"><span class="ar">مشاريع أخرى من GitHub</span><span class="en">More from GitHub</span></h3>
-        <div class="projects" id="projectsGrid">
-          <p class="projects-note"><span class="ar">جارٍ تحميل المشاريع من GitHub...</span><span class="en">Loading projects from GitHub...</span></p>
-        </div>
-        <div class="more">
-          <a href="https://github.com/MosabAlqanouu" target="_blank" rel="noopener" class="btn btn-outline">
-            <span class="ar">كل المشاريع على GitHub</span><span class="en">All projects on GitHub</span>
-          </a>
+        <h3 class="sub-head reveal"><span class="ar">مشاريع أخرى</span><span class="en">Other projects</span></h3>
+        <div class="names reveal">
+          <span class="name-pill">Code Café</span>
+          <span class="name-pill">Personal Portfolio Website</span>
         </div>
       </div>
     </section>
@@ -848,10 +855,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2.3h7l4.8 6.4 5.4-6.4zm-1.2 17.4h1.9L7.1 4.2h-2l11.9 15.5z"/></svg>
               <div><span class="s-name">X</span><span class="s-handle">@MosabDeve</span></div>
             </a>
-            <a class="social gh" href="https://github.com/MosabAlqanouu" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>
-              <div><span class="s-name">GitHub</span><span class="s-handle">MosabAlqanouu</span></div>
-            </a>
+            
           </div>
         </div>
       </div>
@@ -959,38 +963,9 @@
       poster.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
     })();
 
-    // ===== Load repos from GitHub =====
-    const GITHUB_USER = 'MosabAlqanouu';
-    const grid = document.getElementById('projectsGrid');
-    const folderIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
-    const linkIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M8 7h9v9"/></svg>';
-
     function escapeHTML(s) {
       return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
     }
-
-    fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`)
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(repos => {
-        const list = repos.filter(r => !r.fork).slice(0, 6);
-        if (!list.length) {
-          grid.innerHTML = '<p class="projects-note"><span class="ar">سيتم إضافة المشاريع قريباً.</span><span class="en">Projects coming soon.</span></p>';
-          return;
-        }
-        grid.innerHTML = list.map(r => `
-          <a class="project" href="${r.homepage ? escapeHTML(r.homepage) : escapeHTML(r.html_url)}" target="_blank" rel="noopener">
-            <div class="top">${folderIcon}${linkIcon}</div>
-            <h3>${escapeHTML(r.name.replace(/[-_]/g, ' '))}</h3>
-            <p>${r.description ? escapeHTML(r.description) : '<span class="ar">مشروع على GitHub</span><span class="en">A project on GitHub</span>'}</p>
-            <div class="meta">
-              ${r.language ? `<span class="lang">${escapeHTML(r.language)}</span>` : ''}
-              <span>★ ${r.stargazers_count}</span>
-            </div>
-          </a>`).join('');
-      })
-      .catch(() => {
-        grid.innerHTML = '<p class="projects-note"><span class="ar">تعذّر تحميل المشاريع الآن — تصفّحها مباشرة على GitHub.</span><span class="en">Couldn\'t load projects right now — browse them on GitHub.</span></p>';
-      });
   </script>
 </body>
 </html>
