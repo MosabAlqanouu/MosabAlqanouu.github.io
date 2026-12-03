@@ -57,7 +57,7 @@
     impTimer = setInterval(stepImp, 3200);
   }
   function placeImp(anim = true) {
-    const tr = $("#ledger"), per = impPer();
+    const tr = $("#ledger"); if (!tr) return; const per = impPer();
     tr.style.setProperty("--per", per);
     const w = $("#impSlider").clientWidth / per;
     const dir = I18N[lang].dir === "rtl" ? 1 : -1;
@@ -161,7 +161,7 @@
   function renderWells() {
     $("#wellLine").innerHTML = WELLS.map((w) => `<li class="w-${w.status}">
       <span class="w-dot" aria-hidden="true"></span>
-      <div><b>${lang === "ar" ? w.ar : w[lang]}</b><small>${L(w.place)}</small></div>
+      <div><b>${lang === "ar" ? w.ar : w[lang]}</b></div>
       <span class="w-st">${t("st." + w.status)}</span>
       ${w.video ? `<button class="w-play" data-play="${w.video}" data-title="${lang === "ar" ? w.ar : w[lang]}" aria-label="play">▶</button>` : ""}
     </li>`).join("");
@@ -334,7 +334,7 @@
   }
 
   function renderAll() {
-    renderTicker(); renderLedger(); renderCountries(); renderProjects(); renderWells(); renderWorks();
+    renderTicker(); renderCountries(); renderProjects(); renderWells(); renderWorks();
     renderGiftProjects(); renderPosters(); renderContact(); calcZakat(); drawGift(); renderGallery3d();
   }
 
