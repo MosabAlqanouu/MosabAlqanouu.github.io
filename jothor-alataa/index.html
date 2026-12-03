@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فريق جذور العطاء الخيري | Jothor Alataa</title>
+<meta name="description" content="فريق خيري من شمال غزة: آبار مياه، وجبات، خيام وشوادر، زكاة المال، حليب الأطفال. تبرعك يصل باليد وبتوثيق باسمك.">
+<meta property="og:title" content="فريق جذور العطاء الخيري — غزة">
+<meta property="og:description" content="من تحت الركام، تنبت جذور العطاء. تبرّع وشارك، فالدالّ على الخير كفاعله.">
+<meta property="og:image" content="assets/poster/hero.jpg">
+<meta name="theme-color" content="#163F2A">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="urgent-bar">
+  <span class="pulse" aria-hidden="true"></span>
+  <span data-i18n="bar.text"></span>
+  <a href="#campaign" data-i18n="bar.cta"></a>
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="جذور العطاء">
+    <img src="assets/img/logo-sm.png" alt="" width="52" height="62">
+    <span data-i18n="org"></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="القائمة">
+    <a href="#projects" data-i18n="nav.projects"></a>
+    <a href="#wells" data-i18n="nav.wells"></a>
+    <a href="#works" data-i18n="nav.works"></a>
+    <a href="#zakat" data-i18n="nav.zakat"></a>
+    <a href="#gift" data-i18n="nav.gift"></a>
+    <a href="#about" data-i18n="nav.about"></a>
+  </nav>
+  <div class="header-tools">
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="ar">ع</button><button data-lang="en">EN</button><button data-lang="tr">TR</button>
+    </div>
+    <a class="btn btn-red btn-sm" href="#projects" data-i18n="donate"></a>
+    <button class="menu-btn" aria-controls="nav" aria-expanded="false" aria-label="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline poster="assets/poster/hero.jpg">
+    <source src="assets/video/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <svg class="drop" viewBox="0 0 60 84" aria-hidden="true"><path d="M30 2C30 2 4 38 4 56a26 26 0 0 0 52 0C56 38 30 2 30 2Z"/></svg>
+    <h1 data-i18n="hero.title"></h1>
+    <p class="hero-sub" data-i18n="hero.sub"></p>
+    <div class="hero-ctas">
+      <a class="btn btn-red" href="#projects" data-i18n="donate"></a>
+      <a class="btn btn-ghost" href="#works" data-i18n="hero.cta2"></a>
+    </div>
+    <ul class="hero-trust">
+      <li data-i18n="hero.t1"></li><li data-i18n="hero.t2"></li><li data-i18n="hero.t3"></li>
+    </ul>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="wrap">
+    <h2 class="kufi" data-i18n="impact.title"></h2>
+    <ol class="ledger" id="ledger"></ol>
+    <p class="fine" data-i18n="impact.note"></p>
+  </div>
+</section>
+
+<!-- CAMPAIGN -->
+<section class="campaign" id="campaign">
+  <div class="wrap campaign-grid">
+    <div class="phone">
+      <video src="assets/video/winter-v.mp4" poster="assets/poster/winter-v.jpg" controls playsinline preload="none"></video>
+    </div>
+    <div class="campaign-text">
+      <h2 class="kufi" data-i18n="camp.title"></h2>
+      <p data-i18n="camp.p1"></p>
+      <p data-i18n="camp.p2"></p>
+      <blockquote data-i18n="camp.quote"></blockquote>
+      <p class="hadith">قال رسول الله ﷺ: «واللهُ في عونِ العبدِ ما كان العبدُ في عونِ أخيه»</p>
+      <div class="campaign-ctas">
+        <a class="btn btn-red" data-wa-project="winter" href="#" data-i18n="contribute"></a>
+        <button class="btn btn-line" data-share="campaign" data-i18n="share"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="kufi" data-i18n="proj.title"></h2>
+      <p data-i18n="proj.sub"></p>
+    </div>
+    <div class="proj-tools">
+      <div class="filters" id="projFilters" role="tablist">
+        <button class="on" data-f="all" data-i18n="f.all"></button>
+        <button data-f="urgent" data-i18n="f.urgent"></button>
+        <button data-f="permanent" data-i18n="f.permanent"></button>
+        <button data-f="seasonal" data-i18n="f.seasonal"></button>
+      </div>
+      <label class="country"><span data-i18n="country"></span>
+        <select id="country"></select>
+      </label>
+    </div>
+    <div class="proj-grid" id="projGrid"></div>
+    <p class="usdt" id="usdt" hidden></p>
+  </div>
+</section>
+
+<!-- WELLS -->
+<section class="wells" id="wells">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="kufi" data-i18n="wells.title"></h2>
+      <p data-i18n="wells.sub"></p>
+    </div>
+    <dl class="specs">
+      <div><dt>70</dt><dd data-i18n="spec.depth"></dd></div>
+      <div><dt>3</dt><dd data-i18n="spec.pump"></dd></div>
+      <div><dt>18,000</dt><dd data-i18n="spec.flow"></dd></div>
+      <div><dt>+20,000</dt><dd data-i18n="spec.people"></dd></div>
+      <div><dt>☀</dt><dd data-i18n="spec.solar"></dd></div>
+    </dl>
+    <ol class="well-line" id="wellLine"></ol>
+    <p class="hadith center">قال رسول الله ﷺ: «أفضلُ الصدقةِ سقيُ الماء»</p>
+    <div class="center"><a class="btn btn-red" data-wa-project="well" href="#" data-i18n="wells.cta"></a></div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="kufi" data-i18n="works.title"></h2>
+      <p data-i18n="works.sub"></p>
+    </div>
+    <div class="filters" id="workFilters"></div>
+    <div class="work-grid" id="workGrid"></div>
+  </div>
+</section>
+
+<!-- ZAKAT -->
+<section class="zakat" id="zakat">
+  <div class="wrap zakat-grid">
+    <div class="zakat-intro">
+      <h2 class="kufi" data-i18n="zakat.title"></h2>
+      <p data-i18n="zakat.lead"></p>
+      <p class="hadith">﴿خُذْ مِنْ أَمْوَالِهِمْ صَدَقَةً تُطَهِّرُهُمْ وَتُزَكِّيهِم بِهَا﴾</p>
+      <p class="fine" data-i18n="z.note"></p>
+    </div>
+    <form class="zakat-form" id="zakatForm" onsubmit="return false">
+      <div class="zf-grid">
+        <label><span data-i18n="z.cash"></span><input type="number" min="0" inputmode="decimal" name="cash" placeholder="0"></label>
+        <label><span data-i18n="z.gold"></span><input type="number" min="0" inputmode="decimal" name="gold" placeholder="0"></label>
+        <label><span data-i18n="z.silver"></span><input type="number" min="0" inputmode="decimal" name="silver" placeholder="0"></label>
+        <label><span data-i18n="z.trade"></span><input type="number" min="0" inputmode="decimal" name="trade" placeholder="0"></label>
+        <label><span data-i18n="z.owed"></span><input type="number" min="0" inputmode="decimal" name="owed" placeholder="0"></label>
+        <label><span data-i18n="z.debts"></span><input type="number" min="0" inputmode="decimal" name="debts" placeholder="0"></label>
+      </div>
+      <details class="prices">
+        <summary data-i18n="z.prices"></summary>
+        <div class="zf-grid">
+          <label><span data-i18n="z.gp"></span><input type="number" min="0" step="0.01" name="gp"></label>
+          <label><span data-i18n="z.sp"></span><input type="number" min="0" step="0.01" name="sp"></label>
+        </div>
+      </details>
+      <div class="z-result" id="zResult" aria-live="polite">
+        <div class="z-row"><span data-i18n="z.wealth"></span><b id="zWealth">$0</b></div>
+        <div class="z-row"><span data-i18n="z.nisab"></span><b id="zNisab">$0</b></div>
+        <div class="z-due"><span data-i18n="z.due"></span><strong id="zDue">$0</strong></div>
+        <p id="zMsg" class="z-msg"></p>
+        <a class="btn btn-red wide" id="zPay" href="#" data-i18n="z.pay"></a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="gift" id="gift">
+  <div class="wrap gift-grid">
+    <form class="gift-form" id="giftForm" onsubmit="return false">
+      <h2 class="kufi" data-i18n="gift.title"></h2>
+      <p data-i18n="gift.lead"></p>
+      <fieldset class="seg">
+        <legend data-i18n="g.type"></legend>
+        <label><input type="radio" name="kind" value="gift" checked><span data-i18n="g.gift"></span></label>
+        <label><input type="radio" name="kind" value="memorial"><span data-i18n="g.memorial"></span></label>
+      </fieldset>
+      <label><span data-i18n="g.to"></span><input name="to" maxlength="40" required></label>
+      <label><span data-i18n="g.from"></span><input name="from" maxlength="40"></label>
+      <label><span data-i18n="g.project"></span><select name="project" id="giftProject"></select></label>
+      <div class="gift-ctas">
+        <button class="btn btn-green" id="gMake" data-i18n="g.make"></button>
+        <a class="btn btn-red" id="gSend" href="#" data-i18n="g.send"></a>
+      </div>
+    </form>
+    <div class="gift-preview">
+      <canvas id="giftCanvas" width="1080" height="1350" aria-label="بطاقة الإهداء"></canvas>
+      <div class="gift-actions">
+        <a class="btn btn-line" id="gDownload" download="jothor-gift.png" href="#" data-i18n="g.download"></a>
+        <button class="btn btn-line" id="gShare" data-i18n="share"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust" id="trust">
+  <div class="wrap trust-grid">
+    <div class="trust-photos">
+      <img src="assets/img/r-zakat1.jpg" alt="توزيع زكاة المال في خيمة" loading="lazy">
+      <img src="assets/img/r-meals.jpg" alt="وجبات جاهزة للتوزيع" loading="lazy">
+      <img src="assets/img/m-tent.jpg" alt="شعار جذور العطاء على خيمة" loading="lazy">
+    </div>
+    <div>
+      <h2 class="kufi" data-i18n="trust.title"></h2>
+      <dl class="trust-list">
+        <dt data-i18n="tr1.h"></dt><dd data-i18n="tr1.p"></dd>
+        <dt data-i18n="tr2.h"></dt><dd data-i18n="tr2.p"></dd>
+        <dt data-i18n="tr3.h"></dt><dd data-i18n="tr3.p"></dd>
+        <dt data-i18n="tr4.h"></dt><dd data-i18n="tr4.p"></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <h2 class="kufi" data-i18n="about.title"></h2>
+      <p data-i18n="about.p1"></p>
+      <p data-i18n="about.p2"></p>
+      <p data-i18n="about.p3"></p>
+    </div>
+    <figure class="about-logo"><img src="assets/img/logo.png" alt="شعار جذور العطاء" loading="lazy"></figure>
+  </div>
+</section>
+
+<!-- POSTERS -->
+<section class="posters">
+  <div class="wrap"><h2 class="kufi" data-i18n="posters.title"></h2></div>
+  <div class="poster-strip" id="posterStrip"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="kufi" data-i18n="contact.title"></h2>
+      <p data-i18n="contact.sub"></p>
+    </div>
+    <ul class="contact-list" id="contactList"></ul>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <div class="foot-brand"><span class="foot-logo"><img src="assets/img/logo-sm.png" alt="" width="52" height="62"></span>
+      <div><b data-i18n="org"></b><p data-i18n="footer.slogan"></p></div></div>
+    <p class="hadith small">«من نفّس عن مسلمٍ كربةً من كرب الدنيا، نفّس الله عنه كربةً من كرب يوم القيامة»</p>
+    <p class="copy">© <span id="yr"></span> Jothor Alataa</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" aria-label="WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.3 3.4 14.8 14.8 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4Z"/></svg>
+</a>
+
+<!-- video modal -->
+<dialog class="modal" id="videoModal">
+  <button class="modal-x" data-close aria-label="close">×</button>
+  <video id="modalVideo" controls playsinline></video>
+  <div class="modal-foot"><b id="modalTitle"></b><button class="btn btn-line btn-sm" id="modalShare" data-i18n="share"></button></div>
+</dialog>
+
+<!-- share sheet -->
+<dialog class="modal sheet" id="shareModal">
+  <button class="modal-x" data-close aria-label="close">×</button>
+  <h3 class="kufi" data-i18n="share.title"></h3>
+  <p class="fine" data-i18n="share.msg"></p>
+  <div class="share-row" id="shareRow"></div>
+</dialog>
+
+<script src="js/projects.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

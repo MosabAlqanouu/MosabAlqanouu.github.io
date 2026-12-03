@@ -1,0 +1,321 @@
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  let lang = "ar";
+  try { lang = localStorage.getItem("jothor-lang") || (navigator.language || "ar").slice(0, 2); } catch (e) {}
+  if (!I18N[lang]) lang = "ar";
+  let country = "USD";
+  const qty = {};
+
+  const t = (k, vars) => {
+    let s = (I18N[lang] && I18N[lang][k]) ?? I18N.ar[k] ?? k;
+    if (vars) for (const v in vars) s = s.split("{" + v + "}").join(vars[v]);
+    return s;
+  };
+  const L = (o) => (o && (o[lang] || o.ar)) || "";
+  const locale = () => (lang === "ar" ? "ar-EG" : lang === "tr" ? "tr-TR" : "en-US");
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const money = (n, cur = "$") => (cur === "$" ? "$" + fmt(n) : fmt(n) + " " + cur);
+  const wa = (msg, num = CONFIG.whatsapp) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  const pageUrl = (hash = "") => location.href.split("#")[0] + hash;
+
+  /* ---------- language ---------- */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = I18N[lang].dir;
+    $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    renderAll();
+  }
+  $$("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    lang = b.dataset.lang;
+    try { localStorage.setItem("jothor-lang", lang); } catch (e) {}
+    applyLang();
+  }));
+
+  /* ---------- impact ledger ---------- */
+  function renderLedger() {
+    $("#ledger").innerHTML = IMPACT.map((i) =>
+      `<li><span class="num" data-n="${i.n}">${fmt(i.n)}</span><span class="lbl">${L(i)}</span></li>`).join("");
+    countUp();
+  }
+  let counted = false;
+  function countUp() {
+    const nums = $$("#ledger .num");
+    if (counted || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect(); counted = true;
+      const t0 = performance.now(), D = 1600;
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
+        $$("#ledger .num").forEach((el) => (el.textContent = fmt(+el.dataset.n * e)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.25 });
+    nums.length && io.observe($("#ledger"));
+  }
+
+  /* ---------- projects ---------- */
+  function priceFor(p) {
+    if (p.price == null) return null;
+    const c = COUNTRIES.find((x) => x.id === country);
+    if (country !== "USD" && p.prices && p.prices[country] != null) return { v: p.prices[country], cur: c.cur, local: true };
+    return { v: p.price, cur: "$", local: false };
+  }
+  function renderCountries() {
+    $("#country").innerHTML = COUNTRIES.map((c) =>
+      `<option value="${c.id}" ${c.id === country ? "selected" : ""}>${c.flag} ${L(c.name)} (${c.cur})</option>`).join("");
+  }
+  $("#country").addEventListener("change", (e) => { country = e.target.value; renderProjects(); });
+
+  let projFilter = "all";
+  function renderProjects() {
+    const list = PROJECTS.filter((p) => projFilter === "all" || p.cat === projFilter);
+    $("#projGrid").innerHTML = list.map((p) => {
+      const d = L(p), pr = priceFor(p), q = qty[p.id] || 1;
+      const tag = `<span class="tag tag-${p.cat}">${t("f." + p.cat)}</span>`;
+      const media = p.video
+        ? `<button class="p-media" data-play="${p.video}" data-title="${d.t}"><img src="${p.img}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button>`
+        : `<div class="p-media"><img src="${p.img}" alt="" loading="lazy"></div>`;
+      const buy = pr
+        ? `<div class="price"><b>${money(pr.v, pr.cur)}</b> <small>${t("perShare")} ${d.u}${!pr.local && country !== "USD" ? " · " + t("orEq") : ""}</small></div>
+           <div class="qty" data-id="${p.id}">
+             <button data-d="-1" aria-label="-">−</button><output>${fmt(q)}</output><button data-d="1" aria-label="+">+</button>
+             <span class="sum">${t("total")}: <b>${money(pr.v * q, pr.cur)}</b></span>
+           </div>`
+        : `<label class="open-amt"><span>${t("anyAmount")}</span><input type="number" min="1" inputmode="decimal" placeholder="$" data-amt="${p.id}" value="${qty["amt_" + p.id] || ""}"></label>`;
+      return `<article class="p-card ${p.cat === "urgent" ? "is-urgent" : ""}" id="p-${p.id}">
+        ${media}
+        <div class="p-body">${tag}<h3>${d.t}</h3><p>${d.d}</p>${buy}
+          <div class="p-ctas"><a class="btn btn-red" href="#" data-wa-project="${p.id}">${t("contribute")}</a>
+          <button class="icon-btn" data-share="p-${p.id}" aria-label="${t("share")}">${shareIcon}</button></div>
+        </div></article>`;
+    }).join("");
+  }
+  const shareIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z"/></svg>`;
+
+  $("#projFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    projFilter = b.dataset.f;
+    $$("#projFilters button").forEach((x) => x.classList.toggle("on", x === b));
+    renderProjects();
+  });
+  $("#projGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".qty button"); if (!b) return;
+    const id = b.parentElement.dataset.id;
+    qty[id] = Math.max(1, Math.min(999, (qty[id] || 1) + +b.dataset.d));
+    const p = PROJECTS.find((x) => x.id === id), pr = priceFor(p);
+    b.parentElement.querySelector("output").textContent = fmt(qty[id]);
+    b.parentElement.querySelector(".sum b").textContent = money(pr.v * qty[id], pr.cur);
+  });
+  $("#projGrid").addEventListener("input", (e) => {
+    if (e.target.dataset.amt) qty["amt_" + e.target.dataset.amt] = e.target.value;
+  });
+
+  function projectMessage(id) {
+    const p = PROJECTS.find((x) => x.id === id); if (!p) return t("wa.general");
+    const d = L(p), pr = priceFor(p);
+    if (pr) {
+      const q = qty[id] || 1;
+      return t("wa.project", { p: d.t, q: fmt(q), u: d.u, price: money(pr.v, pr.cur), total: money(pr.v * q, pr.cur) });
+    }
+    const amt = +qty["amt_" + id];
+    return amt > 0 ? t("wa.open", { p: d.t, total: money(amt) }) : t("wa.openNo", { p: d.t });
+  }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-wa-project]"); if (!a) return;
+    a.href = wa(projectMessage(a.dataset.waProject)); a.target = "_blank"; a.rel = "noopener";
+  });
+
+  /* ---------- wells ---------- */
+  function renderWells() {
+    $("#wellLine").innerHTML = WELLS.map((w) => `<li class="w-${w.status}">
+      <span class="w-dot" aria-hidden="true"></span>
+      <div><b>${lang === "ar" ? w.ar : w[lang]}</b><small>${L(w.place)}</small></div>
+      <span class="w-st">${t("st." + w.status)}</span>
+      ${w.video ? `<button class="w-play" data-play="${w.video}" data-title="${lang === "ar" ? w.ar : w[lang]}" aria-label="play">▶</button>` : ""}
+    </li>`).join("");
+  }
+
+  /* ---------- works ---------- */
+  let workTag = "all";
+  function renderWorks() {
+    const tags = ["all", ...new Set(WORKS.map((w) => w.tag))];
+    $("#workFilters").innerHTML = tags.map((g) => `<button class="${g === workTag ? "on" : ""}" data-t="${g}">${t("t." + g)}</button>`).join("");
+    $("#workGrid").innerHTML = WORKS.filter((w) => workTag === "all" || w.tag === workTag).map((w) => {
+      const title = w[lang] || w.ar;
+      return `<button class="w-card" data-play="assets/video/${w.v}.mp4" data-title="${title}" data-id="${w.v}">
+        <img src="assets/poster/${w.v}.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+        <span class="w-cap">${title}</span></button>`;
+    }).join("");
+  }
+  $("#workFilters").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    workTag = b.dataset.t; renderWorks();
+  });
+
+  /* ---------- video modal ---------- */
+  const vm = $("#videoModal"), mv = $("#modalVideo");
+  let currentVideoId = "";
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-play]"); if (!b) return;
+    mv.src = b.dataset.play; $("#modalTitle").textContent = b.dataset.title || "";
+    currentVideoId = b.dataset.id || "";
+    vm.showModal(); mv.play().catch(() => {});
+  });
+  vm.addEventListener("close", () => { mv.pause(); mv.removeAttribute("src"); mv.load(); });
+  $("#modalShare").addEventListener("click", () => openShare(currentVideoId ? "#v=" + currentVideoId : "#works", $("#modalTitle").textContent));
+  $$("dialog").forEach((d) => {
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-close]")) d.close(); });
+  });
+
+  /* ---------- share ---------- */
+  function openShare(hash, title) {
+    const url = pageUrl(hash);
+    const text = (title ? title + " — " : "") + t("org");
+    if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      navigator.share({ title: text, text, url }).catch(() => {});
+      return;
+    }
+    const enc = encodeURIComponent, full = text + "\n" + url;
+    $("#shareRow").innerHTML = `
+      <a class="sh sh-wa" target="_blank" rel="noopener" href="https://wa.me/?text=${enc(full)}">WhatsApp</a>
+      <a class="sh sh-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${enc(url)}">Facebook</a>
+      <a class="sh sh-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}">X</a>
+      <a class="sh sh-tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${enc(url)}&text=${enc(text)}">Telegram</a>
+      <button class="sh sh-copy" type="button">${t("share.copy")}</button>`;
+    $(".sh-copy").onclick = (e) => {
+      navigator.clipboard?.writeText(url).then(() => (e.target.textContent = t("share.copied")));
+    };
+    $("#shareModal").showModal();
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-share]"); if (!b) return;
+    const id = b.dataset.share, card = document.getElementById(id);
+    openShare("#" + id, card?.querySelector("h2,h3")?.textContent || "");
+  });
+
+  /* ---------- zakat ---------- */
+  const zf = $("#zakatForm");
+  zf.gp.value = CONFIG.goldPricePerGram; zf.sp.value = CONFIG.silverPricePerGram;
+  let zakatDue = 0;
+  function calcZakat() {
+    const v = (n) => Math.max(0, parseFloat(zf[n].value) || 0);
+    const gp = v("gp"), sp = v("sp");
+    const wealth = Math.max(0, v("cash") + v("gold") * gp + v("silver") * sp + v("trade") + v("owed") - v("debts"));
+    const nisab = 85 * gp;
+    $("#zWealth").textContent = money(wealth);
+    $("#zNisab").textContent = money(nisab);
+    zakatDue = wealth >= nisab && nisab > 0 ? wealth * 0.025 : 0;
+    $("#zDue").textContent = "$" + zakatDue.toLocaleString("en-US", { maximumFractionDigits: 2 });
+    const zp = PROJECTS.find((p) => p.id === "zakat");
+    if (wealth === 0) $("#zMsg").textContent = "";
+    else if (zakatDue === 0) $("#zMsg").textContent = t("z.below");
+    else $("#zMsg").textContent = t("z.shares", { n: fmt(Math.max(1, zakatDue / zp.price)) });
+    $("#zResult").classList.toggle("has-due", zakatDue > 0);
+  }
+  zf.addEventListener("input", calcZakat);
+  $("#zPay").addEventListener("click", (e) => {
+    const msg = zakatDue > 0 ? t("wa.zakat", { total: "$" + zakatDue.toLocaleString("en-US", { maximumFractionDigits: 2 }) }) : projectMessage("zakat");
+    Object.assign(e.currentTarget, { href: wa(msg), target: "_blank", rel: "noopener" });
+  });
+
+  /* ---------- gift card ---------- */
+  const gf = $("#giftForm"), cv = $("#giftCanvas"), cx = cv.getContext("2d");
+  const logoImg = new Image(); logoImg.src = "assets/img/logo.png";
+  function renderGiftProjects() {
+    const cur = gf.project.value;
+    gf.project.innerHTML = PROJECTS.map((p) => `<option value="${p.id}">${L(p).t}</option>`).join("");
+    if (cur) gf.project.value = cur;
+  }
+  function wrap(text, x, y, maxW, lh) {
+    const words = text.split(" "); let line = "", lines = [];
+    for (const w of words) { const test = line ? line + " " + w : w; if (cx.measureText(test).width > maxW && line) { lines.push(line); line = w; } else line = test; }
+    lines.push(line); lines.forEach((l, i) => cx.fillText(l, x, y + i * lh)); return lines.length;
+  }
+  async function drawGift() {
+    try { await document.fonts.load("700 60px 'Reem Kufi'"); await document.fonts.load("700 40px Cairo"); } catch (e) {}
+    const W = cv.width, H = cv.height, mem = gf.kind.value === "memorial";
+    const rtl = I18N[lang].dir === "rtl";
+    cx.direction = rtl ? "rtl" : "ltr";
+    cx.fillStyle = mem ? "#14261C" : "#EEF0EA"; cx.fillRect(0, 0, W, H);
+    // brush band
+    cx.fillStyle = mem ? "#1E4A30" : "#163F2A";
+    cx.beginPath(); cx.moveTo(0, 820); cx.bezierCurveTo(300, 760, 700, 900, W, 800); cx.lineTo(W, H); cx.lineTo(0, H); cx.fill();
+    cx.fillStyle = "#D7262B"; cx.fillRect(W / 2 - 60, 1240, 120, 8);
+    // logo
+    if (logoImg.complete) {
+      cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(W / 2, 230, 150, 0, Math.PI * 2); cx.fill();
+      const s = 230 / logoImg.height; cx.drawImage(logoImg, W / 2 - logoImg.width * s / 2, 115, logoImg.width * s, 230);
+    }
+    cx.textAlign = "center";
+    cx.fillStyle = mem ? "#C9D8CB" : "#4A5A50"; cx.font = "600 46px Cairo";
+    cx.fillText(mem ? t("g.cardMem") : t("g.cardGift"), W / 2, 500);
+    cx.fillStyle = mem ? "#fff" : "#163F2A"; cx.font = "700 104px 'Reem Kufi', Cairo";
+    wrap(gf.to.value || "…", W / 2, 640, W - 160, 120);
+    cx.fillStyle = "#fff"; cx.font = "600 44px Cairo";
+    const proj = L(PROJECTS.find((p) => p.id === gf.project.value) || PROJECTS[0]).t;
+    cx.fillText(t("g.cardIn") + ": " + proj, W / 2, 990);
+    if (gf.from.value) { cx.font = "400 40px Cairo"; cx.fillStyle = "#C9D8CB"; cx.fillText(t("g.cardFrom") + ": " + gf.from.value, W / 2, 1070); }
+    cx.font = "400 36px Amiri"; cx.fillStyle = "#E8E2CF";
+    cx.fillText("«واللهُ في عونِ العبدِ ما كان العبدُ في عونِ أخيه»", W / 2, 1180);
+    cx.font = "700 34px Cairo"; cx.fillStyle = "#fff"; cx.fillText(t("org"), W / 2, 1300);
+    $("#gDownload").href = cv.toDataURL("image/png");
+  }
+  logoImg.onload = drawGift;
+  gf.addEventListener("input", drawGift);
+  $("#gMake").addEventListener("click", () => { drawGift(); cv.scrollIntoView({ behavior: "smooth", block: "center" }); });
+  $("#gSend").addEventListener("click", (e) => {
+    const proj = L(PROJECTS.find((p) => p.id === gf.project.value)).t;
+    const msg = t("wa.gift", { kind: gf.kind.value === "memorial" ? t("wa.giftM") : t("wa.giftG"), to: gf.to.value || "—", p: proj, from: gf.from.value || "—" });
+    Object.assign(e.currentTarget, { href: wa(msg), target: "_blank", rel: "noopener" });
+  });
+  $("#gShare").addEventListener("click", () => {
+    cv.toBlob((b) => {
+      const file = new File([b], "jothor-gift.png", { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: t("org") }).catch(() => {});
+      else openShare("#gift", t("gift.title"));
+    });
+  });
+
+  /* ---------- posters, contact ---------- */
+  function renderPosters() {
+    $("#posterStrip").innerHTML = POSTERS.map((p) => `<img src="assets/img/${p}.jpg" alt="" loading="lazy">`).join("");
+  }
+  function renderContact() {
+    $("#contactList").innerHTML = `
+      <li><span>${t("contact.wa")}</span><a href="${wa(t("wa.general"))}" target="_blank" rel="noopener" dir="ltr">+970 597 127 081</a></li>
+      <li><span>${t("contact.wa")}</span><a href="${wa(t("wa.general"), CONFIG.whatsapp2)}" target="_blank" rel="noopener" dir="ltr">+970 566 135 123</a></li>
+      <li><span>${t("contact.mail")}</span><a href="mailto:${CONFIG.email}" dir="ltr">${CONFIG.email}</a></li>
+      <li><span>Facebook</span><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${t("org")}</a></li>
+      <li><span>Instagram</span><a href="${CONFIG.instagram}" target="_blank" rel="noopener" dir="ltr">@jthorata</a></li>
+      <li><span>📍</span><span>${t("contact.loc")}</span></li>`;
+    $("#waFloat").href = wa(t("wa.general"));
+    const u = $("#usdt");
+    if (CONFIG.showUSDT) { u.hidden = false; u.innerHTML = `${t("usdt")}: <code dir="ltr">${CONFIG.usdt}</code>`; }
+  }
+
+  function renderAll() {
+    renderLedger(); renderCountries(); renderProjects(); renderWells(); renderWorks();
+    renderGiftProjects(); renderPosters(); renderContact(); calcZakat(); drawGift();
+  }
+
+  /* ---------- header / menu ---------- */
+  const mb = $(".menu-btn");
+  mb.addEventListener("click", () => {
+    const open = document.body.classList.toggle("nav-open");
+    mb.setAttribute("aria-expanded", open);
+  });
+  $$("#nav a").forEach((a) => a.addEventListener("click", () => { document.body.classList.remove("nav-open"); mb.setAttribute("aria-expanded", false); }));
+  addEventListener("scroll", () => document.body.classList.toggle("scrolled", scrollY > 40), { passive: true });
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) $(".hero-video")?.pause();
+  $("#yr").textContent = new Date().getFullYear();
+
+  applyLang();
+
+  // deep link to a work video: #v=woman
+  const m = location.hash.match(/^#v=([\w-]+)/);
+  if (m) { const w = WORKS.find((x) => x.v === m[1]); if (w) setTimeout(() => $(`.w-card[data-id="${w.v}"]`)?.click(), 300); }
+})();
