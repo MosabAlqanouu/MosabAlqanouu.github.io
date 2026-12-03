@@ -1,5 +1,8 @@
 const I18N = {
   ar: {
+    "giant1": "جذور", "giant2": "العطاء",
+    "statement": "من تحت الركام تنبت جذور العطاء. كل رغيف، وكل قطرة ماء، وكل شادر يصل بأيدينا إلى أهلنا في غزة، ونوثّقه لك باسمك.",
+    "gal.title": "صوّرناها لك", "gal.sub": "مرّر لتعبر بين مقاطع حقيقية من الميدان", "gal.all": "كل الفيديوهات",
     "splash.tag": "من غزة… إلى قلوب المحسنين",
     "splash.skip": "دخول",
     "ticker.label": "آخر الأخبار",
@@ -80,6 +83,9 @@ const I18N = {
     "wa.general": "السلام عليكم، أريد التبرع لأهل غزة عبر فريق جذور العطاء."
   },
   en: {
+    "giant1": "ROOTS", "giant2": "OF GIVING",
+    "statement": "From under the rubble, the roots of giving grow. Every loaf, every drop of water, every tarpaulin reaches our people in Gaza by our own hands, and we document it in your name.",
+    "gal.title": "We filmed it for you", "gal.sub": "Scroll to travel through real clips from the field", "gal.all": "All videos",
     "splash.tag": "From Gaza, to the hearts of the generous",
     "splash.skip": "Enter",
     "ticker.label": "Latest",
@@ -160,6 +166,9 @@ const I18N = {
     "wa.general": "Assalamu alaikum, I'd like to donate to Gaza through Jothor Alataa."
   },
   tr: {
+    "giant1": "İYİLİĞİN", "giant2": "KÖKLERİ",
+    "statement": "Enkazın altından iyiliğin kökleri filizleniyor. Her ekmek, her damla su, her branda Gazze'deki halkımıza kendi ellerimizle ulaşıyor ve adınıza belgeleniyor.",
+    "gal.title": "Sizin için kaydettik", "gal.sub": "Sahadan gerçek görüntüler arasında gezinmek için kaydırın", "gal.all": "Tüm videolar",
     "splash.tag": "Gazze'den iyilik sahiplerinin kalbine",
     "splash.skip": "Giriş",
     "ticker.label": "Son haberler",

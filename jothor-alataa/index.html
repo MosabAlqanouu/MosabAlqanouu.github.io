@@ -12,11 +12,13 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>try{if(sessionStorage.getItem("jothor-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
 </head>
 <body>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <!-- ===== SPLASH ===== -->
@@ -57,28 +59,34 @@
 </header>
 
 <main id="main">
-<!-- ===== HERO ===== -->
-<section class="hero" id="top">
-  <div class="hero-media">
-    <video class="hero-video" autoplay muted loop playsinline poster="assets/poster/hero.jpg">
-      <source src="assets/video/hero.mp4" type="video/mp4">
-    </video>
-  </div>
-  <div class="hero-shade"></div>
-  <div class="hero-pattern" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <p class="hero-kicker reveal-h" style="--d:.1s"><span class="drop-mini" aria-hidden="true"></span><span data-i18n="contact.loc"></span></p>
-    <h2 class="hero-title reveal-h" style="--d:.25s" data-i18n="hero.title"></h2>
-    <p class="hero-sub reveal-h" style="--d:.45s" data-i18n="hero.sub"></p>
-    <div class="hero-ctas reveal-h" style="--d:.6s">
-      <a class="btn btn-gold" href="#projects" data-i18n="donate"></a>
-      <a class="btn btn-glass" href="#works"><span class="play-mini" aria-hidden="true"></span><span data-i18n="hero.cta2"></span></a>
+<!-- ===== CINEMATIC HERO (scroll-pinned) ===== -->
+<section class="cine" id="top" data-scrub>
+  <div class="cine-sticky">
+    <div class="giant" aria-hidden="true">
+      <span class="g1" data-i18n="giant1"></span>
+      <span class="g2" data-i18n="giant2"></span>
     </div>
-    <ul class="hero-trust reveal-h" style="--d:.75s">
-      <li data-i18n="hero.t1"></li><li data-i18n="hero.t2"></li><li data-i18n="hero.t3"></li>
-    </ul>
+    <canvas class="streams" id="streams" aria-hidden="true"></canvas>
+    <div class="frame">
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/poster/hero.jpg">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
+      <div class="frame-shade"></div>
+    </div>
+    <div class="cine-text">
+      <p class="hero-kicker"><span class="drop-mini" aria-hidden="true"></span><span data-i18n="contact.loc"></span></p>
+      <h2 class="hero-title" data-i18n="hero.title" data-split></h2>
+      <p class="hero-sub" data-i18n="hero.sub"></p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#projects" data-i18n="donate"></a>
+        <a class="btn btn-glass" href="#gallery"><span class="play-mini" aria-hidden="true"></span><span data-i18n="hero.cta2"></span></a>
+      </div>
+      <ul class="hero-trust">
+        <li data-i18n="hero.t1"></li><li data-i18n="hero.t2"></li><li data-i18n="hero.t3"></li>
+      </ul>
+    </div>
+    <a class="scroll-cue" href="#impact"><span data-i18n="scroll"></span><i aria-hidden="true"></i></a>
   </div>
-  <a class="scroll-cue" href="#impact"><span data-i18n="scroll"></span><i aria-hidden="true"></i></a>
 </section>
 
 <!-- ===== NEWS TICKER ===== -->
@@ -86,6 +94,14 @@
   <span class="ticker-label"><span class="pulse" aria-hidden="true"></span><span data-i18n="ticker.label"></span></span>
   <div class="ticker-track"><div class="ticker-move" id="tickerMove"></div></div>
 </div>
+
+<!-- ===== STATEMENT (words light up on scroll) ===== -->
+<section class="statement" data-scrub>
+  <div class="st-sticky">
+    <span class="st-glow" aria-hidden="true"></span>
+    <p class="st-text" data-i18n="statement" data-split></p>
+  </div>
+</section>
 
 <!-- ===== IMPACT ===== -->
 <section class="impact" id="impact">
@@ -169,12 +185,24 @@
   </div>
 </section>
 
+<!-- ===== 3D FLOATING GALLERY ===== -->
+<section class="gallery3d" id="gallery" data-scrub>
+  <div class="g3-sticky">
+    <div class="g3-title">
+      <span class="orn" aria-hidden="true"></span>
+      <h2 class="kufi" data-i18n="gal.title"></h2>
+      <p data-i18n="gal.sub"></p>
+    </div>
+    <div class="g3-stage" id="g3Stage"></div>
+  </div>
+</section>
+
 <!-- ===== WORKS ===== -->
 <section class="works" id="works">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="orn" aria-hidden="true"></span>
-      <h2 class="kufi" data-i18n="docs.title"></h2>
+      <h2 class="kufi" data-i18n="gal.all"></h2>
       <p data-i18n="works.sub"></p>
     </div>
     <div class="filters reveal" id="workFilters"></div>
@@ -185,7 +213,7 @@
 <!-- ===== TRUST ===== -->
 <section class="trust" id="trust">
   <div class="wrap trust-grid">
-    <div class="trust-photos reveal">
+    <div class="trust-photos reveal clip">
       <img src="assets/img/r-zakat1.jpg" alt="توزيع زكاة المال في خيمة" loading="lazy">
       <img src="assets/img/r-meals.jpg" alt="وجبات جاهزة للتوزيع" loading="lazy">
       <img src="assets/img/m-tent.jpg" alt="شعار جذور العطاء على خيمة" loading="lazy">

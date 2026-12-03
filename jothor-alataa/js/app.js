@@ -24,6 +24,11 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = I18N[lang].dir;
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
+    $$("[data-split]").forEach((el) => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.style.setProperty("--n", words.length);
+      el.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+    });
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     renderAll();
   }
@@ -308,7 +313,7 @@
 
   function renderAll() {
     renderTicker(); renderLedger(); renderCountries(); renderProjects(); renderWells(); renderWorks();
-    renderGiftProjects(); renderPosters(); renderContact(); calcZakat(); drawGift();
+    renderGiftProjects(); renderPosters(); renderContact(); calcZakat(); drawGift(); renderGallery3d();
   }
 
   /* ---------- header / menu ---------- */
@@ -369,6 +374,111 @@
   else { setTimeout(endSplash, 2900); $("#splashSkip").addEventListener("click", endSplash); $("#splash").addEventListener("click", endSplash); }
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) $(".hero-video")?.pause();
   $("#yr").textContent = new Date().getFullYear();
+
+  /* ================= CINEMATIC LAYER ================= */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const scrubs = $$("[data-scrub]").map((el) => ({ el, p: 0, t: 0 }));
+  function measure() {
+    const vh = innerHeight;
+    scrubs.forEach((s) => {
+      const r = s.el.getBoundingClientRect();
+      const span = Math.max(1, r.height - vh);
+      s.t = Math.min(1, Math.max(0, -r.top / span));
+    });
+  }
+  function frame() {
+    measure();
+    let moving = false;
+    scrubs.forEach((s) => {
+      const d = s.t - s.p;
+      s.p = reduce ? s.t : s.p + d * 0.12;
+      if (Math.abs(d) > 0.0005) moving = true;
+      s.el.style.setProperty("--p", s.p.toFixed(4));
+      if (s.el.id === "gallery") updateGallery(s.p);
+    });
+    document.body.classList.toggle("cine-on", !!scrubs[0] && scrubs[0].p > 0.22);
+    requestAnimationFrame(frame);
+  }
+
+  /* 3D floating gallery */
+  const G3 = [
+    [-30, -20, 0], [28, 18, -340], [-24, 22, -680], [30, -22, -1020], [-32, 4, -1360], [26, 2, -1700],
+    [-20, -24, -2040], [22, 24, -2380], [-28, 18, -2720], [30, -14, -3060]
+  ];
+  let g3Cards = [];
+  function renderGallery3d() {
+    const st = $("#g3Stage"); if (!st) return;
+    st.innerHTML = G3.map((pos, i) => {
+      const w = WORKS[i % WORKS.length], title = w[lang] || w.ar;
+      return `<button class="g3-card" data-play="assets/video/${w.v}.mp4" data-title="${title}" data-id="${w.v}">
+        <img src="assets/poster/${w.v}.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="g3-cap">${title}</span></button>`;
+    }).join("");
+    g3Cards = $$(".g3-card", st);
+    updateGallery(scrubs.find((s) => s.el.id === "gallery")?.p || 0);
+  }
+  function updateGallery(p) {
+    if (!g3Cards.length) return;
+    const cam = p * 3500 - 150;
+    const narrow = innerWidth < 700;
+    g3Cards.forEach((c, i) => {
+      const [x, y, z] = G3[i];
+      const zz = z + cam;
+      const op = zz > 380 ? Math.max(0, 1 - (zz - 380) / 220) : zz < -1200 ? Math.max(0, 1 + (zz + 1200) / 500) : 1;
+      c.style.transform = `translate(-50%,-50%) translate3d(${x * (narrow ? 0.9 : 1)}vw, ${y}vh, ${zz}px)`;
+      c.style.opacity = op.toFixed(3);
+      c.style.pointerEvents = op > 0.4 ? "auto" : "none";
+    });
+  }
+
+  /* light streams in the hero */
+  function streams() {
+    const cv = $("#streams"); if (!cv || reduce) return;
+    const ctx = cv.getContext("2d");
+    let W, H, dpr = Math.min(2, devicePixelRatio || 1), t = 0, visible = true;
+    const N = innerWidth < 700 ? 26 : 46;
+    const lines = Array.from({ length: N }, (_, i) => ({
+      o: Math.random() * Math.PI * 2, a: 40 + Math.random() * 90, s: 0.4 + Math.random() * 0.8,
+      y: 0.25 + Math.random() * 0.5, gold: i % 3 !== 0, w: 0.6 + Math.random() * 1.2
+    }));
+    const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener("resize", size);
+    new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(cv);
+    (function draw() {
+      requestAnimationFrame(draw);
+      if (!visible) return;
+      t += 0.006;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = "lighter";
+      for (const l of lines) {
+        ctx.beginPath();
+        for (let x = -20; x <= W + 20; x += 18) {
+          const k = x / W;
+          const y = H * l.y + Math.sin(k * 5 + t * l.s * 3 + l.o) * l.a * Math.sin(k * Math.PI) + Math.cos(k * 2 + t) * 20;
+          x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = l.gold ? "rgba(214,178,104,.16)" : "rgba(59,170,78,.14)";
+        ctx.lineWidth = l.w; ctx.stroke();
+      }
+      // drifting sparks
+      for (let i = 0; i < 40; i++) {
+        const x = ((i * 97 + t * 60 * (1 + (i % 5))) % (W + 40)) - 20;
+        const y = H * 0.5 + Math.sin(i + t * 2) * H * 0.3;
+        ctx.fillStyle = i % 4 ? "rgba(230,205,146,.55)" : "rgba(59,170,78,.5)";
+        ctx.fillRect(x, y, 1.6, 1.6);
+      }
+      ctx.globalCompositeOperation = "source-over";
+    })();
+  }
+
+  /* cursor glow (desktop) */
+  if (matchMedia("(pointer:fine)").matches && !reduce) {
+    const cg = $("#cursorGlow");
+    let mx = innerWidth / 2, my = innerHeight / 2, cx2 = mx, cy2 = my;
+    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; cg.classList.add("on"); });
+    (function loop() { cx2 += (mx - cx2) * 0.12; cy2 += (my - cy2) * 0.12; cg.style.transform = `translate(${cx2}px,${cy2}px)`; requestAnimationFrame(loop); })();
+  }
+  streams();
+  requestAnimationFrame(frame);
 
   applyLang();
 
