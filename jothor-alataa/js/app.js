@@ -237,7 +237,7 @@
     lines.push(line); lines.forEach((l, i) => cx.fillText(l, x, y + i * lh)); return lines.length;
   }
   async function drawGift() {
-    try { await document.fonts.load("700 60px 'Reem Kufi'"); await document.fonts.load("700 40px Cairo"); } catch (e) {}
+    try { await document.fonts.load("700 60px Alexandria"); await document.fonts.load("600 40px 'IBM Plex Sans Arabic'"); } catch (e) {}
     const W = cv.width, H = cv.height, mem = gf.kind.value === "memorial";
     const rtl = I18N[lang].dir === "rtl";
     cx.direction = rtl ? "rtl" : "ltr";
@@ -253,17 +253,17 @@
       const s = 230 / logoImg.height; cx.drawImage(logoImg, W / 2 - logoImg.width * s / 2, 115, logoImg.width * s, 230);
     }
     cx.textAlign = "center";
-    cx.fillStyle = mem ? "#C9D8CB" : "#4A5A50"; cx.font = "600 46px Cairo";
+    cx.fillStyle = mem ? "#C9D8CB" : "#4A5A50"; cx.font = "600 46px 'IBM Plex Sans Arabic'";
     cx.fillText(mem ? t("g.cardMem") : t("g.cardGift"), W / 2, 500);
-    cx.fillStyle = mem ? "#E6CD92" : "#0E2A1E"; cx.font = "700 104px 'Reem Kufi', Cairo";
+    cx.fillStyle = mem ? "#E6CD92" : "#0E2A1E"; cx.font = "700 104px Alexandria, 'IBM Plex Sans Arabic'";
     wrap(gf.to.value || "…", W / 2, 640, W - 160, 120);
-    cx.fillStyle = "#E6CD92"; cx.font = "600 44px Cairo";
+    cx.fillStyle = "#E6CD92"; cx.font = "600 44px 'IBM Plex Sans Arabic'";
     const proj = L(PROJECTS.find((p) => p.id === gf.project.value) || PROJECTS[0]).t;
     cx.fillText(t("g.cardIn") + ": " + proj, W / 2, 990);
-    if (gf.from.value) { cx.font = "400 40px Cairo"; cx.fillStyle = "#C9D8CB"; cx.fillText(t("g.cardFrom") + ": " + gf.from.value, W / 2, 1070); }
+    if (gf.from.value) { cx.font = "400 40px 'IBM Plex Sans Arabic'"; cx.fillStyle = "#C9D8CB"; cx.fillText(t("g.cardFrom") + ": " + gf.from.value, W / 2, 1070); }
     cx.font = "400 36px Amiri"; cx.fillStyle = "#E8E2CF";
     cx.fillText("«واللهُ في عونِ العبدِ ما كان العبدُ في عونِ أخيه»", W / 2, 1180);
-    cx.font = "700 34px Cairo"; cx.fillStyle = "#fff"; cx.fillText(t("org"), W / 2, 1300);
+    cx.font = "700 34px 'IBM Plex Sans Arabic'"; cx.fillStyle = "#fff"; cx.fillText(t("org"), W / 2, 1300);
     $("#gDownload").href = cv.toDataURL("image/png");
   }
   logoImg.onload = drawGift;
@@ -298,6 +298,7 @@
       <li><span>${t("contact.mail")}</span><a href="mailto:${CONFIG.email}" dir="ltr">${CONFIG.email}</a></li>
       <li><span>Facebook</span><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${t("org")}</a></li>
       <li><span>Instagram</span><a href="${CONFIG.instagram}" target="_blank" rel="noopener" dir="ltr">@jthorata</a></li>
+      ${CONFIG.x ? `<li><span>X</span><a href="${CONFIG.x}" target="_blank" rel="noopener" dir="ltr">@${CONFIG.x.replace(/\/$/, "").split("/").pop()}</a></li>` : ""}
       <li><span>📍</span><span>${t("contact.loc")}</span></li>`;
     $("#waFloat").href = wa(t("wa.general"));
     $("#waBig").href = wa(t("wa.general"));
