@@ -1,5 +1,12 @@
 const I18N = {
   ar: {
+    "splash.tag": "من غزة… إلى قلوب المحسنين",
+    "splash.skip": "دخول",
+    "ticker.label": "آخر الأخبار",
+    "scroll": "اكتشف",
+    "docs.title": "وثّقناها لك بالصوت والصورة",
+    "prev": "السابق", "next": "التالي",
+    ticker: ["حملة الشتاء «عطاؤكم دفءٌ لهم» مستمرة: شوادر للخيام المهترئة قبل المطر", "بدأ العمل في بئر النصر والتمكين 2، بئر النعجة في معسكر جباليا", "بئر الأحرار، السادس على التوالي، نجمع له الآن", "انتهت المرحلة الأولى من مشروع حليب الأطفال بفضلكم", "30 مليون رغيف خبز وصلت لأهل غزة منذ أكتوبر 2023", "توثيق خاص باسم كل متبرع بالصور والفيديو", "مرخّصون للجمع في البحرين وعُمان وقطر والكويت والإمارات"],
     dir: "rtl",
     org: "فريق جذور العطاء الخيري",
     "bar.text": "حملة الشتاء «عطاؤكم دفءٌ لهم»: الخيام لا تردّ المطر.",
@@ -73,6 +80,13 @@ const I18N = {
     "wa.general": "السلام عليكم، أريد التبرع لأهل غزة عبر فريق جذور العطاء."
   },
   en: {
+    "splash.tag": "From Gaza, to the hearts of the generous",
+    "splash.skip": "Enter",
+    "ticker.label": "Latest",
+    "scroll": "Explore",
+    "docs.title": "Documented for you on video",
+    "prev": "Previous", "next": "Next",
+    ticker: ["Winter campaign ongoing: tarpaulins for worn-out tents before the rain", "Work has started on Al-Nasr wa Al-Tamkeen 2 well, Jabalia camp", "Al-Ahrar, our sixth well in a row, is raising funds now", "Phase one of the baby milk project is complete, thanks to you", "30 million loaves of bread have reached Gaza since October 2023", "Personal photo and video proof for every donor", "Licensed to fundraise in Bahrain, Oman, Qatar, Kuwait and the UAE"],
     dir: "ltr",
     org: "Jothor Alataa Charity Team",
     "bar.text": "Winter campaign: the tents don't keep out the rain.",
@@ -146,6 +160,13 @@ const I18N = {
     "wa.general": "Assalamu alaikum, I'd like to donate to Gaza through Jothor Alataa."
   },
   tr: {
+    "splash.tag": "Gazze'den iyilik sahiplerinin kalbine",
+    "splash.skip": "Giriş",
+    "ticker.label": "Son haberler",
+    "scroll": "Keşfet",
+    "docs.title": "Sizin için video ile belgeledik",
+    "prev": "Önceki", "next": "Sonraki",
+    ticker: ["Kış kampanyası sürüyor: yağmurdan önce yıpranmış çadırlara branda", "Nasr ve Temkin 2 kuyusunda çalışma başladı, Cebaliye kampı", "Altıncı kuyumuz Ahrar için bağış toplanıyor", "Bebek maması projesinin ilk aşaması sizin sayenizde tamamlandı", "Ekim 2023'ten bu yana Gazze'ye 30 milyon ekmek ulaştı", "Her bağışçıya fotoğraf ve video ile özel belge", "Bahreyn, Umman, Katar, Kuveyt ve BAE'de bağış toplama izni"],
     dir: "ltr",
     org: "Cüzûr el-Atâ Yardım Ekibi",
     "bar.text": "Kış kampanyası: çadırlar yağmuru tutmuyor.",
