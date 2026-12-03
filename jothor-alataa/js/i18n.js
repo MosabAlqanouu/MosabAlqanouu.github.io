@@ -1,5 +1,9 @@
 const I18N = {
   ar: {
+    "nama.badge": "يتبع لجمعية نماء المرخّصة",
+    "nama.text": "فريق جذور العطاء الخيري يتبع لـ«الجمعية الوطنية للتطوير والتنمية – نماء»، جمعية أهلية فلسطينية مرخّصة من وزارة الداخلية الفلسطينية منذ 2002، برقم ترخيص 7194.",
+    "nama.link": "موقع جمعية نماء",
+    "u.k": " ألف", "u.m": " مليون",
     "giant1": "جذور", "giant2": "العطاء",
     "statement": "من تحت الركام تنبت جذور العطاء. كل رغيف، وكل قطرة ماء، وكل شادر يصل بأيدينا إلى أهلنا في غزة، ونوثّقه لك باسمك.",
     "gal.title": "صوّرناها لك", "gal.sub": "مرّر لتعبر بين مقاطع حقيقية من الميدان", "gal.all": "كل الفيديوهات",
@@ -57,7 +61,7 @@ const I18N = {
     "g.make": "جهّز البطاقة", "g.download": "تحميل البطاقة", "g.send": "أرسل التبرع عبر واتساب",
     "g.cardGift": "أُهديت لك صدقة", "g.cardMem": "صدقة جارية عن روح", "g.cardFrom": "بإهداء من", "g.cardIn": "في مشروع",
     "trust.title": "لماذا تثق بجذور العطاء",
-    "tr1.h": "مرخّصون رسميًا", "tr1.p": "جهة قانونية مرخّصة ومصرّح لها بجمع التبرعات في البحرين وعُمان وقطر والكويت والإمارات.",
+    "tr1.h": "مرخّصون رسميًا", "tr1.p": "نتبع لجمعية نماء المرخّصة من وزارة الداخلية الفلسطينية (ترخيص رقم 7194)، ومصرّح لنا بجمع التبرعات في البحرين وعُمان وقطر والكويت والإمارات.",
     "tr2.h": "توثيق باسمك", "tr2.p": "صور وفيديو وبث مباشر لمراحل التنفيذ، وتوثيق خاص يُرسل لكل متبرع. ومن أحبّ ذكر اسمه نلبّي رغبته.",
     "tr3.h": "من قلب الميدان", "tr3.p": "فريقنا يعيش في شمال غزة ويوزّع بيده. لا وسطاء بين عطائك ومن يحتاجه.",
     "tr4.h": "دفع سهل من أي بلد", "tr4.p": "تواصل مع الفريق على واتساب، ونرتّب معك طريقة الدفع المتاحة في بلدك.",
@@ -83,6 +87,10 @@ const I18N = {
     "wa.general": "السلام عليكم، أريد التبرع لأهل غزة عبر فريق جذور العطاء."
   },
   en: {
+    "nama.badge": "Part of Nama, a licensed association",
+    "nama.text": "Jothor Alataa Charity Team is part of the National Association for Development (Nama), a Palestinian civil association licensed by the Palestinian Ministry of Interior since 2002, license no. 7194.",
+    "nama.link": "Nama association website",
+    "u.k": "K", "u.m": "M",
     "giant1": "ROOTS", "giant2": "OF GIVING",
     "statement": "From under the rubble, the roots of giving grow. Every loaf, every drop of water, every tarpaulin reaches our people in Gaza by our own hands, and we document it in your name.",
     "gal.title": "We filmed it for you", "gal.sub": "Scroll to travel through real clips from the field", "gal.all": "All videos",
@@ -140,7 +148,7 @@ const I18N = {
     "g.make": "Make the card", "g.download": "Download card", "g.send": "Send donation via WhatsApp",
     "g.cardGift": "A sadaqa was given for you", "g.cardMem": "Ongoing charity on behalf of", "g.cardFrom": "Gifted by", "g.cardIn": "Project",
     "trust.title": "Why trust Jothor Alataa",
-    "tr1.h": "Officially licensed", "tr1.p": "A licensed legal entity, permitted to fundraise in Bahrain, Oman, Qatar, Kuwait and the UAE.",
+    "tr1.h": "Officially licensed", "tr1.p": "Part of Nama, licensed by the Palestinian Ministry of Interior (license no. 7194), and permitted to fundraise in Bahrain, Oman, Qatar, Kuwait and the UAE.",
     "tr2.h": "Proof in your name", "tr2.p": "Photos, video and live streams of every stage, plus personal proof sent to each donor.",
     "tr3.h": "From the field", "tr3.p": "Our team lives in North Gaza and distributes by hand. No middlemen.",
     "tr4.h": "Easy payment from anywhere", "tr4.p": "Message the team on WhatsApp and we arrange the payment method available in your country.",
@@ -166,6 +174,10 @@ const I18N = {
     "wa.general": "Assalamu alaikum, I'd like to donate to Gaza through Jothor Alataa."
   },
   tr: {
+    "nama.badge": "Lisanslı Nama derneğine bağlı",
+    "nama.text": "Cüzûr el-Atâ Yardım Ekibi, 2002'den beri Filistin İçişleri Bakanlığı lisanslı (lisans no. 7194) Filistinli sivil toplum kuruluşu Nama Kalkınma Derneği'ne bağlıdır.",
+    "nama.link": "Nama derneğinin sitesi",
+    "u.k": " Bin", "u.m": " Mn",
     "giant1": "İYİLİĞİN", "giant2": "KÖKLERİ",
     "statement": "Enkazın altından iyiliğin kökleri filizleniyor. Her ekmek, her damla su, her branda Gazze'deki halkımıza kendi ellerimizle ulaşıyor ve adınıza belgeleniyor.",
     "gal.title": "Sizin için kaydettik", "gal.sub": "Sahadan gerçek görüntüler arasında gezinmek için kaydırın", "gal.all": "Tüm videolar",
@@ -223,7 +235,7 @@ const I18N = {
     "g.make": "Kartı hazırla", "g.download": "Kartı indir", "g.send": "Bağışı WhatsApp ile gönder",
     "g.cardGift": "Sizin için sadaka verildi", "g.cardMem": "Adına sadaka-i cariye", "g.cardFrom": "Hediye eden", "g.cardIn": "Proje",
     "trust.title": "Neden Cüzûr el-Atâ'ya güvenmelisiniz",
-    "tr1.h": "Resmî lisanslı", "tr1.p": "Bahreyn, Umman, Katar, Kuveyt ve BAE'de bağış toplama izni olan lisanslı bir kuruluş.",
+    "tr1.h": "Resmî lisanslı", "tr1.p": "Filistin İçişleri Bakanlığı lisanslı Nama derneğine bağlıyız (lisans no. 7194); Bahreyn, Umman, Katar, Kuveyt ve BAE'de bağış toplama iznimiz var.",
     "tr2.h": "Adınıza belge", "tr2.p": "Her aşamanın fotoğraf, video ve canlı yayını; her bağışçıya özel belge.",
     "tr3.h": "Sahanın içinden", "tr3.p": "Ekibimiz Kuzey Gazze'de yaşıyor ve elden dağıtıyor. Aracı yok.",
     "tr4.h": "Her ülkeden kolay ödeme", "tr4.p": "Ekibe WhatsApp'tan yazın; ülkenizdeki ödeme yolunu birlikte ayarlayalım.",

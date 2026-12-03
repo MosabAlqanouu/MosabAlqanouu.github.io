@@ -11,6 +11,7 @@ const CONFIG = {
   email: "jthorata2025@gmail.com",
   facebook: "https://www.facebook.com/profile.php?id=61574115375969",
   instagram: "https://www.instagram.com/jthorata",
+  nama: "https://www.namapal.com",
   x: "",                             // رابط حساب جذور على X — مثال: "https://x.com/jthorata"
   goldPricePerGram: 130,             // سعر غرام الذهب عيار 24 بالدولار — حدّثه
   silverPricePerGram: 1.6,           // سعر غرام الفضة بالدولار — حدّثه

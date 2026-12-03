@@ -38,29 +38,51 @@
     applyLang();
   }));
 
-  /* ---------- impact ledger ---------- */
+  /* ---------- impact slider (4 visible, auto-advancing) ---------- */
+  const compact = (n) => {
+    if (n >= 1e6) return (+(n / 1e6).toFixed(1)).toString() + t("u.m");
+    if (n >= 1e3) return (+(n / 1e3).toFixed(1)).toString() + t("u.k");
+    return String(Math.round(n));
+  };
+  let impIdx = 0, impTimer = null;
+  const impPer = () => (innerWidth < 560 ? 2 : innerWidth < 1000 ? 3 : 4);
   function renderLedger() {
-    $("#ledger").innerHTML = IMPACT.map((i) =>
-      `<li><span class="num" data-n="${i.n}">${fmt(i.n)}</span><span class="lbl">${L(i)}</span></li>`).join("");
-    countUp();
+    const card = (i, k) => `<article class="imp-card" data-k="${k}"><span class="imp-no">${String(k + 1).padStart(2, "0")}</span>
+      <span class="num" data-n="${i.n}">${compact(i.n)}</span><span class="lbl">${L(i)}</span><span class="imp-bar"><i></i></span></article>`;
+    const all = IMPACT.map(card).join("");
+    $("#ledger").innerHTML = all + IMPACT.slice(0, 4).map((x, k) => card(x, k)).join("");
+    $("#impDots").innerHTML = IMPACT.map((_, k) => `<i data-k="${k}"></i>`).join("");
+    impIdx = 0; placeImp(false); countVisible();
+    clearInterval(impTimer);
+    impTimer = setInterval(stepImp, 3200);
   }
-  let counted = false;
-  function countUp() {
-    const nums = $$("#ledger .num");
-    if (counted || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect(); counted = true;
-      const t0 = performance.now(), D = 1600;
-      const step = (now) => {
-        const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 3);
-        $$("#ledger .num").forEach((el) => (el.textContent = fmt(+el.dataset.n * e)));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, { threshold: 0.25 });
-    nums.length && io.observe($("#ledger"));
+  function placeImp(anim = true) {
+    const tr = $("#ledger"), per = impPer();
+    tr.style.setProperty("--per", per);
+    const w = $("#impSlider").clientWidth / per;
+    const dir = I18N[lang].dir === "rtl" ? 1 : -1;
+    tr.style.transition = anim ? "transform .9s cubic-bezier(.65,0,.25,1)" : "none";
+    tr.style.transform = `translateX(${dir * impIdx * w}px)`;
+    $$("#impDots i").forEach((d, k) => d.classList.toggle("on", k === impIdx % IMPACT.length));
   }
+  function stepImp() {
+    impIdx++; placeImp(true);
+    setTimeout(countVisible, 350);
+    if (impIdx >= IMPACT.length) setTimeout(() => { impIdx = 0; placeImp(false); }, 950);
+  }
+  function countVisible() {
+    const per = impPer(), cards = $$("#ledger .imp-card");
+    for (let j = impIdx; j < impIdx + per && j < cards.length; j++) {
+      const c = cards[j]; if (c.dataset.done) continue; c.dataset.done = 1;
+      const el = c.querySelector(".num"), n = +el.dataset.n, t0 = performance.now();
+      c.classList.add("live");
+      if (reduceM) continue;
+      (function tick(now) { const p = Math.min(1, (now - t0) / 1300), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = compact(n * e); if (p < 1) requestAnimationFrame(tick); })(t0);
+    }
+  }
+  const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  addEventListener("resize", () => placeImp(false));
 
   /* ---------- projects ---------- */
   function priceFor(p) {
@@ -397,6 +419,13 @@
       if (s.el.id === "gallery") updateGallery(s.p);
     });
     document.body.classList.toggle("cine-on", !!scrubs[0] && scrubs[0].p > 0.22);
+    const wl = $("#wellLine");
+    if (wl) {
+      const r = wl.getBoundingClientRect();
+      const wp = Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / r.height));
+      wl.parentElement.style.setProperty("--wp", wp.toFixed(4));
+      $$("li", wl).forEach((li) => li.classList.toggle("lit", (li.offsetTop + li.offsetHeight / 2) / wl.offsetHeight <= wp + 0.01));
+    }
     requestAnimationFrame(frame);
   }
 
