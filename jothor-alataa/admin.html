@@ -264,13 +264,45 @@ function openForm(name, data = {}) {
   };
   $("#dlg").showModal();
 }
+/* images: compressed in the browser and saved inside Firestore (no Storage / no Blaze plan needed) */
+function compressImage(file) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let max = 1400, q = 0.82, out = "";
+      const c = document.createElement("canvas"), x = c.getContext("2d");
+      for (let i = 0; i < 8; i++) {
+        const s = Math.min(1, max / Math.max(img.width, img.height));
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL("image/webp", q);
+        if (!out.startsWith("data:image/webp")) out = c.toDataURL("image/jpeg", q);
+        if (out.length < 600000) return res(out);
+        max = Math.round(max * 0.8); q = Math.max(0.6, q - 0.05);
+      }
+      res(out);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("الصورة مش مقروءة")); };
+    img.src = url;
+  });
+}
 async function upload(file, key, F) {
-  if (!storage) return toast("التخزين (Storage) مش مفعّل. الصق رابط بدل الرفع.");
   const bar = F.querySelector(`[data-prog="${key}"]`);
+  if (file.type.startsWith("image/")) {
+    try {
+      bar.style.width = "40%";
+      F.querySelector(`input[name="${key}"]`).value = await compressImage(file);
+      bar.style.width = "100%"; toast("الصورة جاهزة ✓ اضغط حفظ");
+    } catch (e) { toast("فشل تجهيز الصورة: " + e.message); }
+    return;
+  }
+  const noStorage = "رفع الفيديو بحتاج تفعيل Storage (خطة Blaze). مؤقتاً الصق رابط فيديو mp4 مباشر.";
+  if (!storage) return toast(noStorage);
   const r = st.ref(storage, `uploads/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`);
   const task = st.uploadBytesResumable(r, file);
   task.on("state_changed", (s) => (bar.style.width = (s.bytesTransferred / s.totalBytes) * 100 + "%"),
-    (err) => toast("فشل الرفع: " + err.code),
+    (err) => toast(/unknown|unauthorized|bucket|project-not/.test(err.code) ? noStorage : "فشل الرفع: " + err.code),
     async () => { F.querySelector(`input[name="${key}"]`).value = await st.getDownloadURL(task.snapshot.ref); toast("انرفع ✓"); });
 }
 
