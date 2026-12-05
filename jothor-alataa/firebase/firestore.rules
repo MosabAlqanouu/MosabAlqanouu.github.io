@@ -1,0 +1,15 @@
+rules_version = '2';
+// القراءة متاحة للكل (عشان الموقع يعرض البيانات)
+// الكتابة بس للحسابات اللي بتضيفها بقائمة admins (حط إيميلك)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['ADMIN_EMAIL_HERE'];
+    }
+    match /{collection}/{doc} {
+      allow read: if collection in ['projects', 'wells', 'works', 'posters', 'settings'];
+      allow write: if isAdmin();
+    }
+  }
+}

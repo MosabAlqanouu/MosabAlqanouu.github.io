@@ -12,7 +12,10 @@
     if (vars) for (const v in vars) s = s.split("{" + v + "}").join(vars[v]);
     return s;
   };
-  const L = (o) => (o && (o[lang] || o.ar)) || "";
+  const L = (o) => (o && (o[lang] && (o[lang].t || typeof o[lang] === "string") ? o[lang] : o.ar)) || "";
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const vSrc = (w) => w.src || `assets/video/${w.v}.mp4`;
+  const vPoster = (w) => w.poster || `assets/poster/${w.v}.jpg`;
   const locale = () => (lang === "ar" ? "ar-EG" : lang === "tr" ? "tr-TR" : "en-US");
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
   const money = (n, cur = "$") => (cur === "$" ? "$" + fmt(n) : fmt(n) + " " + cur);
@@ -174,8 +177,8 @@
     $("#workFilters").innerHTML = tags.map((g) => `<button class="${g === workTag ? "on" : ""}" data-t="${g}">${t("t." + g)}</button>`).join("");
     $("#workGrid").innerHTML = WORKS.filter((w) => workTag === "all" || w.tag === workTag).map((w, i) => {
       const title = w[lang] || w.ar;
-      return `<button class="w-card" style="--i:${i}" data-play="assets/video/${w.v}.mp4" data-title="${title}" data-id="${w.v}">
-        <img src="assets/poster/${w.v}.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
+      return `<button class="w-card" style="--i:${i}" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${w.v}">
+        <img src="${vPoster(w)}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
         <span class="w-cap">${title}</span></button>`;
     }).join("");
   }
@@ -311,11 +314,12 @@
 
   /* ---------- posters, contact ---------- */
   function renderPosters() {
-    const one = POSTERS.map((p) => `<img src="assets/img/${p}.jpg" alt="" loading="lazy">`).join("");
+    const one = POSTERS.map((p) => `<img src="${/[\/.]/.test(p) ? esc(p) : `assets/img/${p}.jpg`}" alt="" loading="lazy">`).join("");
     $("#posterStrip").innerHTML = one + one;
   }
   function renderTicker() {
-    const items = (I18N[lang].ticker || I18N.ar.ticker).map((x) => `<span class="t-item"><i aria-hidden="true">✦</i>${x}</span>`).join("");
+    const live = window.JOTHOR_TICKER && (window.JOTHOR_TICKER[lang] || window.JOTHOR_TICKER.ar);
+    const items = ((live && live.length ? live : null) || I18N[lang].ticker || I18N.ar.ticker).map((x) => `<span class="t-item"><i aria-hidden="true">✦</i>${esc(x)}</span>`).join("");
     $("#tickerMove").innerHTML = `<div class="t-run">${items}</div><div class="t-run" aria-hidden="true">${items}</div>`;
   }
   function renderContact() {
@@ -439,8 +443,8 @@
     const st = $("#g3Stage"); if (!st) return;
     st.innerHTML = G3.map((pos, i) => {
       const w = WORKS[i % WORKS.length], title = w[lang] || w.ar;
-      return `<button class="g3-card" data-play="assets/video/${w.v}.mp4" data-title="${title}" data-id="${w.v}">
-        <img src="assets/poster/${w.v}.jpg" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="g3-cap">${title}</span></button>`;
+      return `<button class="g3-card" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${w.v}">
+        <img src="${vPoster(w)}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="g3-cap">${esc(title)}</span></button>`;
     }).join("");
     g3Cards = $$(".g3-card", st);
     updateGallery(scrubs.find((s) => s.el.id === "gallery")?.p || 0);
@@ -509,6 +513,7 @@
   streams();
   requestAnimationFrame(frame);
 
+  window.JOTHOR_RERENDER = () => { try { zf.gp.value = CONFIG.goldPricePerGram; zf.sp.value = CONFIG.silverPricePerGram; } catch (e) {} applyLang(); };
   applyLang();
 
   // deep link to a work video: #v=woman

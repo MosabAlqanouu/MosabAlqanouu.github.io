@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>لوحة التحكم | جذور العطاء</title>
+<link rel="icon" href="assets/img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#06140D;--card:#0F2A1C;--card2:#13321F;--gold:#C9A35B;--gold2:#E6CD92;--txt:#ECE6D6;--txt2:#A6B6AB;--hair:rgba(201,163,91,.22);--red:#E25B4F;--ok:#5FCB76}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--txt);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:Alexandria,sans-serif;margin:0 0 .4em}
+a{color:var(--gold2)}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:#0A1F15;border:1px solid var(--hair);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,163,91,.2)}
+label{display:grid;gap:4px;font-size:.88rem;color:var(--txt2);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--hair);background:transparent;cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--night);border:0}
+.btn.danger{color:var(--red);border-color:rgba(226,91,79,.4)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:.85rem}
+.wrap{max-width:1100px;margin:0 auto;padding:24px}
+header{display:flex;align-items:center;gap:14px;padding:14px 24px;border-bottom:1px solid var(--hair);background:rgba(6,20,13,.9);position:sticky;top:0;z-index:5}
+header img{width:44px;background:#F7F4EC;border-radius:50%;padding:5px}
+header .sp{margin-inline-start:auto;display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--txt2)}
+.login{max-width:420px;margin:10vh auto;background:var(--card);border:1px solid var(--hair);border-radius:22px;padding:30px;display:grid;gap:14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{border:1px solid var(--hair);background:transparent;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.tabs button.on{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.panel{display:none}.panel.on{display:block}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:10px 12px}
+.row img,.row video{width:72px;height:56px;object-fit:cover;border-radius:10px;background:#000}
+.row b{display:block}
+.row small{color:var(--txt2)}
+.row .acts{display:flex;gap:6px;flex-wrap:wrap}
+.off{opacity:.5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+fieldset{border:1px solid var(--hair);border-radius:14px;padding:12px;margin:0;display:grid;gap:10px}
+legend{padding:0 6px;color:var(--gold2);font-weight:700}
+dialog{border:0;border-radius:22px;padding:0;background:var(--card);color:var(--txt);width:min(760px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dlg{padding:22px;display:grid;gap:12px;overflow:auto;max-height:90vh}
+.dlg .foot{display:flex;gap:10px;justify-content:flex-start;position:sticky;bottom:-22px;background:var(--card);padding:12px 0}
+.up{display:flex;gap:8px;align-items:center}
+.up input[type=file]{display:none}
+.prog{height:4px;background:var(--hair);border-radius:4px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--gold)}
+.toast{position:fixed;bottom:20px;inset-inline-start:20px;background:var(--card2);border:1px solid var(--gold);padding:10px 16px;border-radius:12px;opacity:0;transform:translateY(10px);transition:.3s;z-index:20}
+.toast.on{opacity:1;transform:none}
+.note{background:rgba(201,163,91,.08);border:1px solid var(--hair);border-radius:14px;padding:14px;color:var(--txt2);font-size:.92rem}
+.empty{color:var(--txt2);padding:30px;text-align:center;border:1px dashed var(--hair);border-radius:16px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}.row{grid-template-columns:56px minmax(0,1fr)}.row .acts{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/img/logo-sm.png" alt="">
+  <h1 style="font-size:1.1rem;margin:0">لوحة تحكم جذور العطاء</h1>
+  <div class="sp"><span id="who"></span><a class="btn sm" href="index.html" target="_blank">عرض الموقع</a><button class="btn sm" id="logout" hidden>خروج</button></div>
+</header>
+
+<div id="noConfig" class="wrap" hidden>
+  <div class="note">لسا ما في إعدادات Firebase. الصق إعدادات مشروعك بملف <code>js/firebase-config.js</code> وارفع الموقع من جديد.</div>
+</div>
+
+<form class="login" id="loginForm" hidden>
+  <h2>تسجيل الدخول</h2>
+  <label>البريد الإلكتروني<input type="email" name="email" required autocomplete="username"></label>
+  <label>كلمة المرور<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="btn gold" type="submit">دخول</button>
+  <p id="loginErr" style="color:var(--red);margin:0"></p>
+</form>
+
+<main class="wrap" id="app" hidden>
+  <nav class="tabs" id="tabs">
+    <button class="on" data-t="projects">المشاريع</button>
+    <button data-t="wells">الآبار</button>
+    <button data-t="works">الفيديوهات</button>
+    <button data-t="posters">البوسترات</button>
+    <button data-t="settings">الأخبار والإعدادات</button>
+  </nav>
+
+  <section class="panel on" id="p-projects">
+    <div class="bar"><h2>المشاريع</h2><div><button class="btn sm" data-seed>استيراد بيانات الموقع الحالية</button> <button class="btn gold" data-add="projects">+ مشروع جديد</button></div></div>
+    <div class="list" id="l-projects"></div>
+  </section>
+  <section class="panel" id="p-wells">
+    <div class="bar"><h2>سلسلة الآبار</h2><button class="btn gold" data-add="wells">+ بئر جديد</button></div>
+    <div class="list" id="l-wells"></div>
+  </section>
+  <section class="panel" id="p-works">
+    <div class="bar"><h2>الفيديوهات</h2><button class="btn gold" data-add="works">+ فيديو جديد</button></div>
+    <div class="list" id="l-works"></div>
+  </section>
+  <section class="panel" id="p-posters">
+    <div class="bar"><h2>بوسترات الحملات</h2><button class="btn gold" data-add="posters">+ بوستر جديد</button></div>
+    <div class="list" id="l-posters"></div>
+  </section>
+  <section class="panel" id="p-settings">
+    <form id="settingsForm" class="list">
+      <fieldset><legend>شريط الأخبار (كل سطر خبر)</legend>
+        <label>عربي<textarea name="ticker_ar" rows="5"></textarea></label>
+        <div class="grid2"><label>English<textarea name="ticker_en" rows="4"></textarea></label><label>Türkçe<textarea name="ticker_tr" rows="4"></textarea></label></div>
+      </fieldset>
+      <fieldset><legend>التواصل</legend>
+        <div class="grid2">
+          <label>واتساب أساسي (بدون + أو 00)<input name="whatsapp" inputmode="numeric"></label>
+          <label>واتساب ثاني<input name="whatsapp2" inputmode="numeric"></label>
+          <label>البريد<input name="email" type="email"></label>
+          <label>فيسبوك<input name="facebook" type="url"></label>
+          <label>إنستغرام<input name="instagram" type="url"></label>
+          <label>X<input name="x" type="url" placeholder="https://x.com/..."></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>حاسبة الزكاة</legend>
+        <div class="grid2"><label>سعر غرام الذهب ($)<input name="goldPricePerGram" type="number" step="0.01"></label><label>سعر غرام الفضة ($)<input name="silverPricePerGram" type="number" step="0.01"></label></div>
+      </fieldset>
+      <div><button class="btn gold" type="submit">حفظ الإعدادات</button></div>
+    </form>
+  </section>
+</main>
+
+<dialog id="dlg"><form class="dlg" id="dlgForm" method="dialog"></form></dialog>
+<div class="toast" id="toast"></div>
+
+<script src="js/projects.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/firebase-config.js"></script>
+<script type="module">
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 2600); };
+const cfg = window.FIREBASE_CONFIG || {};
+if (!cfg.apiKey || !cfg.projectId) { $("#noConfig").hidden = false; throw new Error("no config"); }
+
+const V = "10.12.2", G = `https://www.gstatic.com/firebasejs/${V}`;
+const { initializeApp } = await import(`${G}/firebase-app.js`);
+const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } = await import(`${G}/firebase-auth.js`);
+const fs = await import(`${G}/firebase-firestore.js`);
+const st = await import(`${G}/firebase-storage.js`);
+const app = initializeApp(cfg), auth = getAuth(app), db = fs.getFirestore(app);
+let storage = null; try { storage = st.getStorage(app); } catch (e) {}
+
+/* ---------- auth ---------- */
+$("#loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("#loginErr").textContent = "";
+  try { await signInWithEmailAndPassword(auth, e.target.email.value.trim(), e.target.password.value); }
+  catch (err) { $("#loginErr").textContent = "البريد أو كلمة المرور غير صحيحة."; }
+});
+$("#logout").onclick = () => signOut(auth);
+onAuthStateChanged(auth, (u) => {
+  $("#loginForm").hidden = !!u; $("#app").hidden = !u; $("#logout").hidden = !u;
+  $("#who").textContent = u ? u.email : "";
+  if (u) loadAll();
+});
+
+/* ---------- tabs ---------- */
+$("#tabs").onclick = (e) => { const b = e.target.closest("button"); if (!b) return;
+  $$("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+  $$(".panel").forEach((p) => p.classList.toggle("on", p.id === "p-" + b.dataset.t)); };
+
+/* ---------- schemas ---------- */
+const TXT = (k, label, opts = {}) => ({ k, label, ...opts });
+const SCHEMA = {
+  projects: {
+    title: (d) => d.ar?.t, sub: (d) => `${d.cat === "urgent" ? "حملة عاجلة" : d.cat === "seasonal" ? "موسمي" : "دائم"} · ${d.price ? "$" + d.price : "مبلغ مفتوح"}`, thumb: (d) => d.img,
+    fields: [
+      { k: "cat", label: "النوع", type: "select", options: [["urgent", "حملة عاجلة"], ["permanent", "مشروع دائم"], ["seasonal", "موسمي"]] },
+      { k: "price", label: "سعر السهم بالدولار (فاضي = المتبرع يكتب المبلغ)", type: "number" },
+      { k: "prices.JO", label: "سعر الأردن (دينار)", type: "number", half: 1 }, { k: "prices.OM", label: "سعر عُمان (ريال)", type: "number", half: 1 }, { k: "prices.IL", label: "سعر الداخل (شيكل)", type: "number", half: 1 },
+      { k: "img", label: "صورة المشروع", type: "media", accept: "image/*" },
+      { k: "video", label: "فيديو (اختياري)", type: "media", accept: "video/*" },
+      { lang: true, sub: [["t", "العنوان"], ["d", "الوصف", "textarea"], ["u", "وحدة السهم (سهم/شادر...)"]] }
+    ]
+  },
+  wells: {
+    title: (d) => d.ar, sub: (d) => ({ done: "منجز", funding: "قيد الجمع", building: "قيد الحفر", repair: "إعادة تشغيل" }[d.status] || d.status), thumb: () => "",
+    fields: [
+      { k: "status", label: "الحالة", type: "select", options: [["done", "منجز"], ["funding", "قيد الجمع"], ["building", "قيد الحفر"], ["repair", "إعادة تشغيل"]] },
+      { k: "ar", label: "اسم البئر (عربي)" }, { k: "en", label: "English name", half: 1 }, { k: "tr", label: "Türkçe", half: 1 },
+      { k: "video", label: "فيديو البئر (اختياري)", type: "media", accept: "video/*" }
+    ]
+  },
+  works: {
+    title: (d) => d.ar, sub: (d) => d.tag, thumb: (d) => d.poster,
+    fields: [
+      { k: "tag", label: "التصنيف", type: "select", options: [["shelter", "إيواء وشتاء"], ["water", "مياه"], ["cash", "مساعدات نقدية"], ["medical", "كوادر طبية"], ["kids", "حفظة القرآن"]] },
+      { k: "src", label: "ملف الفيديو (mp4)", type: "media", accept: "video/*" },
+      { k: "poster", label: "صورة الغلاف", type: "media", accept: "image/*" },
+      { k: "ar", label: "العنوان (عربي)" }, { k: "en", label: "English title", half: 1 }, { k: "tr", label: "Türkçe", half: 1 }
+    ]
+  },
+  posters: { title: () => "بوستر", sub: (d) => d.src, thumb: (d) => d.src, fields: [{ k: "src", label: "صورة البوستر", type: "media", accept: "image/*" }] }
+};
+const get = (o, path) => path.split(".").reduce((a, k) => (a == null ? a : a[k]), o);
+const set = (o, path, v) => { const ks = path.split("."); let c = o; ks.slice(0, -1).forEach((k) => (c = c[k] ??= {})); c[ks.at(-1)] = v; };
+
+/* ---------- lists ---------- */
+const cache = {};
+async function loadList(name) {
+  const snap = await fs.getDocs(fs.collection(db, name));
+  cache[name] = snap.docs.map((d) => ({ _id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  const S = SCHEMA[name], el = $("#l-" + name);
+  el.innerHTML = cache[name].length ? cache[name].map((d, i) => `<div class="row ${d.active === false ? "off" : ""}">
+      ${S.thumb(d) ? (/\.(mp4|mov|webm)(\?|$)/i.test(S.thumb(d)) ? `<video src="${esc(S.thumb(d))}" muted></video>` : `<img src="${esc(S.thumb(d))}" alt="">`) : `<span></span>`}
+      <div><b>${esc(S.title(d) || "—")}</b><small>${esc(S.sub(d) || "")}</small></div>
+      <div class="acts">
+        <button class="btn sm" data-mv="${name}|${i}|-1" aria-label="فوق">▲</button><button class="btn sm" data-mv="${name}|${i}|1" aria-label="تحت">▼</button>
+        <button class="btn sm" data-tg="${name}|${d._id}">${d.active === false ? "إظهار" : "إخفاء"}</button>
+        <button class="btn sm" data-ed="${name}|${d._id}">تعديل</button>
+        <button class="btn sm danger" data-del="${name}|${d._id}">حذف</button>
+      </div></div>`).join("") : `<div class="empty">ما في عناصر لسا. اضغط "إضافة" أو "استيراد بيانات الموقع الحالية".</div>`;
+}
+async function loadAll() { await Promise.all(["projects", "wells", "works", "posters"].map(loadList)); loadSettings(); }
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-add],[data-ed],[data-del],[data-tg],[data-mv],[data-seed]"); if (!b) return;
+  if (b.dataset.add) return openForm(b.dataset.add);
+  if (b.dataset.seed !== undefined) return seed();
+  const [name, id, dir] = (b.dataset.ed || b.dataset.del || b.dataset.tg || b.dataset.mv).split("|");
+  if (b.dataset.ed) return openForm(name, cache[name].find((x) => x._id === id));
+  if (b.dataset.del) { if (!confirm("متأكد بدك تحذف هذا العنصر؟")) return; await fs.deleteDoc(fs.doc(db, name, id)); toast("انحذف"); return loadList(name); }
+  if (b.dataset.tg) { const d = cache[name].find((x) => x._id === id); await fs.updateDoc(fs.doc(db, name, id), { active: d.active === false }); return loadList(name); }
+  if (b.dataset.mv) { const arr = cache[name], i = +id, j = i + +dir; if (j < 0 || j >= arr.length) return;
+    [arr[i], arr[j]] = [arr[j], arr[i]]; const batch = fs.writeBatch(db); arr.forEach((d, k) => batch.update(fs.doc(db, name, d._id), { order: k })); await batch.commit(); return loadList(name); }
+});
+
+/* ---------- form ---------- */
+function field(f, data) {
+  if (f.lang) return ["ar", "en", "tr"].map((L) => `<fieldset><legend>${{ ar: "عربي", en: "English", tr: "Türkçe" }[L]}</legend>${f.sub.map(([k, label, type]) => {
+    const v = esc(get(data, `${L}.${k}`) ?? ""); const n = `${L}.${k}`;
+    return `<label>${label}${type === "textarea" ? `<textarea name="${n}">${v}</textarea>` : `<input name="${n}" value="${v}" ${L === "ar" && k === "t" ? "required" : ""}>`}</label>`; }).join("")}</fieldset>`).join("");
+  const v = get(data, f.k) ?? "";
+  if (f.type === "select") return `<label>${f.label}<select name="${f.k}">${f.options.map(([o, l]) => `<option value="${o}" ${o === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>`;
+  if (f.type === "media") return `<label>${f.label}<div class="up"><input name="${f.k}" value="${esc(v)}" placeholder="رابط أو ارفع ملف"><input type="file" accept="${f.accept}" data-for="${f.k}"><button type="button" class="btn sm" data-pick="${f.k}">رفع</button></div><div class="prog"><i data-prog="${f.k}"></i></div></label>`;
+  return `<label>${f.label}<input name="${f.k}" type="${f.type || "text"}" step="any" value="${esc(v)}"></label>`;
+}
+function openForm(name, data = {}) {
+  const S = SCHEMA[name], F = $("#dlgForm");
+  const halves = S.fields.filter((f) => f.half), rest = S.fields.filter((f) => !f.half);
+  F.innerHTML = `<h3>${data._id ? "تعديل" : "إضافة"}</h3>${rest.map((f) => field(f, data)).join("")}
+    ${halves.length ? `<div class="grid3">${halves.map((f) => field(f, data)).join("")}</div>` : ""}
+    <div class="foot"><button class="btn gold" value="save">حفظ</button><button class="btn" value="cancel" formnovalidate>إلغاء</button></div>`;
+  F.onclick = (e) => { const p = e.target.closest("[data-pick]"); if (p) F.querySelector(`input[type=file][data-for="${p.dataset.pick}"]`).click(); };
+  F.onchange = (e) => { if (e.target.type === "file" && e.target.files[0]) upload(e.target.files[0], e.target.dataset.for, F); };
+  F.onsubmit = async (e) => {
+    if (e.submitter?.value !== "save") return;
+    e.preventDefault();
+    const out = {};
+    $$("[name]", F).forEach((i) => { if (i.type === "file") return; let v = i.value.trim();
+      if (i.type === "number") v = v === "" ? null : +v; set(out, i.name, v); });
+    if (out.prices) for (const k in out.prices) if (out.prices[k] == null) delete out.prices[k];
+    try {
+      if (data._id) await fs.setDoc(fs.doc(db, name, data._id), out, { merge: true });
+      else await fs.addDoc(fs.collection(db, name), { ...out, order: cache[name]?.length || 0, active: true });
+      $("#dlg").close(); toast("انحفظ ✓"); loadList(name);
+    } catch (err) { toast("ما انحفظ: " + (err.code || err.message)); }
+  };
+  $("#dlg").showModal();
+}
+async function upload(file, key, F) {
+  if (!storage) return toast("التخزين (Storage) مش مفعّل. الصق رابط بدل الرفع.");
+  const bar = F.querySelector(`[data-prog="${key}"]`);
+  const r = st.ref(storage, `uploads/${Date.now()}-${file.name.replace(/[^\w.-]/g, "_")}`);
+  const task = st.uploadBytesResumable(r, file);
+  task.on("state_changed", (s) => (bar.style.width = (s.bytesTransferred / s.totalBytes) * 100 + "%"),
+    (err) => toast("فشل الرفع: " + err.code),
+    async () => { F.querySelector(`input[name="${key}"]`).value = await st.getDownloadURL(task.snapshot.ref); toast("انرفع ✓"); });
+}
+
+/* ---------- settings ---------- */
+async function loadSettings() {
+  const s = await fs.getDoc(fs.doc(db, "settings", "main")); const d = s.exists() ? s.data() : {};
+  const f = $("#settingsForm");
+  ["whatsapp", "whatsapp2", "email", "facebook", "instagram", "x", "goldPricePerGram", "silverPricePerGram"].forEach((k) => (f[k].value = d[k] ?? CONFIG[k] ?? ""));
+  ["ar", "en", "tr"].forEach((L) => (f["ticker_" + L].value = (d.ticker?.[L] || I18N[L].ticker || []).join("\n")));
+}
+$("#settingsForm").onsubmit = async (e) => {
+  e.preventDefault(); const f = e.target, out = { ticker: {} };
+  ["whatsapp", "whatsapp2", "email", "facebook", "instagram", "x"].forEach((k) => (out[k] = f[k].value.trim()));
+  ["goldPricePerGram", "silverPricePerGram"].forEach((k) => (out[k] = +f[k].value || null));
+  ["ar", "en", "tr"].forEach((L) => (out.ticker[L] = f["ticker_" + L].value.split("\n").map((x) => x.trim()).filter(Boolean)));
+  try { await fs.setDoc(fs.doc(db, "settings", "main"), out, { merge: true }); toast("انحفظت الإعدادات ✓"); } catch (err) { toast("ما انحفظ: " + err.code); }
+};
+
+/* ---------- seed from current site data ---------- */
+async function seed() {
+  const counts = await Promise.all(["projects", "wells", "works", "posters"].map(async (n) => (await fs.getDocs(fs.collection(db, n))).size));
+  if (counts.some((c) => c > 0) && !confirm("في بيانات موجودة. بدك تضيف بيانات الموقع الحالية فوقها؟")) return;
+  const batch = fs.writeBatch(db);
+  PROJECTS.forEach((p, i) => batch.set(fs.doc(db, "projects", p.id), { ...p, order: i, active: true }));
+  WELLS.forEach((w, i) => batch.set(fs.doc(db, "wells", w.id), { ...w, order: i, active: true }));
+  WORKS.forEach((w, i) => batch.set(fs.doc(db, "works", w.v), { ...w, src: `assets/video/${w.v}.mp4`, poster: `assets/poster/${w.v}.jpg`, order: i, active: true }));
+  POSTERS.forEach((p, i) => batch.set(fs.doc(db, "posters", p), { src: `assets/img/${p}.jpg`, order: i, active: true }));
+  batch.set(fs.doc(db, "settings", "main"), { whatsapp: CONFIG.whatsapp, whatsapp2: CONFIG.whatsapp2, email: CONFIG.email, facebook: CONFIG.facebook, instagram: CONFIG.instagram, x: CONFIG.x || "", goldPricePerGram: CONFIG.goldPricePerGram, silverPricePerGram: CONFIG.silverPricePerGram, ticker: { ar: I18N.ar.ticker, en: I18N.en.ticker, tr: I18N.tr.ticker } }, { merge: true });
+  try { await batch.commit(); toast("انستوردت البيانات ✓"); loadAll(); } catch (err) { toast("ما زبط: " + err.code); }
+}
+</script>
+</body>
+</html>
