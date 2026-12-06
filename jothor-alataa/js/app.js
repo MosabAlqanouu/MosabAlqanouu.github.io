@@ -285,6 +285,7 @@
     $("#zResult").classList.toggle("has-due", zakatDue > 0);
   }
   zf.addEventListener("input", calcZakat);
+  ["#zakatForm", "#giftForm"].forEach((f) => $(f)?.addEventListener("submit", (e) => e.preventDefault()));
   $("#zPay").addEventListener("click", (e) => {
     const msg = zakatDue > 0 ? t("wa.zakat", { total: "$" + zakatDue.toLocaleString("en-US", { maximumFractionDigits: 2 }) }) : projectMessage("zakat");
     Object.assign(e.currentTarget, { href: wa(msg), target: "_blank", rel: "noopener" });
