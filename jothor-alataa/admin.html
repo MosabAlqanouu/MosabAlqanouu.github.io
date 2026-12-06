@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+.cnt{display:block;font-size:.78rem;opacity:.7;margin-top:4px}
 :root{--night:#06140D;--card:#0F2A1C;--card2:#13321F;--gold:#C9A35B;--gold2:#E6CD92;--txt:#ECE6D6;--txt2:#A6B6AB;--hair:rgba(201,163,91,.22);--red:#E25B4F;--ok:#5FCB76}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--night);color:var(--txt);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif}
@@ -154,7 +155,13 @@ $("#loginForm").addEventListener("submit", async (e) => {
   catch (err) { $("#loginErr").textContent = "البريد أو كلمة المرور غير صحيحة."; }
 });
 $("#logout").onclick = () => signOut(auth);
-onAuthStateChanged(auth, (u) => {
+const ADMINS = ["jthorata2025@gmail.com"];
+onAuthStateChanged(auth, async (u) => {
+  if (u && !ADMINS.includes((u.email || "").toLowerCase())) {
+    await signOut(auth);
+    $("#loginErr").textContent = "هذا الحساب غير مصرّح له بإدارة الموقع.";
+    return;
+  }
   $("#loginForm").hidden = !!u; $("#app").hidden = !u; $("#logout").hidden = !u;
   $("#who").textContent = u ? u.email : "";
   if (u) loadAll();
@@ -235,7 +242,8 @@ document.addEventListener("click", async (e) => {
 function field(f, data) {
   if (f.lang) return ["ar", "en", "tr"].map((L) => `<fieldset><legend>${{ ar: "عربي", en: "English", tr: "Türkçe" }[L]}</legend>${f.sub.map(([k, label, type]) => {
     const v = esc(get(data, `${L}.${k}`) ?? ""); const n = `${L}.${k}`;
-    return `<label>${label}${type === "textarea" ? `<textarea name="${n}">${v}</textarea>` : `<input name="${n}" value="${v}" ${L === "ar" && k === "t" ? "required" : ""}>`}</label>`; }).join("")}</fieldset>`).join("");
+    const req = L === "ar" && (k === "t" || k === "d") ? "required" : "";
+    return `<label>${label}${type === "textarea" ? `<textarea name="${n}" maxlength="220" ${req} data-count>${v}</textarea><small class="cnt"></small>` : `<input name="${n}" value="${v}" maxlength="80" ${req}>`}</label>`; }).join("")}</fieldset>`).join("");
   const v = get(data, f.k) ?? "";
   if (f.type === "select") return `<label>${f.label}<select name="${f.k}">${f.options.map(([o, l]) => `<option value="${o}" ${o === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>`;
   if (f.type === "media") return `<label>${f.label}<div class="up"><input name="${f.k}" value="${esc(v)}" placeholder="رابط أو ارفع ملف"><input type="file" accept="${f.accept}" data-for="${f.k}"><button type="button" class="btn sm" data-pick="${f.k}">رفع</button></div><div class="prog"><i data-prog="${f.k}"></i></div></label>`;
@@ -248,6 +256,8 @@ function openForm(name, data = {}) {
     ${halves.length ? `<div class="grid3">${halves.map((f) => field(f, data)).join("")}</div>` : ""}
     <div class="foot"><button class="btn gold" value="save">حفظ</button><button class="btn" value="cancel" formnovalidate>إلغاء</button></div>`;
   F.onclick = (e) => { const p = e.target.closest("[data-pick]"); if (p) F.querySelector(`input[type=file][data-for="${p.dataset.pick}"]`).click(); };
+  const cnt = () => $$("textarea[data-count]", F).forEach((ta) => { const s = ta.nextElementSibling; if (s) s.textContent = `${ta.value.length} / 220 حرف — الأفضل أقل من 160`; });
+  F.oninput = cnt; cnt();
   F.onchange = (e) => { if (e.target.type === "file" && e.target.files[0]) upload(e.target.files[0], e.target.dataset.for, F); };
   F.onsubmit = async (e) => {
     if (e.submitter?.value !== "save") return;
@@ -256,6 +266,11 @@ function openForm(name, data = {}) {
     $$("[name]", F).forEach((i) => { if (i.type === "file") return; let v = i.value.trim();
       if (i.type === "number") v = v === "" ? null : +v; set(out, i.name, v); });
     if (out.prices) for (const k in out.prices) if (out.prices[k] == null) delete out.prices[k];
+    if (name === "projects" && !out.img) return toast("لازم تضيف صورة للمشروع قبل الحفظ.");
+    if (name === "works" && !out.src) return toast("لازم تضيف رابط الفيديو قبل الحفظ.");
+    if (name === "posters" && !out.src) return toast("لازم تضيف صورة البوستر قبل الحفظ.");
+    const bad = (u) => u && !/^(https:\/\/|data:image\/|assets\/)/i.test(u);
+    if (["img", "video", "src", "poster"].some((k) => bad(out[k]))) return toast("الرابط لازم يبدأ بـ https:// أو يكون صورة مرفوعة.");
     try {
       if (data._id) await fs.setDoc(fs.doc(db, name, data._id), out, { merge: true });
       else await fs.addDoc(fs.collection(db, name), { ...out, order: cache[name]?.length || 0, active: true });
@@ -317,6 +332,10 @@ $("#settingsForm").onsubmit = async (e) => {
   e.preventDefault(); const f = e.target, out = { ticker: {} };
   ["whatsapp", "whatsapp2", "email", "facebook", "instagram", "x"].forEach((k) => (out[k] = f[k].value.trim()));
   ["goldPricePerGram", "silverPricePerGram"].forEach((k) => (out[k] = +f[k].value || null));
+  out.whatsapp = out.whatsapp.replace(/\D/g, ""); out.whatsapp2 = out.whatsapp2.replace(/\D/g, "");
+  if (!/^\d{8,15}$/.test(out.whatsapp) || (out.whatsapp2 && !/^\d{8,15}$/.test(out.whatsapp2))) return toast("رقم الواتساب لازم يكون أرقام فقط (8–15 رقم) مع رمز الدولة، مثل 970597127081");
+  if (!confirm("رقم الواتساب اللي رح تنحفظ عليه التبرعات: " + out.whatsapp + "\nمتأكد؟")) return;
+  for (const k of ["facebook", "instagram", "x"]) if (out[k] && !/^https:\/\//i.test(out[k])) return toast("الروابط لازم تبدأ بـ https://");
   ["ar", "en", "tr"].forEach((L) => (out.ticker[L] = f["ticker_" + L].value.split("\n").map((x) => x.trim()).filter(Boolean)));
   try { await fs.setDoc(fs.doc(db, "settings", "main"), out, { merge: true }); toast("انحفظت الإعدادات ✓"); } catch (err) { toast("ما انحفظ: " + err.code); }
 };

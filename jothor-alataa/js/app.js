@@ -2,7 +2,10 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   let lang = "ar";
-  try { lang = localStorage.getItem("jothor-lang") || (navigator.language || "ar").slice(0, 2); } catch (e) {}
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    lang = q || localStorage.getItem("jothor-lang") || ((navigator.language || "").slice(0, 2) === "tr" ? "tr" : "ar");
+  } catch (e) {}
   if (!I18N[lang]) lang = "ar";
   let country = "USD";
   const qty = {};
@@ -12,25 +15,47 @@
     if (vars) for (const v in vars) s = s.split("{" + v + "}").join(vars[v]);
     return s;
   };
-  const L = (o) => (o && (o[lang] && (o[lang].t || typeof o[lang] === "string") ? o[lang] : o.ar)) || "";
+  const L = (o) => {
+    if (!o) return { t: "", d: "", u: "" };
+    const a = o.ar ?? "", x = o[lang];
+    if (typeof a === "string" || typeof x === "string") return (typeof x === "string" && x.trim()) ? x : (typeof a === "string" ? a : "");
+    const pick = (k) => ((x && x[k] && String(x[k]).trim()) ? x[k] : (a && a[k]) || "");
+    return { t: pick("t"), d: pick("d"), u: pick("u") };
+  };
+  const safeUrl = (u) => {
+    u = String(u ?? "").trim();
+    if (!u) return "";
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u)) return u;
+    if (/^https:\/\//i.test(u)) return u;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(u) || u.startsWith("//")) return "";
+    return u;
+  };
+  const SU = (u) => esc(safeUrl(u));
+  const PLACEHOLDER = "assets/img/placeholder.jpg";
+  const safe = (name, fn) => { try { fn(); } catch (e) { console.error("[jothor] " + name, e); } };
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const vSrc = (w) => w.src || `assets/video/${w.v}.mp4`;
-  const vPoster = (w) => w.poster || `assets/poster/${w.v}.jpg`;
+  const vSrc = (w) => SU(w.src || `assets/video/${w.v}.mp4`);
+  const vPoster = (w) => SU(w.poster || `assets/poster/${w.v}.jpg`);
   const locale = () => (lang === "ar" ? "ar-EG" : lang === "tr" ? "tr-TR" : "en-US");
   const fmt = (n) => Math.round(n).toLocaleString("en-US");
   const money = (n, cur = "$") => (cur === "$" ? "$" + fmt(n) : fmt(n) + " " + cur);
-  const wa = (msg, num = CONFIG.whatsapp) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  const wa = (msg, num = CONFIG.whatsapp) => `https://wa.me/${String(num || "").replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
   const pageUrl = (hash = "") => location.href.split("#")[0] + hash;
 
   /* ---------- language ---------- */
   function applyLang() {
     document.documentElement.lang = lang;
     document.documentElement.dir = I18N[lang].dir;
+    const mt = t("meta.title"), md = t("meta.desc");
+    document.title = mt;
+    const setM = (sel, v) => { const m = $(sel); if (m) m.setAttribute("content", v); };
+    setM('meta[name="description"]', md); setM('meta[property="og:title"]', mt); setM('meta[property="og:description"]', md);
+    $$("[data-i18n-aria]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nAria)));
     $$("[data-i18n]").forEach((el) => (el.textContent = t(el.dataset.i18n)));
     $$("[data-split]").forEach((el) => {
       const words = el.textContent.trim().split(/\s+/);
       el.style.setProperty("--n", words.length);
-      el.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(" ");
+      el.innerHTML = words.map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(" ");
     });
     $$("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
     renderAll();
@@ -38,6 +63,7 @@
   $$("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     lang = b.dataset.lang;
     try { localStorage.setItem("jothor-lang", lang); } catch (e) {}
+    try { const u = new URL(location.href); lang === "ar" ? u.searchParams.delete("lang") : u.searchParams.set("lang", lang); history.replaceState(null, "", u); } catch (e) {}
     applyLang();
   }));
 
@@ -89,14 +115,14 @@
 
   /* ---------- projects ---------- */
   function priceFor(p) {
-    if (p.price == null) return null;
+    if (!p || p.price == null || p.price === "") return null;
     const c = COUNTRIES.find((x) => x.id === country);
-    if (country !== "USD" && p.prices && p.prices[country] != null) return { v: p.prices[country], cur: c.cur, local: true };
-    return { v: p.price, cur: "$", local: false };
+    if (c && country !== "USD" && p.prices && p.prices[country] != null && p.prices[country] !== "") return { v: +p.prices[country] || 0, cur: c.cur, local: true };
+    return { v: +p.price || 0, cur: "$", local: false };
   }
   function renderCountries() {
     $("#country").innerHTML = COUNTRIES.map((c) =>
-      `<option value="${c.id}" ${c.id === country ? "selected" : ""}>${c.flag} ${L(c.name)} (${c.cur})</option>`).join("");
+      `<option value="${esc(c.id)}" ${c.id === country ? "selected" : ""}>${esc(c.flag)} ${esc(L(c.name))} (${esc(c.cur)})</option>`).join("");
   }
   $("#country").addEventListener("change", (e) => { country = e.target.value; renderProjects(); });
 
@@ -104,27 +130,33 @@
   function renderProjects() {
     const list = PROJECTS.filter((p) => projFilter === "all" || p.cat === projFilter);
     $("#projGrid").innerHTML = list.map((p) => {
-      const d = L(p), pr = priceFor(p), q = qty[p.id] || 1;
-      const tag = `<span class="tag tag-${p.cat}">${t("f." + p.cat)}</span>`;
-      const media = p.video
-        ? `<button class="p-media" data-play="${p.video}" data-title="${d.t}"><img src="${p.img}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></button>`
-        : `<div class="p-media"><img src="${p.img}" alt="" loading="lazy"></div>`;
+      const d = L(p), pr = priceFor(p), q = qty[p.id] || 1, id = esc(p.id), cat = esc(p.cat);
+      const unit = esc(d.u || t("unit.share"));
+      const tag = `<span class="tag tag-${cat}">${esc(t("f." + p.cat))}</span>`;
+      const img = `<img src="${SU(p.img) || PLACEHOLDER}" alt="${esc(d.t)}" loading="lazy">`;
+      const media = p.video && safeUrl(p.video)
+        ? `<button class="p-media" data-play="${SU(p.video)}" data-title="${esc(d.t)}" aria-label="${esc(t("aria.play"))}: ${esc(d.t)}">${img}<span class="play" aria-hidden="true"></span></button>`
+        : `<div class="p-media">${img}</div>`;
       const buy = pr
-        ? `<div class="price"><b>${money(pr.v, pr.cur)}</b> <small>${t("perShare")} ${d.u}${!pr.local && country !== "USD" ? " · " + t("orEq") : ""}</small></div>
-           <div class="qty" data-id="${p.id}">
-             <button data-d="-1" aria-label="-">−</button><output>${fmt(q)}</output><button data-d="1" aria-label="+">+</button>
+        ? `<div class="price"><b>${money(pr.v, pr.cur)}</b> <small>${t("perShare")} ${unit}${!pr.local && country !== "USD" ? " · " + t("orEq") : ""}</small></div>
+           <div class="qty" data-id="${id}">
+             <button data-d="-1" aria-label="${esc(t("aria.less"))}">−</button><output>${fmt(q)}</output><button data-d="1" aria-label="${esc(t("aria.more"))}">+</button>
              <span class="sum">${t("total")}: <b>${money(pr.v * q, pr.cur)}</b></span>
            </div>`
-        : `<label class="open-amt"><span>${t("anyAmount")}</span><input type="number" min="1" inputmode="decimal" placeholder="$" data-amt="${p.id}" value="${qty["amt_" + p.id] || ""}"></label>`;
-      return `<article class="p-card ${p.cat === "urgent" ? "is-urgent" : ""}" id="p-${p.id}">
+        : `<label class="open-amt"><span>${t("anyAmount")}</span><input type="number" min="1" inputmode="decimal" placeholder="$" data-amt="${id}" value="${esc(qty["amt_" + p.id] || "")}" aria-label="${esc(t("anyAmount"))}"></label>`;
+      return `<article class="p-card ${p.cat === "urgent" ? "is-urgent" : ""}" id="p-${id}">
         ${media}
-        <div class="p-body">${tag}<h3>${d.t}</h3><p>${d.d}</p>${buy}
-          <div class="p-ctas"><a class="btn btn-red" href="#" data-wa-project="${p.id}">${t("contribute")}</a>
-          <button class="icon-btn" data-share="p-${p.id}" aria-label="${t("share")}">${shareIcon}</button></div>
+        <div class="p-body">${tag}<h3>${esc(d.t)}</h3><p>${esc(d.d)}</p>${buy}
+          <div class="p-ctas"><a class="btn btn-red" href="#" data-wa-project="${id}">${t("contribute")}</a>
+          <button class="icon-btn" data-share="p-${id}" aria-label="${esc(t("share"))}">${shareIcon}</button></div>
         </div></article>`;
     }).join("");
     $("#projGrid").scrollLeft = 0; updateProg();
   }
+  document.addEventListener("error", (e) => {
+    const im = e.target;
+    if (im && im.tagName === "IMG" && !im.dataset.fb && im.closest(".p-media")) { im.dataset.fb = 1; im.src = PLACEHOLDER; }
+  }, true);
   const shareIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1Z"/></svg>`;
 
   $("#projFilters").addEventListener("click", (e) => {
@@ -137,7 +169,7 @@
     const b = e.target.closest(".qty button"); if (!b) return;
     const id = b.parentElement.dataset.id;
     qty[id] = Math.max(1, Math.min(999, (qty[id] || 1) + +b.dataset.d));
-    const p = PROJECTS.find((x) => x.id === id), pr = priceFor(p);
+    const p = PROJECTS.find((x) => x.id === id), pr = priceFor(p); if (!pr) return;
     b.parentElement.querySelector("output").textContent = fmt(qty[id]);
     b.parentElement.querySelector(".sum b").textContent = money(pr.v * qty[id], pr.cur);
   });
@@ -150,7 +182,7 @@
     const d = L(p), pr = priceFor(p);
     if (pr) {
       const q = qty[id] || 1;
-      return t("wa.project", { p: d.t, q: fmt(q), u: d.u, price: money(pr.v, pr.cur), total: money(pr.v * q, pr.cur) });
+      return t("wa.project", { p: d.t, q: fmt(q), u: d.u || t("unit.share"), price: money(pr.v, pr.cur), total: money(pr.v * q, pr.cur) });
     }
     const amt = +qty["amt_" + id];
     return amt > 0 ? t("wa.open", { p: d.t, total: money(amt) }) : t("wa.openNo", { p: d.t });
@@ -162,24 +194,28 @@
 
   /* ---------- wells ---------- */
   function renderWells() {
-    $("#wellLine").innerHTML = WELLS.map((w) => `<li class="w-${w.status}">
+    $("#wellLine").innerHTML = WELLS.map((w) => {
+      const name = esc((w[lang] && String(w[lang]).trim()) || w.ar || "");
+      const st = esc(String(w.status || "").replace(/[^\w-]/g, ""));
+      return `<li class="w-${st}">
       <span class="w-dot" aria-hidden="true"></span>
-      <div><b>${lang === "ar" ? w.ar : w[lang]}</b></div>
-      <span class="w-st">${t("st." + w.status)}</span>
-      ${w.video ? `<button class="w-play" data-play="${w.video}" data-title="${lang === "ar" ? w.ar : w[lang]}" aria-label="play">▶</button>` : ""}
-    </li>`).join("");
+      <div><b>${name}</b></div>
+      <span class="w-st">${esc(t("st." + st))}</span>
+      ${w.video && safeUrl(w.video) ? `<button class="w-play" data-play="${SU(w.video)}" data-title="${name}" aria-label="${esc(t("aria.play"))}: ${name}">▶</button>` : ""}
+    </li>`; }).join("");
+    wellCache = null;
   }
 
   /* ---------- works ---------- */
   let workTag = "all";
   function renderWorks() {
     const tags = ["all", ...new Set(WORKS.map((w) => w.tag))];
-    $("#workFilters").innerHTML = tags.map((g) => `<button class="${g === workTag ? "on" : ""}" data-t="${g}">${t("t." + g)}</button>`).join("");
+    $("#workFilters").innerHTML = tags.map((g) => `<button class="${g === workTag ? "on" : ""}" data-t="${esc(g)}">${esc(t("t." + g))}</button>`).join("");
     $("#workGrid").innerHTML = WORKS.filter((w) => workTag === "all" || w.tag === workTag).map((w, i) => {
-      const title = w[lang] || w.ar;
-      return `<button class="w-card" style="--i:${i}" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${w.v}">
-        <img src="${vPoster(w)}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span>
-        <span class="w-cap">${title}</span></button>`;
+      const title = w[lang] || w.ar || "";
+      return `<button class="w-card" style="--i:${i}" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${esc(w.v)}" aria-label="${esc(t("aria.play"))}: ${esc(title)}">
+        <img src="${vPoster(w)}" alt="${esc(title)}" loading="lazy"><span class="play" aria-hidden="true"></span>
+        <span class="w-cap">${esc(title)}</span></button>`;
     }).join("");
   }
   $("#workFilters").addEventListener("click", (e) => {
@@ -192,7 +228,8 @@
   let currentVideoId = "";
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-play]"); if (!b) return;
-    mv.src = b.dataset.play; $("#modalTitle").textContent = b.dataset.title || "";
+    const src = safeUrl(b.dataset.play); if (!src) return;
+    mv.src = src; $("#modalTitle").textContent = b.dataset.title || "";
     currentVideoId = b.dataset.id || "";
     vm.showModal(); mv.play().catch(() => {});
   });
@@ -241,10 +278,10 @@
     $("#zNisab").textContent = money(nisab);
     zakatDue = wealth >= nisab && nisab > 0 ? wealth * 0.025 : 0;
     $("#zDue").textContent = "$" + zakatDue.toLocaleString("en-US", { maximumFractionDigits: 2 });
-    const zp = PROJECTS.find((p) => p.id === "zakat");
+    const zp = PROJECTS.find((p) => p.id === "zakat"), share = +(zp && zp.price) || 50;
     if (wealth === 0) $("#zMsg").textContent = "";
     else if (zakatDue === 0) $("#zMsg").textContent = t("z.below");
-    else $("#zMsg").textContent = t("z.shares", { n: fmt(Math.max(1, zakatDue / zp.price)) });
+    else $("#zMsg").textContent = t("z.shares", { n: fmt(Math.max(1, zakatDue / share)) });
     $("#zResult").classList.toggle("has-due", zakatDue > 0);
   }
   zf.addEventListener("input", calcZakat);
@@ -258,8 +295,8 @@
   const logoImg = new Image(); logoImg.src = "assets/img/logo.png";
   function renderGiftProjects() {
     const cur = gf.project.value;
-    gf.project.innerHTML = PROJECTS.map((p) => `<option value="${p.id}">${L(p).t}</option>`).join("");
-    if (cur) gf.project.value = cur;
+    gf.project.innerHTML = PROJECTS.map((p) => `<option value="${esc(p.id)}">${esc(L(p).t)}</option>`).join("");
+    if (cur && PROJECTS.some((p) => p.id === cur)) gf.project.value = cur;
   }
   function wrap(text, x, y, maxW, lh) {
     const words = text.split(" "); let line = "", lines = [];
@@ -280,7 +317,7 @@
     // logo
     if (logoImg.complete) {
       cx.fillStyle = "#fff"; cx.beginPath(); cx.arc(W / 2, 230, 150, 0, Math.PI * 2); cx.fill();
-      const s = 230 / logoImg.height; cx.drawImage(logoImg, W / 2 - logoImg.width * s / 2, 115, logoImg.width * s, 230);
+      if (!logoImg.naturalHeight) return; const s = 230 / logoImg.height; cx.drawImage(logoImg, W / 2 - logoImg.width * s / 2, 115, logoImg.width * s, 230);
     }
     cx.textAlign = "center";
     cx.fillStyle = mem ? "#C9D8CB" : "#4A5A50"; cx.font = "600 46px 'IBM Plex Sans Arabic'";
@@ -288,7 +325,7 @@
     cx.fillStyle = mem ? "#E6CD92" : "#0E2A1E"; cx.font = "700 104px Alexandria, 'IBM Plex Sans Arabic'";
     wrap(gf.to.value || "…", W / 2, 640, W - 160, 120);
     cx.fillStyle = "#E6CD92"; cx.font = "600 44px 'IBM Plex Sans Arabic'";
-    const proj = L(PROJECTS.find((p) => p.id === gf.project.value) || PROJECTS[0]).t;
+    const proj = L(PROJECTS.find((p) => p.id === gf.project.value) || PROJECTS[0]).t || "";
     cx.fillText(t("g.cardIn") + ": " + proj, W / 2, 990);
     if (gf.from.value) { cx.font = "400 40px 'IBM Plex Sans Arabic'"; cx.fillStyle = "#C9D8CB"; cx.fillText(t("g.cardFrom") + ": " + gf.from.value, W / 2, 1070); }
     cx.font = "400 36px Amiri"; cx.fillStyle = "#E8E2CF";
@@ -300,7 +337,7 @@
   gf.addEventListener("input", drawGift);
   $("#gMake").addEventListener("click", () => { drawGift(); cv.scrollIntoView({ behavior: "smooth", block: "center" }); });
   $("#gSend").addEventListener("click", (e) => {
-    const proj = L(PROJECTS.find((p) => p.id === gf.project.value)).t;
+    const proj = L(PROJECTS.find((p) => p.id === gf.project.value) || PROJECTS[0]).t || "";
     const msg = t("wa.gift", { kind: gf.kind.value === "memorial" ? t("wa.giftM") : t("wa.giftG"), to: gf.to.value || "—", p: proj, from: gf.from.value || "—" });
     Object.assign(e.currentTarget, { href: wa(msg), target: "_blank", rel: "noopener" });
   });
@@ -314,7 +351,7 @@
 
   /* ---------- posters, contact ---------- */
   function renderPosters() {
-    const one = POSTERS.map((p) => `<img src="${/[\/.]/.test(p) ? esc(p) : `assets/img/${p}.jpg`}" alt="" loading="lazy">`).join("");
+    const one = POSTERS.map((p) => `<img src="${/[\/.]/.test(p) ? SU(p) : `assets/img/${esc(p)}.jpg`}" alt="${esc(t("posters.alt"))}" loading="lazy">`).join("");
     $("#posterStrip").innerHTML = one + one;
   }
   function renderTicker() {
@@ -326,20 +363,22 @@
     $("#contactList").innerHTML = `
       <li><span>${t("contact.wa")}</span><a href="${wa(t("wa.general"))}" target="_blank" rel="noopener" dir="ltr">+970 597 127 081</a></li>
       <li><span>${t("contact.wa")}</span><a href="${wa(t("wa.general"), CONFIG.whatsapp2)}" target="_blank" rel="noopener" dir="ltr">+970 566 135 123</a></li>
-      <li><span>${t("contact.mail")}</span><a href="mailto:${CONFIG.email}" dir="ltr">${CONFIG.email}</a></li>
-      <li><span>Facebook</span><a href="${CONFIG.facebook}" target="_blank" rel="noopener">${t("org")}</a></li>
-      <li><span>Instagram</span><a href="${CONFIG.instagram}" target="_blank" rel="noopener" dir="ltr">@jthorata</a></li>
-      ${CONFIG.x ? `<li><span>X</span><a href="${CONFIG.x}" target="_blank" rel="noopener" dir="ltr">@${CONFIG.x.replace(/\/$/, "").split("/").pop()}</a></li>` : ""}
+      <li><span>${t("contact.mail")}</span><a href="mailto:${esc(CONFIG.email)}" dir="ltr">${esc(CONFIG.email)}</a></li>
+      ${safeUrl(CONFIG.facebook) ? `<li><span>Facebook</span><a href="${SU(CONFIG.facebook)}" target="_blank" rel="noopener">${t("org")}</a></li>` : ""}
+      ${safeUrl(CONFIG.instagram) ? `<li><span>Instagram</span><a href="${SU(CONFIG.instagram)}" target="_blank" rel="noopener" dir="ltr">@${esc(String(CONFIG.instagram).replace(/\/$/, "").split("/").pop())}</a></li>` : ""}
+      ${safeUrl(CONFIG.x) ? `<li><span>X</span><a href="${SU(CONFIG.x)}" target="_blank" rel="noopener" dir="ltr">@${esc(CONFIG.x.replace(/\/$/, "").split("/").pop())}</a></li>` : ""}
       <li><span>📍</span><span>${t("contact.loc")}</span></li>`;
     $("#waFloat").href = wa(t("wa.general"));
     $("#waBig").href = wa(t("wa.general"));
     const u = $("#usdt");
-    if (CONFIG.showUSDT) { u.hidden = false; u.innerHTML = `${t("usdt")}: <code dir="ltr">${CONFIG.usdt}</code>`; }
+    if (CONFIG.showUSDT) { u.hidden = false; u.innerHTML = `${esc(t("usdt"))}: <code dir="ltr">${esc(CONFIG.usdt)}</code>`; }
   }
 
   function renderAll() {
-    renderTicker(); renderCountries(); renderProjects(); renderWells(); renderWorks();
-    renderGiftProjects(); renderPosters(); renderContact(); calcZakat(); drawGift(); renderGallery3d();
+    [["ticker", renderTicker], ["countries", renderCountries], ["projects", renderProjects], ["wells", renderWells],
+     ["works", renderWorks], ["gift-projects", renderGiftProjects], ["posters", renderPosters], ["contact", renderContact],
+     ["zakat", calcZakat], ["gift", drawGift], ["gallery", renderGallery3d]].forEach(([n, f]) => safe(n, f));
+    kick();
   }
 
   /* ---------- header / menu ---------- */
@@ -388,6 +427,7 @@
   }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
   $$(".reveal").forEach((el) => rio.observe(el));
 
+  const reduce0 = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* ---------- splash ---------- */
   const root = document.documentElement;
   function endSplash() {
@@ -398,7 +438,13 @@
   }
   if (root.classList.contains("no-intro") || matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("intro-done"); $("#splash")?.remove(); }
   else { setTimeout(endSplash, 2900); $("#splashSkip").addEventListener("click", endSplash); $("#splash").addEventListener("click", endSplash); }
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) $(".hero-video")?.pause();
+  (() => {
+    const hv = $(".hero-video"); if (!hv) return;
+    const save = navigator.connection && navigator.connection.saveData;
+    if (reduce0 || save || innerWidth < 768) { hv.removeAttribute("autoplay"); hv.pause(); return; }
+    hv.querySelectorAll("source[data-src]").forEach((s) => (s.src = s.dataset.src));
+    hv.load(); hv.play().catch(() => {});
+  })();
   $("#yr").textContent = new Date().getFullYear();
 
   /* ================= CINEMATIC LAYER ================= */
@@ -412,6 +458,13 @@
       s.t = Math.min(1, Math.max(0, -r.top / span));
     });
   }
+  let running = false, wellCache = null;
+  function cacheWells() {
+    const wl = $("#wellLine"); if (!wl) return null;
+    const items = $$("li", wl), H = wl.offsetHeight || 1;
+    return { wl, items: items.map((li) => ({ li, at: (li.offsetTop + li.offsetHeight / 2) / H })) };
+  }
+  function kick() { if (!running && !document.hidden) { running = true; requestAnimationFrame(frame); } }
   function frame() {
     measure();
     let moving = false;
@@ -423,15 +476,20 @@
       if (s.el.id === "gallery") updateGallery(s.p);
     });
     document.body.classList.toggle("cine-on", !!scrubs[0] && scrubs[0].p > 0.22);
-    const wl = $("#wellLine");
-    if (wl) {
-      const r = wl.getBoundingClientRect();
-      const wp = Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / r.height));
-      wl.parentElement.style.setProperty("--wp", wp.toFixed(4));
-      $$("li", wl).forEach((li) => li.classList.toggle("lit", (li.offsetTop + li.offsetHeight / 2) / wl.offsetHeight <= wp + 0.01));
+    if (!wellCache) wellCache = cacheWells();
+    if (wellCache) {
+      const { wl, items } = wellCache, r = wl.getBoundingClientRect();
+      if (r.bottom > -200 && r.top < innerHeight + 200) {
+        const wp = Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / (r.height || 1)));
+        wl.parentElement.style.setProperty("--wp", wp.toFixed(4));
+        items.forEach((x) => x.li.classList.toggle("lit", x.at <= wp + 0.01));
+      }
     }
-    requestAnimationFrame(frame);
+    if (moving && !document.hidden) requestAnimationFrame(frame); else running = false;
   }
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", () => { wellCache = null; kick(); }, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
 
   /* 3D floating gallery */
   const G3 = [
@@ -440,11 +498,11 @@
   ];
   let g3Cards = [];
   function renderGallery3d() {
-    const st = $("#g3Stage"); if (!st) return;
+    const st = $("#g3Stage"); if (!st || !WORKS.length) return;
     st.innerHTML = G3.map((pos, i) => {
-      const w = WORKS[i % WORKS.length], title = w[lang] || w.ar;
-      return `<button class="g3-card" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${w.v}">
-        <img src="${vPoster(w)}" alt="" loading="lazy"><span class="play" aria-hidden="true"></span><span class="g3-cap">${esc(title)}</span></button>`;
+      const w = WORKS[i % WORKS.length], title = w[lang] || w.ar || "";
+      return `<button class="g3-card" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${esc(w.v)}" aria-label="${esc(t("aria.play"))}: ${esc(title)}">
+        <img src="${vPoster(w)}" alt="${esc(title)}" loading="lazy"><span class="play" aria-hidden="true"></span><span class="g3-cap">${esc(title)}</span></button>`;
     }).join("");
     g3Cards = $$(".g3-card", st);
     updateGallery(scrubs.find((s) => s.el.id === "gallery")?.p || 0);
@@ -507,11 +565,13 @@
   if (matchMedia("(pointer:fine)").matches && !reduce) {
     const cg = $("#cursorGlow");
     let mx = innerWidth / 2, my = innerHeight / 2, cx2 = mx, cy2 = my;
-    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; cg.classList.add("on"); });
-    (function loop() { cx2 += (mx - cx2) * 0.12; cy2 += (my - cy2) * 0.12; cg.style.transform = `translate(${cx2}px,${cy2}px)`; requestAnimationFrame(loop); })();
+    let gl = false;
+    const loop = () => { cx2 += (mx - cx2) * 0.12; cy2 += (my - cy2) * 0.12; cg.style.transform = `translate(${cx2}px,${cy2}px)`;
+      if (Math.abs(mx - cx2) + Math.abs(my - cy2) > 0.5) requestAnimationFrame(loop); else gl = false; };
+    addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; cg.classList.add("on"); if (!gl) { gl = true; requestAnimationFrame(loop); } }, { passive: true });
   }
   streams();
-  requestAnimationFrame(frame);
+  kick();
 
   window.JOTHOR_RERENDER = () => { try { zf.gp.value = CONFIG.goldPricePerGram; zf.sp.value = CONFIG.silverPricePerGram; } catch (e) {} applyLang(); };
   applyLang();
