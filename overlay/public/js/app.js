@@ -422,6 +422,29 @@
   });
   addEventListener("pointerup", () => { if (drag) { sl.classList.remove("dragging"); drag = null; } });
 
+  /* ---------- autoplay: card by card, pauses when the visitor interacts ---------- */
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let paused = false, visible = false, timer = null;
+    const step = () => {
+      if (paused || !visible || document.hidden || drag) return;
+      const card = sl.querySelector(".p-card"); if (!card) return;
+      const max = sl.scrollWidth - sl.clientWidth; if (max <= 5) return;
+      const rtl = getComputedStyle(sl).direction === "rtl";
+      if (Math.abs(sl.scrollLeft) >= max - 5) sl.scrollTo({ left: 0, behavior: "smooth" });
+      else sl.scrollBy({ left: (card.offsetWidth + 22) * (rtl ? -1 : 1), behavior: "smooth" });
+    };
+    const start = () => { clearInterval(timer); timer = setInterval(step, 4500); };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(sl);
+    sl.addEventListener("pointerenter", () => (paused = true));
+    sl.addEventListener("pointerleave", () => { paused = false; start(); });
+    sl.addEventListener("focusin", () => (paused = true));
+    sl.addEventListener("focusout", () => { paused = false; start(); });
+    sl.addEventListener("touchstart", () => { paused = true; clearTimeout(sl._t); sl._t = setTimeout(() => { paused = false; start(); }, 8000); }, { passive: true });
+    $$(".arrows .arrow").forEach((b) => b.addEventListener("click", start));
+    start();
+  })();
+
   /* ---------- reveal on scroll ---------- */
   const rio = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); }

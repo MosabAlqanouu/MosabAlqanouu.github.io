@@ -616,3 +616,9 @@ select,input{background:#0A1F15;color:var(--txt);border-color:rgba(201,163,91,.2
   body{padding-bottom:92px}
   .to-top{bottom:92px}
 }
+
+/* ===== projects carousel: exactly 3 / 2 / 1 cards visible ===== */
+#projGrid .p-card{flex:0 0 calc((100% - 44px) / 3)}
+@media (max-width:1024px){#projGrid .p-card{flex-basis:calc((100% - 22px) / 2)}}
+@media (max-width:680px){#projGrid .p-card{flex-basis:100%}}
+#projGrid{width:min(calc(100% - 48px), calc(var(--wrap) - 48px));margin-inline:auto;padding-inline:0;scroll-padding-inline:0}
