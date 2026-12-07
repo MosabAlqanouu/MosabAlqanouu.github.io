@@ -26,6 +26,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->profile()
             ->brandName('لوحة جذور العطاء')
             ->favicon(asset('assets/img/favicon.png'))
             ->colors(['primary' => Color::Amber, 'gray' => Color::Stone])
