@@ -38,6 +38,14 @@ class SiteSettings extends Page implements HasForms
             ->regex('/^\d{8,15}$/')->validationMessages(['regex' => 'أرقام فقط مع رمز الدولة، مثل 970597127081']);
 
         return $form->statePath('data')->schema([
+            Forms\Components\Section::make('فيديوهات الصفحة الرئيسية')
+                ->description('اتركها فاضية عشان يضل الفيديو الحالي. فيديو الواجهة لازم يكون قصير وخفيف (5–10 ثواني، أقل من 5MB) لأنه بيشتغل لحاله بالخلفية.')
+                ->columns(2)->schema([
+                    \App\Filament\Support\Fields::video('heroVideo', 'فيديو الواجهة (الهيرو)')->maxSize(20480),
+                    \App\Filament\Support\Fields::image('heroPoster', 'صورة الواجهة (بتظهر على الجوال وقبل تحميل الفيديو)'),
+                    \App\Filament\Support\Fields::video('campaignVideo', 'فيديو الحملة المثبّت (شكل الجوال)'),
+                    \App\Filament\Support\Fields::image('campaignPoster', 'غلاف فيديو الحملة'),
+                ]),
             Forms\Components\Section::make('التواصل')->columns(2)->schema([
                 $phone('whatsapp', 'رقم الواتساب الأساسي (التبرعات بتروح عليه)')->required(),
                 $phone('whatsapp2', 'رقم واتساب ثاني'),

@@ -73,6 +73,10 @@ class SiteController extends Controller
             'goldPricePerGram' => (float) $s['goldPricePerGram'],
             'silverPricePerGram' => (float) $s['silverPricePerGram'],
             'ticker' => $s['ticker'],
+            'heroVideo' => Media::url($s['heroVideo']),
+            'heroPoster' => Media::url($s['heroPoster']),
+            'campaignVideo' => Media::url($s['campaignVideo']),
+            'campaignPoster' => Media::url($s['campaignPoster']),
         ];
 
         $json = json_encode(compact('projects', 'wells', 'works', 'posters', 'settings'),

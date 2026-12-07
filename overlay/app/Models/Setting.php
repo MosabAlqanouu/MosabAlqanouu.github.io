@@ -19,6 +19,10 @@ class Setting extends Model
         'x' => '',
         'goldPricePerGram' => 130,
         'silverPricePerGram' => 1.6,
+        'heroVideo' => null,
+        'heroPoster' => null,
+        'campaignVideo' => null,
+        'campaignPoster' => null,
         'ticker' => ['ar' => [], 'en' => [], 'tr' => []],
     ];
 

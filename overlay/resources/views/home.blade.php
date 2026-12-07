@@ -126,7 +126,7 @@
 <section class="campaign" id="campaign">
   <div class="wrap campaign-grid">
     <div class="phone reveal" style="--d:.1s">
-      <video src="assets/video/tents-v.mp4" poster="assets/poster/tents-v.jpg" controls playsinline preload="none"></video>
+      <video id="campaignVideo" src="assets/video/tents-v.mp4" poster="assets/poster/tents-v.jpg" controls playsinline preload="none"></video>
     </div>
     <div class="campaign-text reveal">
       <span class="badge-urgent"><span class="pulse" aria-hidden="true"></span><span data-i18n="f.urgent">حملات عاجلة</span></span>
