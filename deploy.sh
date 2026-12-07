@@ -38,6 +38,9 @@ fi
 
 say "3/7 نسخ ملفات الموقع"
 cp -a "$SRC/overlay/." "$APP/"
+# رقم نسخة للملفات عشان المتصفح ياخذ التصميم الجديد فوراً بعد كل نشر
+VER=$(git -C "$SRC" rev-parse --short HEAD)
+sed -i "s/__V__/$VER/g" "$APP/resources/views/home.blade.php"
 
 say "4/7 الإعدادات"
 set_env(){ if grep -q "^$1=" .env; then sed -i "s|^$1=.*|$1=$2|" .env; else echo "$1=$2" >> .env; fi; }

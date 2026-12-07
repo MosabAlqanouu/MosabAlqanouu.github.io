@@ -31,8 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script src="js/intro.js"></script>
+<link rel="stylesheet" href="/css/style.css?v=__V__">
+<script src="/js/intro.js?v=__V__"></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -371,11 +371,11 @@
   <div class="share-row" id="shareRow"></div>
 </dialog>
 
-<script src="/js/projects.js"></script>
-<script src="/js/i18n.js"></script>
+<script src="/js/projects.js?v=__V__"></script>
+<script src="/js/i18n.js?v=__V__"></script>
 <script src="/data.js"></script>
-<script src="/js/live-data.js"></script>
-<script src="/js/app.js"></script>
+<script src="/js/live-data.js?v=__V__"></script>
+<script src="/js/app.js?v=__V__"></script>
 </body>
 </html>
 @endverbatim
