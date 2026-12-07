@@ -1,5 +1,7 @@
 const I18N = {
   ar: {
+    "t.food": "إطعام وطرود", "t.eid": "أضاحي ومواسم", "t.other": "متفرقات", 
+    "works.all": "عرض الكل", "works.more": "عرض المزيد", "works.left": "بقي {n}", 
     "meta.title": "فريق جذور العطاء الخيري | تبرّع لأهل غزة", "meta.desc": "فريق خيري في غزة يتبع لجمعية مرخّصة: آبار مياه، شوادر وخيام، وجبات، زكاة وحليب أطفال. تبرّعك يصل باليد وبتوثيق بالفيديو.",
     "unit.share": "سهم", "aria.play": "تشغيل الفيديو", "aria.less": "إنقاص الكمية", "aria.more": "زيادة الكمية", "aria.menu": "القائمة", "aria.top": "العودة للأعلى", "aria.wa": "تواصل عبر واتساب", "aria.close": "إغلاق", "aria.prev": "السابق", "aria.next": "التالي", "posters.alt": "بوستر حملة من حملات جذور العطاء",
     "nama.badge": "يتبع لجمعية خيرية مرخّصة",
@@ -89,6 +91,8 @@ const I18N = {
     "wa.general": "السلام عليكم، أريد التبرع لأهل غزة عبر فريق جذور العطاء."
   },
   en: {
+    "t.food": "Food and parcels", "t.eid": "Udhiya and seasons", "t.other": "Other", 
+    "works.all": "See all", "works.more": "Show more", "works.left": "{n} more", 
     "meta.title": "Jothor Alataa Charity Team | Donate to Gaza", "meta.desc": "A Gaza charity team under a licensed association: water wells, tents and tarps, meals, zakat and baby milk. Your donation is delivered by hand and documented on video.",
     "unit.share": "share", "aria.play": "Play video", "aria.less": "Decrease quantity", "aria.more": "Increase quantity", "aria.menu": "Menu", "aria.top": "Back to top", "aria.wa": "Contact on WhatsApp", "aria.close": "Close", "aria.prev": "Previous", "aria.next": "Next", "posters.alt": "Jothor Alataa campaign poster",
     "nama.badge": "Affiliated with a licensed charity",
@@ -178,6 +182,8 @@ const I18N = {
     "wa.general": "Assalamu alaikum, I'd like to donate to Gaza through Jothor Alataa."
   },
   tr: {
+    "t.food": "Gıda ve koliler", "t.eid": "Kurban ve mevsimler", "t.other": "Diğer", 
+    "works.all": "Tümünü gör", "works.more": "Daha fazla", "works.left": "{n} kaldı", 
     "meta.title": "Jothor Alataa Yardım Ekibi | Gazze'ye Bağış", "meta.desc": "Lisanslı bir derneğe bağlı Gazze yardım ekibi: su kuyuları, çadır ve branda, yemek, zekât ve bebek maması. Bağışınız elden ulaştırılır ve videoyla belgelenir.",
     "unit.share": "hisse", "aria.play": "Videoyu oynat", "aria.less": "Miktarı azalt", "aria.more": "Miktarı artır", "aria.menu": "Menü", "aria.top": "Başa dön", "aria.wa": "WhatsApp ile iletişim", "aria.close": "Kapat", "aria.prev": "Önceki", "aria.next": "Sonraki", "posters.alt": "Jothor Alataa kampanya afişi",
     "nama.badge": "Lisanslı bir hayır derneğine bağlı",

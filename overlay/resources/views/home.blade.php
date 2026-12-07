@@ -213,6 +213,7 @@
     </div>
     <div class="filters reveal" id="workFilters"></div>
     <div class="work-grid" id="workGrid"></div>
+    <div class="w-more" id="workMore"></div>
   </div>
 </section>
 

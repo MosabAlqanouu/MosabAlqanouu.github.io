@@ -206,21 +206,59 @@
     wellCache = null;
   }
 
-  /* ---------- works ---------- */
-  let workTag = "all";
-  function renderWorks() {
-    const tags = ["all", ...new Set(WORKS.map((w) => w.tag))];
-    $("#workFilters").innerHTML = tags.map((g) => `<button class="${g === workTag ? "on" : ""}" data-t="${esc(g)}">${esc(t("t." + g))}</button>`).join("");
-    $("#workGrid").innerHTML = WORKS.filter((w) => workTag === "all" || w.tag === workTag).map((w, i) => {
-      const title = w[lang] || w.ar || "";
-      return `<button class="w-card" style="--i:${i}" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${esc(w.v)}" aria-label="${esc(t("aria.play"))}: ${esc(title)}">
+  /* ---------- works: grouped rows for "all", paged grid per category ---------- */
+  let workTag = "all", workShown = 12;
+  const PAGE = 12, ROW_MAX = 10;
+  const workCard = (w, i, anim = true) => {
+    const title = w[lang] || w.ar || "";
+    return `<button class="w-card" style="${anim ? `--i:${i}` : "animation:none"}" data-play="${vSrc(w)}" data-title="${esc(title)}" data-id="${esc(w.v)}" aria-label="${esc(t("aria.play"))}: ${esc(title)}">
         <img src="${vPoster(w)}" alt="${esc(title)}" loading="lazy"><span class="play" aria-hidden="true"></span>
         <span class="w-cap">${esc(title)}</span></button>`;
-    }).join("");
+  };
+  function renderWorks(prevShown = 0) {
+    const count = {};
+    WORKS.forEach((w) => { const g = w.tag || "other"; count[g] = (count[g] || 0) + 1; });
+    const tags = Object.keys(count).sort((a, b) => count[b] - count[a]);
+    const label = (g) => { const l = t("t." + g); return l === "t." + g ? g : l; };
+    $("#workFilters").innerHTML = ["all", ...tags].map((g) =>
+      `<button class="${g === workTag ? "on" : ""}" data-t="${esc(g)}">${esc(label(g))}<small>${fmt(g === "all" ? WORKS.length : count[g])}</small></button>`).join("");
+
+    const grid = $("#workGrid");
+    if (workTag === "all" && tags.length > 1) {
+      grid.className = "w-rows";
+      grid.innerHTML = tags.map((g) => {
+        const list = WORKS.filter((w) => (w.tag || "other") === g);
+        return `<section class="w-row">
+          <div class="w-row-head"><h3>${esc(label(g))} <small>${fmt(list.length)}</small></h3>
+            ${list.length > 3 ? `<button class="w-seeall" data-t="${esc(g)}">${esc(t("works.all"))}</button>` : ""}</div>
+          <div class="w-strip">${list.slice(0, ROW_MAX).map((w, i) => workCard(w, i)).join("")}
+            ${list.length > ROW_MAX ? `<button class="w-card w-tail" data-t="${esc(g)}"><b>+${fmt(list.length - ROW_MAX)}</b><span>${esc(t("works.all"))}</span></button>` : ""}</div>
+        </section>`;
+      }).join("");
+      return;
+    }
+    const list = WORKS.filter((w) => workTag === "all" || (w.tag || "other") === workTag);
+    grid.className = "work-grid";
+    grid.innerHTML = list.slice(0, workShown).map((w, i) => workCard(w, i - prevShown, i >= prevShown)).join("");
+    const left = list.length - workShown;
+    $("#workMore").innerHTML = left > 0
+      ? `<button class="btn btn-line w-loadmore">${esc(t("works.more"))} <small>${esc(t("works.left", { n: fmt(left) }))}</small></button>` : "";
   }
+  const setWorkTag = (g) => {
+    workTag = g; workShown = PAGE; $("#workMore").innerHTML = ""; renderWorks();
+    const top = $("#works").getBoundingClientRect().top;
+    if (top < 0) $("#works").scrollIntoView({ behavior: "smooth" });
+  };
   $("#workFilters").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    workTag = b.dataset.t; renderWorks();
+    const b = e.target.closest("button"); if (b) setWorkTag(b.dataset.t);
+  });
+  $("#workGrid").addEventListener("click", (e) => {
+    const b = e.target.closest(".w-seeall, .w-tail"); if (!b) return;
+    e.stopPropagation(); setWorkTag(b.dataset.t);
+  }, true);
+  $("#workMore").addEventListener("click", (e) => {
+    if (!e.target.closest(".w-loadmore")) return;
+    const prev = workShown; workShown += PAGE; renderWorks(prev);
   });
 
   /* ---------- video modal ---------- */

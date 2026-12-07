@@ -20,7 +20,7 @@ class WorkResource extends Resource
     protected static ?string $navigationLabel = 'أعمالنا';
     protected static ?int $navigationSort = 3;
 
-    public const TAGS = ['shelter' => 'إيواء وشتاء', 'water' => 'مياه', 'kids' => 'حفظة القرآن', 'medical' => 'طبي', 'cash' => 'مساعدات نقدية'];
+    public const TAGS = ['shelter' => 'إيواء وشتاء', 'water' => 'مياه', 'kids' => 'حفظة القرآن', 'medical' => 'طبي', 'cash' => 'مساعدات نقدية', 'food' => 'إطعام وطرود', 'eid' => 'أضاحي ومواسم', 'other' => 'متفرقات'];
 
     public static function form(Form $form): Form
     {
@@ -46,6 +46,7 @@ class WorkResource extends Resource
                 Tables\Columns\TextColumn::make('tag')->label('التصنيف')->badge()->formatStateUsing(fn ($state) => self::TAGS[$state] ?? $state),
                 Tables\Columns\ToggleColumn::make('active')->label('ظاهر'),
             ])
+            ->filters([Tables\Filters\SelectFilter::make('tag')->label('التصنيف')->options(self::TAGS)])
             ->actions([Tables\Actions\EditAction::make(), Tables\Actions\DeleteAction::make()]);
     }
 
