@@ -8,6 +8,11 @@ SRC="$HOME/jothor-src"
 REPO=https://github.com/MosabAlqanouu/MosabAlqanouu.github.io.git
 BRANCH=jothor-laravel
 
+# Hostinger مسكّر proc_open و symlink بالـ PHP، فبنفتحهم لأوامر الطرفية بس
+PHP="php -d disable_functions="
+COMPOSER="$PHP /usr/local/bin/composer"
+art(){ $PHP artisan "$@"; }
+
 say(){ printf '\n\033[1;33m== %s\033[0m\n' "$*"; }
 
 say "1/7 سحب الكود من GitHub"
@@ -18,15 +23,17 @@ else
 fi
 
 FIRST=0
+# تثبيت سابق ما كمل
+if [ -d "$APP" ] && [ ! -f "$APP/vendor/autoload.php" ]; then rm -rf "$APP"; fi
 if [ ! -f "$APP/artisan" ]; then
   FIRST=1
   say "2/7 تثبيت Laravel لأول مرة"
-  composer create-project laravel/laravel:^12.0 "$APP" --prefer-dist --no-interaction
+  $COMPOSER create-project laravel/laravel:^12.0 "$APP" --prefer-dist --no-interaction
 fi
 cd "$APP"
 if ! grep -q '"filament/filament"' composer.json; then
   say "2/7 تثبيت Filament"
-  composer require filament/filament:"^3.3" -W --no-interaction
+  $COMPOSER require filament/filament:"^3.3" -W --no-interaction
 fi
 
 say "3/7 نسخ ملفات الموقع"
@@ -42,21 +49,22 @@ set_env APP_LOCALE ar
 set_env APP_FALLBACK_LOCALE en
 set_env LOG_LEVEL warning
 grep -q '^ADMIN_EMAILS=' .env || echo "ADMIN_EMAILS=jthorata2025@gmail.com" >> .env
-grep -q '^APP_KEY=base64' .env || php artisan key:generate --force
+grep -q '^APP_KEY=base64' .env || art key:generate --force
 [ -f database/database.sqlite ] || touch database/database.sqlite
 
 say "5/7 قاعدة البيانات"
-php artisan migrate --force
-[ -e public/storage ] || php artisan storage:link
+art migrate --force
+mkdir -p storage/app/public/media
+[ -e public/storage ] || ln -s "$APP/storage/app/public" public/storage
 if [ "$FIRST" = 1 ] || [ "${IMPORT:-0}" = 1 ]; then
-  php artisan jothor:import-firebase ${FRESH:+--fresh}
+  art jothor:import-firebase ${FRESH:+--fresh}
 fi
 
 say "6/7 تجهيز الأداء"
-php artisan filament:assets
-php artisan optimize:clear >/dev/null
-php artisan optimize
-php artisan filament:optimize || true
+art filament:assets
+art optimize:clear >/dev/null
+art optimize
+art filament:optimize || true
 
 say "7/7 ربط الدومين"
 if [ ! -L "$BASE/public_html" ]; then
