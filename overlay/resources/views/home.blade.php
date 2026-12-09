@@ -79,35 +79,38 @@
 </header>
 
 <main id="main">
-<!-- ===== CINEMATIC HERO (scroll-pinned) ===== -->
-<section class="cine" id="top" data-scrub>
-  <div class="cine-sticky">
-    <div class="giant" aria-hidden="true">
-      <span class="g1" data-i18n="giant1">جذور</span>
-      <span class="g2" data-i18n="giant2">العطاء</span>
-    </div>
-    <canvas class="streams" id="streams" aria-hidden="true"></canvas>
-    <div class="frame">
-      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="/assets/poster/hero-m.webp">
-        <source data-src="assets/video/hero.webm" type="video/webm">
-        <source data-src="assets/video/hero.mp4" type="video/mp4">
-      </video>
-      <div class="frame-shade"></div>
-    </div>
-    <div class="cine-text">
-      <p class="hero-kicker"><span class="drop-mini" aria-hidden="true"></span><span data-i18n="contact.loc">شمال غزة، فلسطين</span></p>
+<!-- ===== HERO: the root ===== -->
+<section class="root-hero" id="top">
+  <div class="rh-media" aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline preload="none" poster="/assets/poster/hero-m.webp">
+      <source data-src="assets/video/hero.webm" type="video/webm">
+      <source data-src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="rh-shade" aria-hidden="true"></div>
+  <div class="rh-inner">
+    <svg class="rh-root" viewBox="0 0 120 520" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+      <path pathLength="1" class="rh-stem" d="M60 520 C60 430 52 380 60 300 S70 170 60 60"/>
+      <path pathLength="1" class="rh-branch" d="M60 300 C40 280 22 282 8 262"/>
+      <path pathLength="1" class="rh-branch b2" d="M61 190 C82 172 100 176 114 156"/>
+      <path pathLength="1" class="rh-leaf" d="M60 60 C44 40 46 14 60 0 C74 14 76 40 60 60 Z"/>
+    </svg>
+    <div class="rh-text">
+      <p class="hero-kicker reveal-h" style="--d:.1s"><span class="drop-mini" aria-hidden="true"></span><span data-i18n="contact.loc">شمال غزة، فلسطين</span></p>
       <h1 class="hero-title" data-i18n="hero.title" data-split>من تحت الركام، تنبت جذور العطاء</h1>
-      <p class="hero-sub" data-i18n="hero.sub">فريق خيري من شمال غزة. نوصل تبرعك بيدنا إلى الخيمة والطابور والبئر، ونرسل لك توثيقه باسمك.</p>
-      <div class="hero-ctas">
+      <p class="hero-sub reveal-h" style="--d:.55s" data-i18n="hero.sub">فريق خيري من شمال غزة. نوصل تبرعك بيدنا إلى الخيمة والطابور والبئر، ونرسل لك توثيقه باسمك.</p>
+      <div class="hero-ctas reveal-h" style="--d:.7s">
         <a class="btn btn-gold" href="#projects" data-i18n="donate">تبرّع الآن</a>
-        <a class="btn btn-glass" href="#gallery"><span class="play-mini" aria-hidden="true"></span><span data-i18n="hero.cta2">شاهد ما وصل</span></a>
+        <a class="btn btn-glass" href="#works"><span class="play-mini" aria-hidden="true"></span><span data-i18n="hero.cta2">شاهد ما وصل</span></a>
       </div>
-      <ul class="hero-trust">
+      <ul class="hero-trust reveal-h" style="--d:.85s">
         <li data-i18n="hero.t2">توثيق بالصوت والصورة لكل متبرع</li><li data-i18n="hero.t3">متوفرون على مدار اليوم</li>
       </ul>
     </div>
-    <a class="scroll-cue" href="#campaign"><span data-i18n="scroll">اكتشف</span><i aria-hidden="true"></i></a>
+    <a class="rh-urgent reveal-h" style="--d:1s" id="heroUrgent" href="#projects" hidden></a>
   </div>
+  <div class="rh-band" aria-hidden="true"><div class="rh-band-move"><span data-i18n="org">فريق جذور العطاء الخيري</span><span data-i18n="org">فريق جذور العطاء الخيري</span><span data-i18n="org">فريق جذور العطاء الخيري</span><span data-i18n="org">فريق جذور العطاء الخيري</span></div></div>
+  <a class="scroll-cue" href="#campaign"><span data-i18n="scroll">اكتشف</span><i aria-hidden="true"></i></a>
 </section>
 
 <!-- ===== NEWS TICKER ===== -->

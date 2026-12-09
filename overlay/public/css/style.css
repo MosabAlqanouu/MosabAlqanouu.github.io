@@ -678,3 +678,63 @@ select,input{background:#0A1F15;color:var(--txt);border-color:rgba(201,163,91,.2
 .st-text .w{opacity:.42;transition:opacity .25s linear}
 .st-text .w.on{opacity:1}
 html.smooth-scroll{scroll-behavior:auto}
+
+/* ===================== HERO: "the root" ===================== */
+.root-hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--night);color:#fff;isolation:isolate}
+.rh-media{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.rh-media .hero-video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.6s var(--ease);animation:none}
+.intro-done .rh-media .hero-video{transform:scale(1)}
+.rh-shade{position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(to top,var(--night) 0%,rgba(6,20,13,.55) 26%,transparent 55%),
+  linear-gradient(270deg,rgba(6,20,13,.94) 0%,rgba(6,20,13,.72) 38%,rgba(6,20,13,.18) 78%,rgba(6,20,13,.1) 100%)}
+html[dir=ltr] .rh-shade{background:linear-gradient(to top,var(--night) 0%,rgba(6,20,13,.55) 26%,transparent 55%),linear-gradient(90deg,rgba(6,20,13,.94) 0%,rgba(6,20,13,.72) 38%,rgba(6,20,13,.18) 78%,rgba(6,20,13,.1) 100%)}
+.rh-inner{position:relative;z-index:1;width:min(calc(100% - 48px),calc(var(--wrap) - 48px));margin:0 auto;padding:150px 0 clamp(150px,20vh,210px);display:flex;align-items:flex-end;gap:clamp(18px,3vw,40px)}
+.rh-text{max-width:720px}
+.root-hero .hero-title{font:800 clamp(2.6rem,1.2rem + 5vw,5.4rem)/1.13 var(--kufi);margin:0 0 22px;max-width:13ch;letter-spacing:-.01em}
+.root-hero .hero-title .w{display:inline-block;opacity:0;transform:translateY(.45em)}
+.intro-done .root-hero .hero-title .w{animation:wordUp .9s var(--ease) forwards;animation-delay:calc(.2s + var(--i) * 70ms)}
+@keyframes wordUp{to{opacity:1;transform:none}}
+.root-hero .hero-ctas{margin:28px 0 34px}
+
+/* the gold root: draws itself once */
+.rh-root{flex:none;width:clamp(44px,4.5vw,64px);height:min(64vh,540px);overflow:visible;margin-bottom:6px}
+.rh-root path{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rh-root .rh-stem{stroke-width:2.4}
+.rh-root .rh-branch{stroke:rgba(201,163,91,.7);stroke-width:1.6}
+.rh-root .rh-leaf{fill:rgba(59,170,78,0);stroke:#3BAA4E;stroke-width:1.8;transition:fill .8s 2.3s}
+.intro-done .rh-root path{animation:drawRoot 1.8s var(--ease) forwards}
+.intro-done .rh-root .rh-branch{animation-delay:.7s;animation-duration:1s}
+.intro-done .rh-root .b2{animation-delay:1s}
+.intro-done .rh-root .rh-leaf{animation-delay:1.5s;animation-duration:.9s;fill:rgba(59,170,78,.85)}
+@keyframes drawRoot{to{stroke-dashoffset:0}}
+
+/* live urgent campaign card */
+.rh-urgent{margin-inline-start:auto;flex:none;width:min(320px,30vw);display:block;padding:18px 20px;border-radius:20px;background:rgba(6,20,13,.82);border:1px solid rgba(201,163,91,.4);color:#fff;text-decoration:none;box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:transform .35s var(--ease),border-color .35s}
+.rh-urgent:hover{transform:translateY(-4px);border-color:var(--gold)}
+.rh-urgent .u-top{display:flex;align-items:center;gap:8px;color:#F1A196;font-size:.8rem;font-weight:700}
+.rh-urgent .u-top .pulse{color:#E5533F}
+.rh-urgent b{display:block;font:700 1.15rem/1.4 var(--kufi);margin:8px 0 4px}
+.rh-urgent .u-price{color:var(--gold-2);font-size:.9rem}
+.rh-urgent .u-go{display:inline-flex;margin-top:12px;color:var(--gold);font-weight:700;font-size:.9rem}
+
+/* name band: outlined, slow, GPU-only */
+.rh-band{position:absolute;inset-inline:0;bottom:-.16em;z-index:0;overflow:hidden;pointer-events:none;font:800 clamp(3.6rem,11vw,10rem)/1 var(--kufi);white-space:nowrap;opacity:.55}
+.rh-band-move{display:flex;gap:.7em;width:max-content;animation:tick 80s linear infinite;will-change:transform}
+html[dir=rtl] .rh-band-move{animation-name:tick-rtl}
+.rh-band span{color:transparent;-webkit-text-stroke:1px rgba(230,205,146,.32)}
+.root-hero .scroll-cue{z-index:2}
+
+@media (max-width:900px){
+  .rh-inner{flex-wrap:wrap;padding:120px 0 130px}
+  .rh-urgent{margin-inline-start:0;width:100%}
+}
+@media (max-width:640px){
+  .rh-root{display:none}
+  .rh-shade{background:linear-gradient(to top,var(--night) 8%,rgba(6,20,13,.78) 50%,rgba(6,20,13,.35) 100%)!important}
+  .root-hero .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .root-hero .hero-title .w{opacity:1;transform:none}
+  .rh-root path{stroke-dashoffset:0}
+  .rh-band-move{animation:none}
+}

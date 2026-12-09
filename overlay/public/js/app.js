@@ -206,6 +206,17 @@
     wellCache = null;
   }
 
+  /* ---------- hero: live urgent campaign card (from the admin data) ---------- */
+  function renderHeroUrgent() {
+    const el = $("#heroUrgent"); if (!el) return;
+    const p = PROJECTS.find((x) => x.cat === "urgent"); if (!p) { el.hidden = true; return; }
+    const d = L(p), pr = priceFor(p);
+    el.href = "#p-" + p.id; el.hidden = false;
+    el.innerHTML = `<span class="u-top"><span class="pulse" aria-hidden="true"></span>${esc(t("f.urgent"))}</span>
+      <b>${esc(d.t)}</b>${pr ? `<span class="u-price">${esc(pr.cur === "$" ? "$" + fmt(pr.v) : fmt(pr.v) + " " + pr.cur)} · ${esc(t("perShare"))} ${esc(d.u || t("unit.share"))}</span>` : ""}
+      <span class="u-go">${esc(t("contribute"))}</span>`;
+  }
+
   /* ---------- works: grouped rows for "all", paged grid per category ---------- */
   let workTag = "all", workShown = 12;
   const PAGE = 12, ROW_MAX = 10;
@@ -416,7 +427,7 @@
   function renderAll() {
     [["ticker", renderTicker], ["countries", renderCountries], ["projects", renderProjects], ["wells", renderWells],
      ["works", renderWorks], ["gift-projects", renderGiftProjects], ["posters", renderPosters], ["contact", renderContact],
-     ["zakat", calcZakat], ["gift", drawGift], ["gallery", renderGallery3d]].forEach(([n, f]) => safe(n, f));
+     ["hero-urgent", renderHeroUrgent], ["zakat", calcZakat], ["gift", drawGift], ["gallery", renderGallery3d]].forEach(([n, f]) => safe(n, f));
     kick();
   }
 
@@ -588,8 +599,6 @@
         }
       }
     });
-    const on = !!scrubs[0] && scrubs[0].p > 0.22;
-    if (on !== cineOn) { cineOn = on; document.body.classList.toggle("cine-on", on); }
     if (wellCache && wellRect) {
       const { wl, items } = wellCache, r = wellRect;
       if (r.bottom > -200 && r.top < innerHeight + 200) {
