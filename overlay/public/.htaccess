@@ -39,7 +39,8 @@
     <FilesMatch "\.(jpg|jpeg|png|webp|gif|svg|ico|mp4|webm|woff2)$">
         Header set Cache-Control "public, max-age=2592000"
     </FilesMatch>
+    # ملفات CSS/JS بتاخذ رقم نسخة جديد مع كل نشر (?v=...) فبنخزنها سنة
     <FilesMatch "\.(css|js)$">
-        Header set Cache-Control "public, max-age=3600"
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
 </IfModule>

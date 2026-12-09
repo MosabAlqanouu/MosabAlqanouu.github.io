@@ -390,7 +390,7 @@
 
   /* ---------- posters, contact ---------- */
   function renderPosters() {
-    const one = POSTERS.map((p) => `<img src="${/[\/.]/.test(p) ? SU(p) : `assets/img/${esc(p)}.jpg`}" alt="${esc(t("posters.alt"))}" loading="lazy">`).join("");
+    const one = POSTERS.map((p) => `<img src="${/[\/.]/.test(p) ? SU(p) : `assets/img/${esc(p)}.jpg`}" alt="${esc(t("posters.alt"))}" width="288" height="360" loading="lazy" decoding="async">`).join("");
     $("#posterStrip").innerHTML = one + one;
   }
   function renderTicker() {
@@ -504,6 +504,7 @@
     const hv = $(".hero-video"); if (!hv) return;
     const save = navigator.connection && navigator.connection.saveData;
     if (reduce0 || save || innerWidth < 768) { hv.removeAttribute("autoplay"); hv.pause(); return; }
+    if (hv.poster.includes("hero-m.webp")) hv.poster = "/assets/poster/hero.jpg";
     hv.querySelectorAll("source[data-src]").forEach((s) => (s.src = s.dataset.src));
     hv.load(); hv.play().catch(() => {});
   })();
@@ -512,15 +513,20 @@
   /* ================= CINEMATIC LAYER ================= */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrubs = $$("[data-scrub]").map((el) => ({ el, p: 0, t: 0 }));
+  /* all layout reads happen here, before any style writes in the frame (no forced reflow) */
+  let wellRect = null;
   function measure() {
     const vh = innerHeight;
     scrubs.forEach((s) => {
       const r = s.el.getBoundingClientRect();
       const span = Math.max(1, r.height - vh);
       s.t = Math.min(1, Math.max(0, -r.top / span));
+      s.vis = r.bottom > -100 && r.top < vh + 100;
     });
+    if (!wellCache) wellCache = cacheWells();
+    wellRect = wellCache ? wellCache.wl.getBoundingClientRect() : null;
   }
-  let running = false, wellCache = null;
+  let running = false, wellCache = null, cineOn = false;
   function cacheWells() {
     const wl = $("#wellLine"); if (!wl) return null;
     const items = $$("li", wl), H = wl.offsetHeight || 1;
@@ -534,13 +540,17 @@
       const d = s.t - s.p;
       s.p = reduce ? s.t : s.p + d * 0.12;
       if (Math.abs(d) > 0.0005) moving = true;
-      s.el.style.setProperty("--p", s.p.toFixed(4));
-      if (s.el.id === "gallery") updateGallery(s.p);
+      const v = s.p.toFixed(4);
+      if (s.vis && s.last !== v) {
+        s.last = v;
+        s.el.style.setProperty("--p", v);
+        if (s.el.id === "gallery") updateGallery(s.p);
+      }
     });
-    document.body.classList.toggle("cine-on", !!scrubs[0] && scrubs[0].p > 0.22);
-    if (!wellCache) wellCache = cacheWells();
-    if (wellCache) {
-      const { wl, items } = wellCache, r = wl.getBoundingClientRect();
+    const on = !!scrubs[0] && scrubs[0].p > 0.22;
+    if (on !== cineOn) { cineOn = on; document.body.classList.toggle("cine-on", on); }
+    if (wellCache && wellRect) {
+      const { wl, items } = wellCache, r = wellRect;
       if (r.bottom > -200 && r.top < innerHeight + 200) {
         const wp = Math.min(1, Math.max(0, (innerHeight * 0.72 - r.top) / (r.height || 1)));
         wl.parentElement.style.setProperty("--wp", wp.toFixed(4));
@@ -587,24 +597,26 @@
   function streams() {
     const cv = $("#streams"); if (!cv || reduce) return;
     const ctx = cv.getContext("2d");
-    let W, H, dpr = Math.min(2, devicePixelRatio || 1), t = 0, visible = true;
-    const N = innerWidth < 700 ? 26 : 46;
+    const small = innerWidth < 700;
+    let W, H, dpr = Math.min(small ? 1 : 1.5, devicePixelRatio || 1), t = 0, visible = true, skip = false;
+    const N = small ? 12 : 28;
     const lines = Array.from({ length: N }, (_, i) => ({
       o: Math.random() * Math.PI * 2, a: 40 + Math.random() * 90, s: 0.4 + Math.random() * 0.8,
       y: 0.25 + Math.random() * 0.5, gold: i % 3 !== 0, w: 0.6 + Math.random() * 1.2
     }));
     const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    size(); addEventListener("resize", size);
+    size(); addEventListener("resize", () => { clearTimeout(cv._r); cv._r = setTimeout(size, 150); }, { passive: true });
     new IntersectionObserver((e) => (visible = e[0].isIntersecting)).observe(cv);
     (function draw() {
       requestAnimationFrame(draw);
-      if (!visible) return;
-      t += 0.006;
+      if (!visible || document.hidden) return;
+      if (small && (skip = !skip)) return; /* 30fps on phones */
+      t += small ? 0.012 : 0.006;
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
       for (const l of lines) {
         ctx.beginPath();
-        for (let x = -20; x <= W + 20; x += 18) {
+        for (let x = -20; x <= W + 20; x += small ? 28 : 22) {
           const k = x / W;
           const y = H * l.y + Math.sin(k * 5 + t * l.s * 3 + l.o) * l.a * Math.sin(k * Math.PI) + Math.cos(k * 2 + t) * 20;
           x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
@@ -613,7 +625,7 @@
         ctx.lineWidth = l.w; ctx.stroke();
       }
       // drifting sparks
-      for (let i = 0; i < 40; i++) {
+      for (let i = 0; i < (small ? 16 : 30); i++) {
         const x = ((i * 97 + t * 60 * (1 + (i % 5))) % (W + 40)) - 20;
         const y = H * 0.5 + Math.sin(i + t * 2) * H * 0.3;
         ctx.fillStyle = i % 4 ? "rgba(230,205,146,.55)" : "rgba(59,170,78,.5)";

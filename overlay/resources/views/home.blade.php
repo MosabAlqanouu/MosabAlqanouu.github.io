@@ -30,9 +30,11 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"></noscript>
+<link rel="preload" as="image" href="/assets/poster/hero-m.webp" media="(max-width:767px)" fetchpriority="high">
 <link rel="stylesheet" href="/css/style.css?v=__V__">
-<script src="/js/intro.js?v=__V__"></script>
+<script>try{if(sessionStorage.getItem("jothor-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -44,7 +46,7 @@
   <div class="splash-inner">
     <div class="splash-ring">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/></svg>
-      <img src="assets/img/logo.png" alt="">
+      <img src="/assets/img/logo-splash.webp" alt="" width="200" height="238" fetchpriority="high">
     </div>
     <p class="splash-name" data-i18n="org">فريق جذور العطاء الخيري</p>
     <p class="splash-tag" data-i18n="splash.tag">من غزة… إلى قلوب المحسنين</p>
@@ -86,7 +88,7 @@
     </div>
     <canvas class="streams" id="streams" aria-hidden="true"></canvas>
     <div class="frame">
-      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="assets/poster/hero.jpg">
+      <video class="hero-video" autoplay muted loop playsinline preload="none" poster="/assets/poster/hero-m.webp">
         <source data-src="assets/video/hero.webm" type="video/webm">
         <source data-src="assets/video/hero.mp4" type="video/mp4">
       </video>
@@ -126,7 +128,7 @@
 <section class="campaign" id="campaign">
   <div class="wrap campaign-grid">
     <div class="phone reveal" style="--d:.1s">
-      <video id="campaignVideo" src="assets/video/tents-v.mp4" poster="assets/poster/tents-v.jpg" controls playsinline preload="none"></video>
+      <video id="campaignVideo" src="assets/video/tents-v.mp4" poster="/assets/poster/tents-v.webp" controls playsinline preload="none"></video>
     </div>
     <div class="campaign-text reveal">
       <span class="badge-urgent"><span class="pulse" aria-hidden="true"></span><span data-i18n="f.urgent">حملات عاجلة</span></span>
@@ -152,7 +154,7 @@
       <p data-i18n="proj.sub">كل مشروع بسعر سهم واضح. اختر عدد الأسهم، ورسالة واتساب جاهزة بتوصل للفريق مباشرة.</p>
     </div>
     <div class="proj-tools reveal">
-      <div class="filters" id="projFilters" role="tablist">
+      <div class="filters" id="projFilters" role="group" aria-label="تصنيف المشاريع">
         <button class="on" data-f="all" data-i18n="f.all">الكل</button>
         <button data-f="urgent" data-i18n="f.urgent">حملات عاجلة</button>
         <button data-f="permanent" data-i18n="f.permanent">مشاريع دائمة</button>
@@ -320,7 +322,7 @@
         <div><b data-i18n="tr1.h">جهة معتمدة ومرخّصة</b><p data-i18n="nama.text">فريق جذور العطاء الخيري فريقٌ خيري يتبع لجمعية خيرية معتمدة ومرخّصة من وزارة الداخلية الفلسطينية.</p></div>
       </div>
     </div>
-    <figure class="about-logo reveal" style="--d:.15s"><img src="assets/img/logo.png" alt="شعار جذور العطاء" loading="lazy"></figure>
+    <figure class="about-logo reveal" style="--d:.15s"><img src="/assets/img/logo-splash.webp" alt="شعار جذور العطاء" width="200" height="238" loading="lazy"></figure>
   </div>
 </section>
 
@@ -372,11 +374,11 @@
   <div class="share-row" id="shareRow"></div>
 </dialog>
 
-<script src="/js/projects.js?v=__V__"></script>
-<script src="/js/i18n.js?v=__V__"></script>
-<script src="/data.js"></script>
-<script src="/js/live-data.js?v=__V__"></script>
-<script src="/js/app.js?v=__V__"></script>
+<script defer src="/js/projects.js?v=__V__"></script>
+<script defer src="/js/i18n.js?v=__V__"></script>
+<script defer src="/data.js"></script>
+<script defer src="/js/live-data.js?v=__V__"></script>
+<script defer src="/js/app.js?v=__V__"></script>
 </body>
 </html>
 @endverbatim

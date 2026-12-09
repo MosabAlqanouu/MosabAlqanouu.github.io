@@ -84,7 +84,7 @@ class SiteController extends Controller
 
         return response('window.JOTHOR_LIVE=' . $json . ';', 200, [
             'Content-Type' => 'application/javascript; charset=utf-8',
-            'Cache-Control' => 'public, max-age=60',
+            'Cache-Control' => 'public, max-age=60, stale-while-revalidate=600',
         ]);
     }
 }
