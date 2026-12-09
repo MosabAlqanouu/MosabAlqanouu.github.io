@@ -89,7 +89,7 @@
   </div>
   <div class="rh-shade" aria-hidden="true"></div>
   <div class="rh-inner">
-    <svg class="rh-root" viewBox="0 0 120 520" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+    <svg class="rh-root" viewBox="0 0 120 520" aria-hidden="true" preserveAspectRatio="none">
       <path pathLength="1" class="rh-stem" d="M60 520 C60 430 52 380 60 300 S70 170 60 60"/>
       <path pathLength="1" class="rh-branch" d="M60 300 C40 280 22 282 8 262"/>
       <path pathLength="1" class="rh-branch b2" d="M61 190 C82 172 100 176 114 156"/>

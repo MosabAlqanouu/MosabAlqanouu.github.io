@@ -738,3 +738,8 @@ html[dir=rtl] .rh-band-move{animation-name:tick-rtl}
   .rh-root path{stroke-dashoffset:0}
   .rh-band-move{animation:none}
 }
+.rh-inner{padding:110px 0 clamp(96px,13vh,150px)}
+.root-hero .hero-title{font-size:clamp(2.5rem,1.2rem + 4.4vw,4.9rem)}
+.root-hero .hero-ctas{margin:24px 0 26px}
+@media (max-width:900px){.rh-inner{padding:110px 0 110px}}
+.rh-root{height:auto;align-self:stretch;margin-bottom:0}.rh-root path{vector-effect:non-scaling-stroke}
