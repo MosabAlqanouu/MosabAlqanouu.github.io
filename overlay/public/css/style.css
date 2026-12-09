@@ -663,3 +663,18 @@ select,input{background:#0A1F15;color:var(--txt);border-color:rgba(201,163,91,.2
 .streams{mix-blend-mode:normal}
 .giant span,.cursor-glow,.cine-text,.frame .hero-video{will-change:transform,opacity}
 .about-logo img{height:auto}
+
+/* ===== smoothness pass 2: composited hero, no full-screen overlays ===== */
+.grain{display:none}
+.scrolled .site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(6,20,13,.94)}
+.giant span{background:none;-webkit-background-clip:border-box;background-clip:border-box}
+/* frame grows by transform (GPU) instead of clip-path (repaint every frame) */
+.frame{--sx:calc(1 - (1 - var(--e)) * .6);--sy:calc(1 - (1 - var(--e)) * .48);clip-path:none;overflow:hidden;transform:scale(var(--sx),var(--sy));border-radius:calc((1 - var(--e)) * 30px / var(--sx)) / calc((1 - var(--e)) * 30px / var(--sy));will-change:transform;backface-visibility:hidden}
+.frame .hero-video{transform:scale(calc((1.25 - var(--e) * .2) / var(--sx)),calc((1.25 - var(--e) * .2) / var(--sy)))}
+.frame-shade{transform:scale(calc(1 / var(--sx)),calc(1 / var(--sy)))}
+@media (max-width:760px){.frame{--sx:calc(1 - (1 - var(--e)) * .28);--sy:calc(1 - (1 - var(--e)) * .52);clip-path:none}}
+@media (prefers-reduced-motion:reduce){.frame{transform:none;border-radius:0}.frame .hero-video,.frame-shade{transform:none}}
+/* statement words are driven from JS (only changed words are touched) */
+.st-text .w{opacity:.42;transition:opacity .25s linear}
+.st-text .w.on{opacity:1}
+html.smooth-scroll{scroll-behavior:auto}

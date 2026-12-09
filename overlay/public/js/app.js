@@ -510,6 +510,42 @@
   })();
   $("#yr").textContent = new Date().getFullYear();
 
+  /* ================= SMOOTH SCROLL (desktop) ================= */
+  let smoothOn = false;
+  (() => {
+    if (!matchMedia("(pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    smoothOn = true;
+    document.documentElement.classList.add("smooth-scroll");
+    let target = scrollY, cur = scrollY, anim = false;
+    const max = () => document.documentElement.scrollHeight - innerHeight;
+    const loop = () => {
+      cur += (target - cur) * 0.1;
+      if (Math.abs(target - cur) < 0.5) { cur = target; anim = false; }
+      window.scrollTo({ top: cur, behavior: "instant" });
+      if (anim) requestAnimationFrame(loop);
+    };
+    const go = (y) => { target = Math.max(0, Math.min(max(), y)); if (!anim) { anim = true; cur = scrollY; requestAnimationFrame(loop); } };
+    addEventListener("wheel", (e) => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const el = e.target instanceof Element ? e.target : null;
+      if (el && el.closest("dialog[open], textarea, select, [data-native-scroll]")) return;
+      e.preventDefault();
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
+      go((anim ? target : scrollY) + dy);
+    }, { passive: false });
+    /* keyboard, scrollbar, find-in-page: follow the real position */
+    addEventListener("scroll", () => { if (!anim) target = cur = scrollY; }, { passive: true });
+    /* in-page links glide too */
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return;
+      const dest = document.querySelector(a.getAttribute("href")); if (!dest) return;
+      e.preventDefault();
+      go(dest.getBoundingClientRect().top + scrollY - 84);
+      history.replaceState(null, "", a.getAttribute("href"));
+    });
+    window.JOTHOR_SCROLL_TO = go;
+  })();
+
   /* ================= CINEMATIC LAYER ================= */
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrubs = $$("[data-scrub]").map((el) => ({ el, p: 0, t: 0 }));
@@ -538,13 +574,18 @@
     let moving = false;
     scrubs.forEach((s) => {
       const d = s.t - s.p;
-      s.p = reduce ? s.t : s.p + d * 0.12;
+      s.p = reduce || smoothOn ? s.t : s.p + d * 0.18;
       if (Math.abs(d) > 0.0005) moving = true;
       const v = s.p.toFixed(4);
       if (s.vis && s.last !== v) {
         s.last = v;
         s.el.style.setProperty("--p", v);
         if (s.el.id === "gallery") updateGallery(s.p);
+        if (s.words || s.el.classList.contains("statement")) {
+          s.words = s.words && s.words[0] && s.words[0].isConnected ? s.words : $$(".st-text .w", s.el);
+          const lit = Math.floor(s.p * s.words.length * 1.3);
+          if (lit !== s.lit) { s.lit = lit; s.words.forEach((w, i) => w.classList.toggle("on", i < lit)); }
+        }
       }
     });
     const on = !!scrubs[0] && scrubs[0].p > 0.22;
@@ -598,7 +639,7 @@
     const cv = $("#streams"); if (!cv || reduce) return;
     const ctx = cv.getContext("2d");
     const small = innerWidth < 700;
-    let W, H, dpr = Math.min(small ? 1 : 1.5, devicePixelRatio || 1), t = 0, visible = true, skip = false;
+    let W, H, dpr = 1, t = 0, visible = true, skip = false;
     const N = small ? 12 : 28;
     const lines = Array.from({ length: N }, (_, i) => ({
       o: Math.random() * Math.PI * 2, a: 40 + Math.random() * 90, s: 0.4 + Math.random() * 0.8,
@@ -610,8 +651,8 @@
     (function draw() {
       requestAnimationFrame(draw);
       if (!visible || document.hidden) return;
-      if (small && (skip = !skip)) return; /* 30fps on phones */
-      t += small ? 0.012 : 0.006;
+      if ((skip = !skip)) return; /* 30fps is plenty for soft light lines */
+      t += 0.012;
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
       for (const l of lines) {
