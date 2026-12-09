@@ -23,7 +23,7 @@ class Fields
             ->disk('public')->directory('media')->visibility('public')
             ->acceptedFileTypes(['video/mp4', 'video/webm', 'video/quicktime'])
             ->maxSize(256000)
-            ->helperText('MP4 حتى 250MB. الأفضل فيديو مضغوط (أقل من 30MB) عشان يفتح بسرعة عند الناس');
+            ->helperText('MP4. الأفضل فيديو مضغوط عشان يفتح بسرعة عند الناس');
     }
 
     /** تبويبات عربي / English / Türkçe */

@@ -69,7 +69,7 @@ class SiteSettings extends Page implements HasForms
     public function save(): void
     {
         $d = $this->form->getState();
-        $lines = fn ($t) => array_values(array_filter(array_map('trim', preg_split('/\R/', (string) $t))));
+        $lines = fn ($t) => array_values(array_filter(array_map('trim', preg_split('/\R/u', (string) $t))));
         $d['ticker'] = ['ar' => $lines($d['ticker_ar'] ?? ''), 'en' => $lines($d['ticker_en'] ?? ''), 'tr' => $lines($d['ticker_tr'] ?? '')];
         unset($d['ticker_ar'], $d['ticker_en'], $d['ticker_tr']);
         Setting::putMain($d);
