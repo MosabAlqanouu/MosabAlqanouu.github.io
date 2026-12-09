@@ -89,11 +89,22 @@
   </div>
   <div class="rh-shade" aria-hidden="true"></div>
   <div class="rh-inner">
-    <svg class="rh-root" viewBox="0 0 120 520" aria-hidden="true" preserveAspectRatio="none">
-      <path pathLength="1" class="rh-stem" d="M60 520 C60 430 52 380 60 300 S70 170 60 60"/>
-      <path pathLength="1" class="rh-branch" d="M60 300 C40 280 22 282 8 262"/>
-      <path pathLength="1" class="rh-branch b2" d="M61 190 C82 172 100 176 114 156"/>
-      <path pathLength="1" class="rh-leaf" d="M60 60 C44 40 46 14 60 0 C74 14 76 40 60 60 Z"/>
+    <svg class="rh-root" viewBox="0 0 200 560" aria-hidden="true">
+      <g class="rh-lines">
+        <path pathLength="1" class="rh-r" d="M100 468 C88 500 62 522 28 556"/>
+        <path pathLength="1" class="rh-r" d="M100 468 C114 504 142 522 174 554"/>
+        <path pathLength="1" class="rh-r" d="M100 476 C98 510 94 532 100 558"/>
+        <path pathLength="1" class="rh-r thin" d="M96 490 C74 512 58 512 46 532"/>
+        <path pathLength="1" class="rh-r thin" d="M104 494 C124 512 142 514 152 534"/>
+        <path pathLength="1" class="rh-stem" d="M100 470 C95 400 105 340 100 280 S94 170 100 124"/>
+        <path pathLength="1" class="rh-branch" d="M100 330 C80 312 58 314 38 292"/>
+        <path pathLength="1" class="rh-branch" d="M100 252 C124 234 148 236 168 210"/>
+        <path pathLength="1" class="rh-branch" d="M100 182 C82 166 66 168 50 146"/>
+        <path pathLength="1" class="rh-branch" d="M101 146 C116 132 130 130 144 110"/>
+      </g>
+      <g transform="translate(38 292) rotate(-62) scale(1.3)"><path class="rh-leaf" style="--d:1.55s" d="M0 0 C-11 -9 -11 -27 0 -36 C11 -27 11 -9 0 0Z"/></g><g transform="translate(168 210) rotate(60) scale(1.3)"><path class="rh-leaf" style="--d:1.7s" d="M0 0 C-11 -9 -11 -27 0 -36 C11 -27 11 -9 0 0Z"/></g><g transform="translate(50 146) rotate(-52) scale(0.9)"><path class="rh-leaf" style="--d:1.85s" d="M0 0 C-11 -9 -11 -27 0 -36 C11 -27 11 -9 0 0Z"/></g><g transform="translate(144 110) rotate(48) scale(0.85)"><path class="rh-leaf" style="--d:2.0s" d="M0 0 C-11 -9 -11 -27 0 -36 C11 -27 11 -9 0 0Z"/></g><g transform="translate(100 126) rotate(-34) scale(1.7)"><path class="rh-leaf big" style="--d:2.15s" d="M0 0 C-11 -9 -11 -27 0 -36 C11 -27 11 -9 0 0Z"/></g><g transform="translate(100 126) rotate(34) scale(1.7)"><path class="rh-leaf big" style="--d:2.25s" d="M0 0 C-11 -9 -11 -27 0 -36 C11 -27 11 -9 0 0Z"/></g>
+      <path class="rh-drop" d="M100 14 C110 34 118 46 118 58 A18 18 0 0 1 82 58 C82 46 90 34 100 14Z"/>
+      <path class="rh-drop-in" d="M100 40 C104 48 107 53 107 59 A7 7 0 0 1 93 59 C93 53 96 48 100 40Z"/>
     </svg>
     <div class="rh-text">
       <p class="hero-kicker reveal-h" style="--d:.1s"><span class="drop-mini" aria-hidden="true"></span><span data-i18n="contact.loc">شمال غزة، فلسطين</span></p>

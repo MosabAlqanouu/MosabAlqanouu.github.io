@@ -743,3 +743,32 @@ html[dir=rtl] .rh-band-move{animation-name:tick-rtl}
 .root-hero .hero-ctas{margin:24px 0 26px}
 @media (max-width:900px){.rh-inner{padding:110px 0 110px}}
 .rh-root{height:auto;align-self:stretch;margin-bottom:0}.rh-root path{vector-effect:non-scaling-stroke}
+
+/* ===== the tree (bigger, richer) ===== */
+.rh-root{width:clamp(120px,11vw,176px);height:auto;aspect-ratio:200/560;align-self:flex-end;overflow:visible;margin-inline-end:clamp(0px,1vw,12px);filter:drop-shadow(0 0 18px rgba(201,163,91,.28))}
+.rh-root path{vector-effect:none}
+.rh-lines path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.rh-root .rh-stem{stroke:#D9B871;stroke-width:4.5}
+.rh-root .rh-branch{stroke:#C9A35B;stroke-width:2.6}
+.rh-root .rh-r{stroke:#B48E48;stroke-width:3}
+.rh-root .rh-r.thin{stroke-width:1.6;opacity:.8}
+.rh-root .rh-leaf{stroke-dasharray:none;stroke-dashoffset:0;fill:#3BAA4E;stroke:#2B8A3C;stroke-width:1;transform-box:fill-box;transform-origin:50% 100%;transform:scale(0)}
+.rh-root .rh-leaf.big{fill:#41B455}
+.rh-root .rh-drop{stroke:none;stroke-dasharray:none;fill:#D7362B;transform-box:fill-box;transform-origin:50% 100%;transform:scale(0)}
+.rh-root .rh-drop-in{stroke:none;stroke-dasharray:none;fill:#151515;opacity:0}
+.intro-done .rh-lines .rh-r{animation:drawRoot 1.1s var(--ease) forwards}
+.intro-done .rh-lines .rh-r.thin{animation-delay:.25s}
+.intro-done .rh-lines .rh-stem{animation:drawRoot 1.3s var(--ease) .35s forwards}
+.intro-done .rh-lines .rh-branch{animation:drawRoot .8s var(--ease) forwards}
+.intro-done .rh-lines .rh-branch:nth-child(7){animation-delay:.95s}
+.intro-done .rh-lines .rh-branch:nth-child(8){animation-delay:1.1s}
+.intro-done .rh-lines .rh-branch:nth-child(9){animation-delay:1.25s}
+.intro-done .rh-lines .rh-branch:nth-child(10){animation-delay:1.4s}
+.intro-done .rh-root .rh-leaf{animation:leafIn .7s cubic-bezier(.34,1.56,.64,1) forwards;animation-delay:var(--d)}
+.intro-done .rh-root .rh-drop{animation:leafIn .8s cubic-bezier(.34,1.56,.64,1) 2.45s forwards}
+.intro-done .rh-root .rh-drop-in{animation:fadeIn .5s 2.9s forwards}
+@keyframes leafIn{to{transform:scale(1)}}
+@keyframes fadeIn{to{opacity:1}}
+@media (max-width:900px){.rh-root{width:110px}}
+@media (prefers-reduced-motion:reduce){.rh-lines path{stroke-dashoffset:0}.rh-root .rh-leaf,.rh-root .rh-drop{transform:none}.rh-root .rh-drop-in{opacity:1}}
+.rh-root{width:clamp(140px,13vw,210px)}@media (max-width:900px){.rh-root{width:120px}}
