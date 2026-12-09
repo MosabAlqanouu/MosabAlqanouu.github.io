@@ -772,3 +772,19 @@ html[dir=rtl] .rh-band-move{animation-name:tick-rtl}
 @media (max-width:900px){.rh-root{width:110px}}
 @media (prefers-reduced-motion:reduce){.rh-lines path{stroke-dashoffset:0}.rh-root .rh-leaf,.rh-root .rh-drop{transform:none}.rh-root .rh-drop-in{opacity:1}}
 .rh-root{width:clamp(140px,13vw,210px)}@media (max-width:900px){.rh-root{width:120px}}
+
+/* ===== smoothness pass 3 ===== */
+/* reserve the urgent card's space before its text arrives (no layout shift) */
+.rh-urgent{min-height:138px}
+.rh-urgent:empty{visibility:hidden}
+/* one weight of Alexandria is loaded */
+.root-hero .hero-title,.rh-band,.nama-seal,.imp-card .num{font-weight:700}
+/* fewer always-running animations: static play buttons on cards, no bobbing button */
+.p-card .play::before,.w-card .play::before,.g3-card .play::before{animation:none;display:none}
+.wa-float{animation:none}
+@media (hover:hover){.w-card:hover .play::before,.p-media:hover .play::before{display:block;animation:ringT 1.6s ease-out infinite}}
+/* anchor hero content to the top so late font/text changes never push it around */
+.root-hero{align-items:flex-start}
+.rh-inner{align-items:flex-start;padding-top:clamp(112px,18vh,180px)}
+.rh-root{align-self:flex-start}
+.rh-urgent{align-self:flex-end}

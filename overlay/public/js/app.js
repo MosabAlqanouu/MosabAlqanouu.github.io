@@ -209,9 +209,9 @@
   /* ---------- hero: live urgent campaign card (from the admin data) ---------- */
   function renderHeroUrgent() {
     const el = $("#heroUrgent"); if (!el) return;
-    const p = PROJECTS.find((x) => x.cat === "urgent"); if (!p) { el.hidden = true; return; }
+    const p = PROJECTS.find((x) => x.cat === "urgent"); if (!p) { el.style.display = "none"; return; }
     const d = L(p), pr = priceFor(p);
-    el.href = "#p-" + p.id; el.hidden = false;
+    el.href = "#p-" + p.id;
     el.innerHTML = `<span class="u-top"><span class="pulse" aria-hidden="true"></span>${esc(t("f.urgent"))}</span>
       <b>${esc(d.t)}</b>${pr ? `<span class="u-price">${esc(pr.cur === "$" ? "$" + fmt(pr.v) : fmt(pr.v) + " " + pr.cur)} · ${esc(t("perShare"))} ${esc(d.u || t("unit.share"))}</span>` : ""}
       <span class="u-go">${esc(t("contribute"))}</span>`;

@@ -30,8 +30,8 @@
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;700&display=swap"></noscript>
 <link rel="preload" as="image" href="/assets/poster/hero-m.webp" media="(max-width:767px)" fetchpriority="high">
 <link rel="stylesheet" href="/css/style.css?v=__V__">
 <script>try{if(sessionStorage.getItem("jothor-intro"))document.documentElement.classList.add("no-intro")}catch(e){}</script>
@@ -46,7 +46,7 @@
   <div class="splash-inner">
     <div class="splash-ring">
       <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94"/></svg>
-      <img src="/assets/img/logo-splash.webp" alt="" width="200" height="238" fetchpriority="high">
+      <img src="/assets/img/logo-s.webp" alt="" width="140" height="167" fetchpriority="high">
     </div>
     <p class="splash-name" data-i18n="org">فريق جذور العطاء الخيري</p>
     <p class="splash-tag" data-i18n="splash.tag">من غزة… إلى قلوب المحسنين</p>
@@ -118,7 +118,7 @@
         <li data-i18n="hero.t2">توثيق بالصوت والصورة لكل متبرع</li><li data-i18n="hero.t3">متوفرون على مدار اليوم</li>
       </ul>
     </div>
-    <a class="rh-urgent reveal-h" style="--d:1s" id="heroUrgent" href="#projects" hidden></a>
+    <a class="rh-urgent reveal-h" style="--d:1s" id="heroUrgent" href="#projects"></a>
   </div>
   <div class="rh-band" aria-hidden="true"><div class="rh-band-move"><span data-i18n="org">فريق جذور العطاء الخيري</span><span data-i18n="org">فريق جذور العطاء الخيري</span><span data-i18n="org">فريق جذور العطاء الخيري</span><span data-i18n="org">فريق جذور العطاء الخيري</span></div></div>
   <a class="scroll-cue" href="#campaign"><span data-i18n="scroll">اكتشف</span><i aria-hidden="true"></i></a>
